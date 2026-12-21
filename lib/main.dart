@@ -194,7 +194,7 @@ class _NovaHomeState extends State<NovaHome> {
     ])),
     const SizedBox(height: 10),
     GridView.count(
-      crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
+      crossAxisCount: wide ? 1 : 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 2.15,
       children: [
         _feature('NOVA Care', Icons.favorite_outline, 'Wellbeing tools'),
