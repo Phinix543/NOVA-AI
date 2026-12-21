@@ -1,6 +1,8 @@
 import 'features/settings/nova_settings_page.dart';
 import 'features/agent/nova_agent_page.dart';
 import 'features/chat/nova_chat_page.dart';
+import 'features/devices/nova_devices_page.dart';
+import 'features/studio/nova_studio_page.dart';
 import 'package:flutter/material.dart';
 
 void main() => runApp(const NovaApp());
@@ -40,10 +42,10 @@ class _NovaHomeState extends State<NovaHome> {
   int selected = 0;
   bool interactive = true;
   bool sound = true;
-  final List<String> sections = ['Home', 'Agent', 'Chat', 'Live', 'Devices', 'Settings'];
+  final List<String> sections = ['Home', 'Agent', 'Chat', 'Live', 'Devices', 'Settings', 'Dress Up'];
   final List<IconData> icons = [
     Icons.home_rounded, Icons.auto_awesome, Icons.forum_rounded,
-    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded,
+    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded,
   ];
 
   @override
@@ -63,7 +65,7 @@ class _NovaHomeState extends State<NovaHome> {
             Expanded(
               child: Column(children: [
                 _topBar(),
-                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const NovaAgentPage() : selected == 2 ? const NovaChatPage() : selected == 5 ? const NovaSettingsPage() : _sectionPage()),
+                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const NovaAgentPage() : selected == 2 ? const NovaChatPage() : selected == 4 ? const NovaDevicesPage() : selected == 5 ? const NovaSettingsPage() : selected == 6 ? const NovaStudioPage() : _sectionPage()),
                 if (!wide) _navigation(rail: false),
               ]),
             ),
@@ -194,7 +196,7 @@ class _NovaHomeState extends State<NovaHome> {
         Text('Device pairing', style: TextStyle(fontWeight: FontWeight.w700)),
         Text('Connect Android and Windows', style: TextStyle(fontSize: 12, color: Colors.white54)),
       ])),
-      const Icon(Icons.chevron_right, color: emerald),
+      IconButton(tooltip: 'Open Device Center', onPressed: () => setState(() => selected = 4), icon: const Icon(Icons.chevron_right, color: emerald)),
     ])),
   ]);
 
@@ -243,6 +245,7 @@ class _NovaHomeState extends State<NovaHome> {
     3 => 'Daily utilities, media controls and reminders.',
     4 => 'Pair your Android phone and Windows laptop with approval-based synchronization.',
     5 => 'Manage appearance, sound, orientation, privacy and platform permissions.',
+    6 => 'Customize NOVA hair style, outfit and expressions.',
     _ => 'Welcome to NOVA AI.',
   };
 }
