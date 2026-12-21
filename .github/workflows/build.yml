@@ -1,0 +1,51 @@
+name: NOVA AI Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "nova/**"
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate Android platform scaffold
+        run: |
+          flutter create --platforms=android --project-name=nova_ai /tmp/nova_scaffold
+          cp -R /tmp/nova_scaffold/android ./android
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-AI-Android-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  windows:
+    name: Build Windows 11 app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate Windows platform scaffold
+        shell: pwsh
+        run: |
+          flutter create --platforms=windows --project-name=nova_ai $env:TEMP/nova_scaffold
+          Copy-Item -Recurse "$env:TEMP/nova_scaffold/windows" ".\windows"
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-AI-Windows
+          path: build/windows/x64/runner/Release/**
