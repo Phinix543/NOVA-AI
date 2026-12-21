@@ -1,3 +1,4 @@
+import 'features/settings/nova_settings_page.dart';
 import 'features/agent/nova_agent_page.dart';
 import 'features/chat/nova_chat_page.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +63,7 @@ class _NovaHomeState extends State<NovaHome> {
             Expanded(
               child: Column(children: [
                 _topBar(),
-                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const NovaAgentPage() : selected == 2 ? const NovaChatPage() : _sectionPage()),
+                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const NovaAgentPage() : selected == 2 ? const NovaChatPage() : selected == 5 ? const NovaSettingsPage() : _sectionPage()),
                 if (!wide) _navigation(rail: false),
               ]),
             ),
