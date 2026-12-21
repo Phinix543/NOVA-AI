@@ -95,12 +95,13 @@ class _NovaHomeState extends State<NovaHome> {
         width: 82, margin: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: panel.withOpacity(.85), borderRadius: BorderRadius.circular(24),
           border: Border.all(color: emerald.withOpacity(.2))),
-        child: Column(children: [
-          const SizedBox(height: 14),
-          ...List.generate(sections.length, (i) => _navButton(i, true)),
-          const Spacer(),
-          const Padding(padding: EdgeInsets.all(16), child: Icon(Icons.wifi_tethering, color: emerald)),
-        ]),
+        child: ListView(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          children: [
+            ...List.generate(sections.length, (i) => _navButton(i, true)),
+            const Padding(padding: EdgeInsets.all(16), child: Icon(Icons.wifi_tethering, color: emerald)),
+          ],
+        ),
       );
     }
     return Container(
@@ -128,12 +129,12 @@ class _NovaHomeState extends State<NovaHome> {
       ? Row(children: [
           Expanded(flex: 3, child: _characterPanel()),
           const SizedBox(width: 18),
-          Expanded(flex: 2, child: _homeControls()),
+          Expanded(flex: 2, child: SingleChildScrollView(child: _homeControls(wide: true))),
         ])
-      : Column(children: [
-          Expanded(child: _characterPanel()),
+      : ListView(children: [
+          SizedBox(height: 280, child: _characterPanel()),
           const SizedBox(height: 12),
-          _homeControls(),
+          _homeControls(wide: false),
         ]),
   );
 
@@ -164,8 +165,22 @@ class _NovaHomeState extends State<NovaHome> {
     ]),
   );
 
-  Widget _homeControls() => Column(mainAxisSize: MainAxisSize.min, children: [
-    _panelCard(child: Row(children: [
+  Widget _homeControls({required bool wide}) => Column(mainAxisSize: MainAxisSize.min, children: [
+    _panelCard(child: wide
+      ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('Operating Mode', style: TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          SegmentedButton<bool>(
+            segments: const [
+              ButtonSegment(value: false, label: Text('System')),
+              ButtonSegment(value: true, label: Text('Interactive')),
+            ],
+            selected: {interactive},
+            onSelectionChanged: (v) => setState(() => interactive = v.first),
+            showSelectedIcon: false,
+          ),
+        ])
+      : Row(children: [
       const Expanded(child: Text('Operating Mode', style: TextStyle(fontWeight: FontWeight.w700))),
       SegmentedButton<bool>(
         segments: const [
