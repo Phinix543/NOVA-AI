@@ -95,10 +95,17 @@ class _NovaDevicesPageState extends State<NovaDevicesPage> {
     );
   }
 
-  Widget _card({required Widget child}) => Container(
-    padding: const EdgeInsets.all(15),
-    decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: _green.withOpacity(.17))),
-    child: child,
+  Widget _card({required Widget child}) => Material(
+    color: _panel,
+    borderRadius: BorderRadius.circular(18),
+    clipBehavior: Clip.antiAlias,
+    child: Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: _green.withOpacity(.17)),
+      ),
+      child: child,
+    ),
   );
 }
