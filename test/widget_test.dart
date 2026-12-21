@@ -10,29 +10,23 @@ void main() {
     expect(find.text('Operating Mode'), findsOneWidget);
   });
 
-  testWidgets('Device Center opens and shows offline handoff information', (tester) async {
+  testWidgets('Device Center opens and exposes offline handoff information', (tester) async {
     await tester.pumpWidget(const NovaApp());
     await tester.tap(find.byTooltip('Devices'));
     await tester.pumpAndSettle();
     expect(find.text('Device Center'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Offline handoff'), 300,
-      scrollable: find.byType(Scrollable).first);
+    // ListView(children: ...) builds its children eagerly, so no scroll gesture is needed.
     expect(find.text('Offline handoff'), findsOneWidget);
   });
 
-  testWidgets('Dress Up opens with hairstyle choices', (tester) async {
+  testWidgets('Dress Up opens and changes the selected hairstyle', (tester) async {
     await tester.pumpWidget(const NovaApp());
     await tester.tap(find.byTooltip('Dress Up'));
     await tester.pumpAndSettle();
     expect(find.text('NOVA Dress Up'), findsOneWidget);
     expect(find.text('Hair Style'), findsOneWidget);
-    final hairChip = find.ancestor(
-      of: find.text('High Ponytail'),
-      matching: find.byType(ChoiceChip),
-    ).first;
-    await tester.scrollUntilVisible(hairChip, 250,
-      scrollable: find.byType(Scrollable).first);
-    await tester.tap(hairChip);
+    expect(find.text('High Ponytail'), findsOneWidget);
+    await tester.tap(find.text('High Ponytail'));
     await tester.pumpAndSettle();
     expect(find.text('High Ponytail • Gaming Streetwear'), findsOneWidget);
   });
