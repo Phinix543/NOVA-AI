@@ -14,6 +14,7 @@ void main() {
     await tester.tap(find.byTooltip('Devices'));
     await tester.pumpAndSettle();
     expect(find.text('Device Center'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Offline handoff'), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text('Offline handoff'), findsOneWidget);
   });
 
@@ -23,6 +24,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('NOVA Dress Up'), findsOneWidget);
     expect(find.text('Hair Style'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('High Ponytail').first, 250, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('High Ponytail').first);
     await tester.pumpAndSettle();
     expect(find.text('High Ponytail • Gaming Streetwear'), findsOneWidget);
