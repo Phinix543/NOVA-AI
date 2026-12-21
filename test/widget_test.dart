@@ -23,7 +23,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('NOVA Dress Up'), findsOneWidget);
     expect(find.text('Hair Style'), findsOneWidget);
-    await tester.tap(find.text('High Ponytail'));
+    await tester.tap(find.text('High Ponytail').first);
     await tester.pumpAndSettle();
     expect(find.text('High Ponytail • Gaming Streetwear'), findsOneWidget);
   });
