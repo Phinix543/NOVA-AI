@@ -9,6 +9,25 @@ void main() {
     expect(find.text('Operating Mode'), findsOneWidget);
   });
 
+  testWidgets('Device Center opens and shows offline handoff information', (tester) async {
+    await tester.pumpWidget(const NovaApp());
+    await tester.tap(find.byTooltip('Devices'));
+    await tester.pumpAndSettle();
+    expect(find.text('Device Center'), findsOneWidget);
+    expect(find.text('Offline handoff'), findsOneWidget);
+  });
+
+  testWidgets('Dress Up opens with hairstyle choices', (tester) async {
+    await tester.pumpWidget(const NovaApp());
+    await tester.tap(find.byTooltip('Dress Up'));
+    await tester.pumpAndSettle();
+    expect(find.text('NOVA Dress Up'), findsOneWidget);
+    expect(find.text('Hair Style'), findsOneWidget);
+    await tester.tap(find.text('High Ponytail'));
+    await tester.pumpAndSettle();
+    expect(find.text('High Ponytail • Gaming Streetwear'), findsOneWidget);
+  });
+
   testWidgets('NOVA mode can be switched', (tester) async {
     await tester.pumpWidget(const NovaApp());
     expect(find.text('Interactive Mode'), findsOneWidget);
