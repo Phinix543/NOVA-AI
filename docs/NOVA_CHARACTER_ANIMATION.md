@@ -33,15 +33,30 @@ Build the runtime around named animation states so final artwork can be connecte
 
 Animations must be subtle, interruptible, and return to idle when complete. Avoid rapid looping, excessive movement, and battery-intensive continuous effects.
 
+## Modular rig architecture
+
+Hair and outfit must have **their own independent rigs**. They follow selected head/body motion through anchor bindings, but do not become children of one shared body skeleton. Their local deformation parameters and secondary-motion/physics state remain independent.
+
+- Body rig owns the main body pose and anchor transforms.
+- Face rig owns eye, blink, brow, mouth/viseme, and expression parameters.
+- Hair rig owns separate fringe, side/back locks, and accessories.
+- Outfit rig owns torso clothing, sleeves, skirt/panels, and loose fabric details.
+- Each module receives configured motion inputs, then applies its own deformation and secondary motion.
+- Changing a hairstyle must not reset body/outfit/face state; changing an outfit must not reset body/hair/face state.
+- Hair and loose clothing must settle independently after body motion stops.
+
+Implementation contract: see [NOVA Modular 2D Rig Architecture](NOVA_MODULAR_RIG.md) and the renderer-neutral coordinator at lib/features/character/nova_modular_rig.dart.
+
 ## Asset contract
 
 Prefer a layered 2D rig source (for example, a Live2D-compatible model) when the user supplies one. Also support a sprite/PNG-sequence fallback so the project is not locked to one vendor/runtime.
 
 Expected logical layers/parameters where available:
 - face/head, eyes/blinks, eyebrows, mouth/visemes
-- front/back hair and hair accessories
-- torso/outfit, sleeves, hands, legs/boots
+- front/back hair and hair accessories, separated into independently movable locks
+- torso/outfit, sleeves, hands, legs/boots, skirt/fabric panels
 - expression and pose variants
+- module pivots, masks/occlusion, and draw order
 
 Do not fabricate missing layers from the reference sheet and claim they are production-ready. The four-view character sheet is a design reference, not a rigged animation asset.
 
@@ -66,12 +81,14 @@ Both platforms must use the same NOVA identity and behavior. Do not treat Window
 
 1. The approved user-supplied final character asset is integrated; no generic placeholder remains.
 2. Idle, blink, greeting, listening, thinking, speaking, and touch/click reactions are demonstrated.
-3. Animation can be interrupted and returns to idle safely.
-4. Character remains visually consistent in portrait, landscape, and Windows layouts.
-5. Performance and memory use are checked on the target Android phone and a Windows build.
-6. Tests verify state transitions and missing-asset fallback behavior.
-7. The user reviews the visual result before it is called final.
+3. Hair and outfit rigs follow body motion while retaining independent secondary motion.
+4. Outfit/hairstyle replacement does not reset unrelated rig modules.
+5. Animation can be interrupted and returns to idle safely.
+6. Character remains visually consistent in portrait, landscape, and Windows layouts.
+7. Performance and memory use are checked on the target Android phone and a Windows build.
+8. Tests verify state transitions and missing-asset fallback behavior.
+9. The user reviews the visual result before it is called final.
 
 ## Current limitation
 
-The supplied character sheets are static multi-view references. They do not contain separated layers, rig parameters, or animation frames. The final animated character cannot honestly be completed until a rigged source or suitable layered/sprite assets are supplied. Development can prepare the runtime and screens now, but must not pretend the character is animated before those assets exist.
+The supplied character sheets are static multi-view references. They do not contain separated layers, rig parameters, or animation frames. The modular coordinator is a renderer-neutral foundation, not a visual rig player. The final animated character cannot honestly be completed until a renderer adapter and the user's layered/rigged final artwork are integrated and tested.
