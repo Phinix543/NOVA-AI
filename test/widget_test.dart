@@ -40,9 +40,9 @@ void main() {
 
   testWidgets('NOVA mode can be switched', (tester) async {
     await tester.pumpWidget(const NovaApp());
-    expect(find.text('Interactive Mode'), findsOneWidget);
+    expect(find.text('INTERACTIVE MODE'), findsOneWidget);
     await tester.tap(find.text('System'));
     await tester.pumpAndSettle();
-    expect(find.text('System Mode'), findsOneWidget);
+    expect(find.text('SYSTEM MODE'), findsOneWidget);
   });
 }
