@@ -1,202 +1,99 @@
-
 # NOVA AI
 ## Cross-Platform Personal AI Agent
 
-NOVA AI is a personal AI agent ecosystem designed for Android and Windows 11.
+NOVA AI is an original personal AI agent ecosystem for Android and Windows 11. Both platforms share core capabilities and visual identity while using platform-appropriate integrations.
 
-Both platforms must provide the same core features and usefulness, with platform-specific integrations where necessary.
+## 1. Core features
 
-## 1. Core Features
-
-- AI Brain and Personal AI Agent
-- AI Chat and Voice Assistant
-- Memory System
+- AI Agent, chat, voice, and user-controlled memory
 - System Mode and Interactive Mode
-- NOVA Character and Expressions
-- Dress Up: Outfit and Hair Style
-- Dynamic Island
-- Live Wallpaper
-- NOVA Care
-- NOVA Technology
-- NOVA Live
-- Game Assistant
-- NOVA Dock
-- Settings
-- Android and Windows Device Pairing
+- Animated 2D NOVA character, expressions, and reactions
+- Dress Up: outfit and hairstyle variations
+- Dynamic Island-style companion
+- Live wallpaper, NOVA Care, NOVA Technology, NOVA Live
+- Cosmetic Game Assistant, NOVA Dock, and settings
+- Secure Android/Windows device pairing
 
-## 2. Visual Identity
+## 2. Visual identity
 
-- Main colors: black, emerald green, neon green, cyan and turquoise.
-- Futuristic gaming interface.
-- Clean layout, not visually crowded.
-- Official NOVA character must retain its approved design.
-- Main interface uses a futuristic spaceship/control-room background.
+- Black/dark foundation with emerald, neon green, cyan, and turquoise accents.
+- Futuristic gaming/control-room environment with a space-window background.
+- Clean, uncluttered composition.
+- Home layout keeps NOVA as the visual focus, with navigation and feature controls arranged around the character.
+- Android portrait/landscape and Windows desktop layouts are designed intentionally, not simply scaled versions of one another.
+- Keep the approved NOVA design consistent; do not substitute generic icons or unrelated character art.
 
-## 3. AI Agent
+## 3. NOVA character
 
-NOVA is more than a chatbot. It should understand goals, plan tasks, execute permitted actions, monitor progress and report results.
+**NOVA is an animated 2D anime companion, not a 3D model.**
 
-Sensitive actions require user approval.
+The current primary visual reference is the emerald-haired bob character sheet with teal highlights and futuristic black/white/cyan outfit direction. The white-haired sheet is an alternate design reference and does not replace the primary character without user approval.
 
-## 4. Operating Modes
+The character runtime must support:
+- idle breathing/blinking and subtle hair/accessory motion
+- greeting, listening, thinking, and speaking states
+- mouth movement driven by speech timing when available
+- happy, confused, surprised, and other approved expressions
+- tap/click reactions with cooldowns
+- interruption and safe return to idle
+
+Prefer a layered 2D rig when the user supplies a suitable rigged source. Support sprite/PNG-sequence animation as a fallback. Static multi-view character sheets are design references, not rigged assets. Do not claim animation is complete until the final artwork and animation source are integrated and tested.
+
+Detailed requirements: [NOVA Character Animation](NOVA_CHARACTER_ANIMATION.md).
+
+## 4. AI Agent and operating modes
+
+NOVA should understand goals, plan tasks, execute permitted actions, monitor progress, and report verified outcomes. Sensitive actions require user approval.
 
 ### System Mode
-Prioritizes AI Agent functions, system information and task management.
+Prioritizes agent tasks, system information, and task management. The character may be minimized or shown as a compact companion.
 
 ### Interactive Mode
-Provides character interactions, expressions, voice and visual responses.
+Shows NOVA prominently and enables character reactions, expressions, voice, and touch/click interaction.
 
 Both modes retain the same core AI Agent capabilities.
 
-## 5. Device Pairing
+## 5. Device pairing
 
 Android and Windows devices can pair using a QR code or one-time pairing code.
 
-Features:
-- Device status and last-seen information.
-- User-approved notification synchronization.
-- Task and status handoff.
-- Selected settings synchronization.
-- Secure event queue when a device is offline.
-- Automatic synchronization after reconnection.
-- Pause, unpair and synchronization controls.
+- Show paired status and last-seen information.
+- Sync only user-approved notifications, task status, handoff data, and selected settings.
+- Queue eligible events securely while offline and synchronize after reconnection.
+- Provide pause, unpair, category controls, and clear-data controls.
+- Never imply a powered-off device can receive live messages.
 
-Offline devices cannot receive live messages. Eligible events must be queued securely until reconnection.
-
-## 6. Platform Support
+## 6. Platform support
 
 ### Android
-- Installable APK.
-- Android system integrations.
-- Dynamic Island overlay where permitted.
-- Android Live Wallpaper.
+- Installable APK and Android-specific system integrations.
+- In-app character first; optional Dynamic Island-style overlay only with explicit permission and compatibility checks.
+- Android live wallpaper where supported.
 
 ### Windows 11
-- Installable Windows application.
-- Desktop companion and wallpaper implementation.
-- Windows system integrations.
-- Equivalent core AI Agent functionality.
+- Desktop companion and user-controlled floating/always-on-top presentation.
+- Windows-specific dock, wallpaper, and system integrations.
+- Same core agent, chat, voice, memory, and character capabilities as Android.
 
-## 7. Privacy and Security
+## 7. Privacy and safety
 
-- Explicit permission controls.
-- User approval for sensitive operations.
-- Secure device pairing.
+- Explicit permission controls and user approval for sensitive actions.
+- Secure, revocable device pairing.
 - No unrestricted remote control.
 - User-controlled memory and data management.
+- Game Assistant is limited to cosmetic display tools; no gameplay automation.
 
-## 8. Development Roadmap
+## 8. Development roadmap
 
-1. Project foundation and shared architecture.
-2. Main interface and navigation.
-3. NOVA character and animations.
-4. Dress Up system.
-5. AI Chat and Voice.
-6. Online and Offline AI.
-7. AI Agent and Memory.
-8. Dynamic Island.
-9. NOVA Care, Technology and Live.
-10. Game Assistant and Dock.
-11. Android and Windows device pairing.
-12. Testing and release builds.
-
-# NOVA AI
-## Cross-Platform Personal AI Agent
-
-NOVA AI is a personal AI agent ecosystem designed for Android and Windows 11.
-
-Both platforms must provide the same core features and usefulness, with platform-specific integrations where necessary.
-
-## 1. Core Features
-
-- AI Brain and Personal AI Agent
-- AI Chat and Voice Assistant
-- Memory System
-- System Mode and Interactive Mode
-- NOVA Character and Expressions
-- Dress Up: Outfit and Hair Style
-- Dynamic Island
-- Live Wallpaper
-- NOVA Care
-- NOVA Technology
-- NOVA Live
-- Game Assistant
-- NOVA Dock
-- Settings
-- Android and Windows Device Pairing
-
-## 2. Visual Identity
-
-- Main colors: black, emerald green, neon green, cyan and turquoise.
-- Futuristic gaming interface.
-- Clean layout, not visually crowded.
-- Official NOVA character must retain its approved design.
-- Main interface uses a futuristic spaceship/control-room background.
-
-## 3. AI Agent
-
-NOVA is more than a chatbot. It should understand goals, plan tasks, execute permitted actions, monitor progress and report results.
-
-Sensitive actions require user approval.
-
-## 4. Operating Modes
-
-### System Mode
-Prioritizes AI Agent functions, system information and task management.
-
-### Interactive Mode
-Provides character interactions, expressions, voice and visual responses.
-
-Both modes retain the same core AI Agent capabilities.
-
-## 5. Device Pairing
-
-Android and Windows devices can pair using a QR code or one-time pairing code.
-
-Features:
-- Device status and last-seen information.
-- User-approved notification synchronization.
-- Task and status handoff.
-- Selected settings synchronization.
-- Secure event queue when a device is offline.
-- Automatic synchronization after reconnection.
-- Pause, unpair and synchronization controls.
-
-Offline devices cannot receive live messages. Eligible events must be queued securely until reconnection.
-
-## 6. Platform Support
-
-### Android
-- Installable APK.
-- Android system integrations.
-- Dynamic Island overlay where permitted.
-- Android Live Wallpaper.
-
-### Windows 11
-- Installable Windows application.
-- Desktop companion and wallpaper implementation.
-- Windows system integrations.
-- Equivalent core AI Agent functionality.
-
-## 7. Privacy and Security
-
-- Explicit permission controls.
-- User approval for sensitive operations.
-- Secure device pairing.
-- No unrestricted remote control.
-- User-controlled memory and data management.
-
-## 8. Development Roadmap
-
-1. Project foundation and shared architecture.
-2. Main interface and navigation.
-3. NOVA character and animations.
-4. Dress Up system.
-5. AI Chat and Voice.
-6. Online and Offline AI.
-7. AI Agent and Memory.
-8. Dynamic Island.
-9. NOVA Care, Technology and Live.
-10. Game Assistant and Dock.
-11. Android and Windows device pairing.
-12. Testing and release builds.
+1. Foundation and shared architecture.
+2. Home redesign and responsive navigation.
+3. Animated 2D character runtime and final asset integration.
+4. Dress Up and expression system.
+5. Chat and voice.
+6. AI provider integration and agent task execution.
+7. Memory and privacy controls.
+8. Dynamic Island / Windows desktop companion.
+9. NOVA Care, Technology, Live, and Dock.
+10. Game Assistant and approved platform integrations.
+11. Secure Android/Windows pairing.
+12. Cross-platform testing, packaging, and release.
