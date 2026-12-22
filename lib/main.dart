@@ -257,7 +257,9 @@ class _NovaHomeState extends State<NovaHome> {
     ),
   );
 
-  Widget _dressUpShortcut() => Material(
+  Widget _dressUpShortcut() => Tooltip(
+    message: 'Dress Up',
+    child: Material(
     color: const Color(0xD9101B20),
     borderRadius: BorderRadius.circular(18),
     child: InkWell(
@@ -280,7 +282,7 @@ class _NovaHomeState extends State<NovaHome> {
         ),
       ),
     ),
-  );
+  ));
 
   Widget _quickFeatureDock(bool landscape) {
     final features = <({String label, IconData icon, int target})>[
