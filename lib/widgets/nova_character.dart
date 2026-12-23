@@ -1,14 +1,31 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-/// Animated 2D NOVA portrait. The painter is intentionally self-contained so
-/// the official user-supplied character artwork can replace it later without
-/// changing the surrounding home-screen layout.
+enum NovaSkin { original, azureMint, emeraldArmor }
+
+extension NovaSkinLabel on NovaSkin {
+  String get label => switch (this) {
+    NovaSkin.original => 'Original',
+    NovaSkin.azureMint => 'Azure Mint',
+    NovaSkin.emeraldArmor => 'Emerald Armor',
+  };
+}
+
+/// Lightweight animated 2D NOVA illustration. The skin enum is the hook for
+/// replacing these vector previews with the user's final layered character art.
 class NovaCharacter extends StatefulWidget {
-  const NovaCharacter({super.key, this.width = 190, this.height = 210});
+  const NovaCharacter({
+    super.key,
+    this.width = 190,
+    this.height = 230,
+    this.skin = NovaSkin.original,
+    this.compact = false,
+  });
 
   final double width;
   final double height;
+  final NovaSkin skin;
+  final bool compact;
 
   @override
   State<NovaCharacter> createState() => _NovaCharacterState();
@@ -18,7 +35,7 @@ class _NovaCharacterState extends State<NovaCharacter>
     with SingleTickerProviderStateMixin {
   late final AnimationController _idle = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 3200),
+    duration: const Duration(milliseconds: 3400),
   )..repeat();
 
   @override
@@ -29,180 +46,181 @@ class _NovaCharacterState extends State<NovaCharacter>
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _idle,
-        builder: (context, _) => CustomPaint(
-          size: Size(widget.width, widget.height),
-          painter: _NovaPainter(_idle.value),
-        ),
-      );
+    animation: _idle,
+    builder: (context, _) => CustomPaint(
+      size: Size(widget.width, widget.height),
+      painter: _NovaPainter(_idle.value, widget.skin),
+    ),
+  );
 }
 
 class _NovaPainter extends CustomPainter {
-  _NovaPainter(this.phase);
+  _NovaPainter(this.phase, this.skin);
   final double phase;
+  final NovaSkin skin;
 
-  static const ink = Color(0xFF071319);
-  static const hair = Color(0xFF075B4D);
-  static const hairLight = Color(0xFF16A88B);
   static const cyan = Color(0xFF35E6E8);
-  static const skin = Color(0xFFFFD7C9);
+  static const skinTone = Color(0xFFFFDCCF);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = math.min(size.width / 220, size.height / 250);
+    final scale = math.min(size.width / 220, size.height / 270);
     canvas.save();
     canvas.translate((size.width - 220 * scale) / 2,
-        (size.height - 250 * scale) / 2);
+        (size.height - 270 * scale) / 2);
     canvas.scale(scale);
 
-    final bob = math.sin(phase * math.pi * 2) * 2.3;
+    final bob = math.sin(phase * math.pi * 2) * 2.0;
     final blink = _blinkAmount(phase);
+    final longHair = skin == NovaSkin.azureMint;
+    final armor = skin == NovaSkin.emeraldArmor;
+    final hair = skin == NovaSkin.azureMint
+        ? const Color(0xFFDDE8F4)
+        : armor ? const Color(0xFF063E3B) : const Color(0xFF075B4D);
+    final hairShade = skin == NovaSkin.azureMint
+        ? const Color(0xFF9DB8C9)
+        : armor ? const Color(0xFF021F26) : const Color(0xFF04362F);
+    final hairTip = skin == NovaSkin.azureMint
+        ? const Color(0xFF28E5C2)
+        : const Color(0xFF16C9A5);
+    final outfit = armor ? const Color(0xFFECF6F5)
+        : longHair ? const Color(0xFFF0F5F5) : const Color(0xFF111E25);
+    final trim = Paint()..color = hairTip..style = PaintingStyle.stroke..strokeWidth = 2.2;
 
-    // Soft cyan/emerald aura and orbital rings.
     final aura = Paint()
-      ..shader = const RadialGradient(colors: [
-        Color(0x5536E8C2), Color(0x2222C9D5), Color(0x0010A88B)
-      ]).createShader(const Rect.fromCircle(center: Offset(110, 119), radius: 108));
-    canvas.drawCircle(const Offset(110, 119), 108, aura);
-    final orbit = Paint()
-      ..color = const Color(0x6634DCC8)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.1;
-    canvas.drawOval(const Rect.fromCenter(center: const Offset(110, 119),
-        width: 194, height: 222), orbit);
-    canvas.drawOval(Rect.fromCenter(center: Offset(110, 119),
-        width: 176 + bob, height: 205 - bob), orbit..color = const Color(0x3335E6E8));
+      ..shader = RadialGradient(colors: [
+        hairTip.withOpacity(.28), const Color(0x2222C9D5), const Color(0x0010A88B)
+      ]).createShader(const Rect.fromCircle(center: const Offset(110, 126), radius: 112));
+    canvas.drawCircle(const Offset(110, 126), 112, aura);
+    final orbit = Paint()..color = hairTip.withOpacity(.48)
+      ..style = PaintingStyle.stroke..strokeWidth = 1;
+    canvas.drawOval(const Rect.fromCenter(center: const Offset(110, 128), width: 190, height: 238), orbit);
 
     canvas.save();
     canvas.translate(0, bob);
 
-    // Back hair silhouette.
+    // Long flowing hair for Azure Mint; compact layered silhouette for other skins.
     final backHair = Path()
-      ..moveTo(47, 111)
-      ..cubicTo(38, 58, 63, 25, 111, 24)
-      ..cubicTo(166, 21, 187, 61, 177, 126)
-      ..lineTo(166, 205)
-      ..cubicTo(151, 220, 68, 221, 52, 199)
+      ..moveTo(48, 112)
+      ..cubicTo(34, 48, 63, 16, 111, 18)
+      ..cubicTo(168, 17, 188, 57, 174, 118)
+      ..cubicTo(longHair ? 207 : 183, longHair ? 190 : 166,
+          longHair ? 195 : 169, longHair ? 244 : 197)
+      ..cubicTo(151, longHair ? 262 : 214, 70, longHair ? 261 : 213, 48, longHair ? 193 : 184)
       ..close();
     _fill(canvas, backHair, hair);
-    _shadow(canvas, backHair, const Color(0x8834E6C7), 13);
+    _shadow(canvas, backHair, hairTip.withOpacity(.45), 12);
 
-    // Neck and shoulders.
+    // Torso, shoulders and clean futuristic collar.
     final body = Path()
-      ..moveTo(83, 158)..lineTo(82, 179)
-      ..cubicTo(55, 184, 36, 196, 29, 225)
-      ..lineTo(191, 225)
-      ..cubicTo(183, 194, 164, 184, 138, 179)
-      ..lineTo(137, 158)..close();
-    _fill(canvas, body, const Color(0xFF111E25));
-    final collar = Path()
-      ..moveTo(78, 181)..lineTo(110, 207)..lineTo(143, 181)
-      ..lineTo(132, 174)..lineTo(88, 174)..close();
-    _fill(canvas, collar, const Color(0xFF071014));
-    final trim = Paint()..color = cyan..style = PaintingStyle.stroke..strokeWidth = 2;
-    canvas.drawLine(const Offset(78, 182), const Offset(110, 207), trim);
-    canvas.drawLine(const Offset(143, 182), const Offset(110, 207), trim);
+      ..moveTo(82, 157)..lineTo(81, 181)
+      ..cubicTo(52, 185, 35, 202, 28, 246)
+      ..lineTo(192, 246)
+      ..cubicTo(184, 202, 166, 185, 139, 181)
+      ..lineTo(138, 157)..close();
+    _fill(canvas, body, outfit);
+    final chest = Path()
+      ..moveTo(77, 180)..lineTo(110, 211)..lineTo(143, 180)
+      ..lineTo(132, 172)..lineTo(88, 172)..close();
+    _fill(canvas, chest, armor || longHair ? const Color(0xFF172B31) : const Color(0xFF071014));
+    canvas.drawLine(const Offset(78, 181), const Offset(110, 211), trim);
+    canvas.drawLine(const Offset(142, 181), const Offset(110, 211), trim);
+    if (armor) {
+      final shoulder = Paint()..color = const Color(0xFF21D9D2);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(25, 192, 32, 19), const Radius.circular(7)), shoulder);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(163, 192, 32, 19), const Radius.circular(7)), shoulder);
+      canvas.drawLine(const Offset(42, 211), const Offset(55, 232), trim);
+      canvas.drawLine(const Offset(178, 211), const Offset(165, 232), trim);
+    }
 
-    // Face and ears.
-    canvas.drawOval(const Rect.fromLTWH(56, 57, 18, 30), Paint()..color = skin);
-    canvas.drawOval(const Rect.fromLTWH(146, 57, 18, 30), Paint()..color = skin);
+    // Face.
+    canvas.drawOval(const Rect.fromLTWH(55, 56, 18, 31), Paint()..color = skinTone);
+    canvas.drawOval(const Rect.fromLTWH(147, 56, 18, 31), Paint()..color = skinTone);
     final face = Path()
-      ..moveTo(62, 61)
-      ..cubicTo(61, 34, 83, 29, 110, 29)
-      ..cubicTo(140, 29, 160, 44, 158, 78)
-      ..cubicTo(157, 120, 137, 153, 110, 157)
+      ..moveTo(62, 61)..cubicTo(61, 34, 83, 28, 110, 28)
+      ..cubicTo(140, 28, 160, 44, 158, 79)
+      ..cubicTo(157, 121, 137, 153, 110, 157)
       ..cubicTo(82, 153, 63, 119, 62, 82)..close();
-    _fill(canvas, face, skin);
+    _fill(canvas, face, skinTone);
+    final blush = Paint()..color = const Color(0x44F28F9B);
+    canvas.drawOval(const Rect.fromLTWH(67, 106, 26, 10), blush);
+    canvas.drawOval(const Rect.fromLTWH(127, 106, 26, 10), blush);
 
-    // Face shading.
-    final cheek = Paint()..color = const Color(0x44F28F9B);
-    canvas.drawOval(const Rect.fromLTWH(67, 104, 27, 12), cheek);
-    canvas.drawOval(const Rect.fromLTWH(127, 104, 27, 12), cheek);
-
-    // Hair fringe, layered bob and teal highlights.
+    // Fringe and side locks; each skin has its own silhouette and palette.
     final fringe = Path()
-      ..moveTo(48, 94)
-      ..cubicTo(40, 45, 65, 15, 111, 17)
-      ..cubicTo(158, 16, 183, 47, 174, 97)
-      ..cubicTo(158, 88, 149, 77, 144, 63)
-      ..cubicTo(128, 82, 105, 84, 89, 69)
-      ..cubicTo(78, 86, 64, 94, 48, 94)..close();
-    _fill(canvas, fringe, const Color(0xFF06483F));
-    final lock = Path()
-      ..moveTo(53, 78)..cubicTo(41, 123, 51, 168, 67, 184)
-      ..cubicTo(72, 151, 69, 115, 78, 83)..close();
-    _fill(canvas, lock, hair);
+      ..moveTo(47, 95)..cubicTo(39, 43, 65, 14, 111, 16)
+      ..cubicTo(158, 15, 183, 47, 174, 96)
+      ..cubicTo(157, 88, 148, 76, 143, 62)
+      ..cubicTo(127, 82, 104, 83, 89, 68)
+      ..cubicTo(77, 86, 62, 94, 47, 95)..close();
+    _fill(canvas, fringe, hairShade);
+    final leftLock = Path()
+      ..moveTo(53, 75)..cubicTo(longHair ? 30 : 40, 130, 48, longHair ? 213 : 161, longHair ? 24 : 67, longHair ? 245 : 188)
+      ..cubicTo(79, longHair ? 205 : 151, 69, 111, 78, 82)..close();
     final rightLock = Path()
-      ..moveTo(151, 69)..cubicTo(178, 98, 175, 155, 155, 184)
-      ..cubicTo(151, 147, 155, 108, 139, 81)..close();
+      ..moveTo(151, 70)..cubicTo(longHair ? 190 : 179, 120, longHair ? 190 : 176, longHair ? 212 : 159, longHair ? 197 : 154, longHair ? 245 : 188)
+      ..cubicTo(141, longHair ? 203 : 151, 154, 109, 139, 81)..close();
+    _fill(canvas, leftLock, hair);
     _fill(canvas, rightLock, hair);
-    final highlight = Paint()
-      ..color = const Color(0xFF20C9A5)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    canvas.drawPath(Path()..moveTo(62, 56)..quadraticBezierTo(53, 103, 64, 145), highlight);
-    canvas.drawPath(Path()..moveTo(158, 60)..quadraticBezierTo(171, 105, 158, 145), highlight);
-    canvas.drawPath(Path()..moveTo(91, 28)..quadraticBezierTo(119, 18, 145, 37), highlight..strokeWidth = 2);
+    final highlights = Paint()..color = hairTip..style = PaintingStyle.stroke
+      ..strokeWidth = 3..strokeCap = StrokeCap.round;
+    canvas.drawPath(Path()..moveTo(62, 55)..quadraticBezierTo(50, 119, longHair ? 39 : 64, longHair ? 220 : 151), highlights);
+    canvas.drawPath(Path()..moveTo(158, 58)..quadraticBezierTo(171, 119, longHair ? 181 : 156, longHair ? 220 : 151), highlights);
+    canvas.drawPath(Path()..moveTo(91, 28)..quadraticBezierTo(119, 18, 145, 37), highlights..strokeWidth = 2);
 
-    // Cyan hair clip.
-    final clip = RRect.fromRectAndRadius(const Rect.fromLTWH(145, 39, 24, 8), const Radius.circular(4));
-    canvas.save();
-    canvas.rotate(.25);
-    canvas.translate(-3, 0);
-    canvas.drawRRect(clip, Paint()..color = cyan);
-    canvas.restore();
+    // Horn-like cyan accents on Azure Mint, clip motif on Original, tech fins on Armor.
+    if (longHair) {
+      final horn = Path()..moveTo(68, 45)..lineTo(77, 8)..lineTo(91, 43)..close();
+      final horn2 = Path()..moveTo(130, 43)..lineTo(145, 8)..lineTo(153, 48)..close();
+      _fill(canvas, horn, hairTip);
+      _fill(canvas, horn2, hairTip);
+    } else if (armor) {
+      final fin = Path()..moveTo(55, 74)..lineTo(35, 91)..lineTo(54, 107)..close();
+      final fin2 = Path()..moveTo(165, 74)..lineTo(185, 91)..lineTo(166, 107)..close();
+      _fill(canvas, fin, const Color(0xFF21D9D2));
+      _fill(canvas, fin2, const Color(0xFF21D9D2));
+    } else {
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(145, 39, 24, 8), const Radius.circular(4)), Paint()..color = cyan);
+    }
 
-    // Eyes blink subtly; eye color remains teal.
-    final eyeY = 94.0;
+    // Expressive teal eyes with periodic blink.
     final eyeHeight = 13 * (1 - blink * .92);
-    final eyePaint = Paint()..color = const Color(0xFF087E78);
-    canvas.drawOval(Rect.fromCenter(center: Offset(88, eyeY), width: 17, height: math.max(1.2, eyeHeight)), eyePaint);
-    canvas.drawOval(Rect.fromCenter(center: Offset(132, eyeY), width: 17, height: math.max(1.2, eyeHeight)), eyePaint);
+    final eye = Paint()..color = const Color(0xFF078E83);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(88, 94), width: 17, height: math.max(1.2, eyeHeight)), eye);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(132, 94), width: 17, height: math.max(1.2, eyeHeight)), eye);
     if (blink < .75) {
       final shine = Paint()..color = Colors.white.withOpacity(1 - blink);
       canvas.drawCircle(const Offset(91, 91), 2.7, shine);
       canvas.drawCircle(const Offset(135, 91), 2.7, shine);
     }
-    final brow = Paint()..color = const Color(0xFF075448)..strokeWidth = 2.5..strokeCap = StrokeCap.round;
+    final brow = Paint()..color = hairShade..strokeWidth = 2.5..strokeCap = StrokeCap.round;
     canvas.drawLine(const Offset(78, 79), const Offset(96, 77), brow);
     canvas.drawLine(const Offset(124, 77), const Offset(142, 79), brow);
-
-    // Small friendly smile.
-    final smile = Path()
-      ..moveTo(101, 121)
-      ..quadraticBezierTo(110, 129, 120, 121);
+    final smile = Path()..moveTo(101, 121)..quadraticBezierTo(110, 129, 120, 121);
     canvas.drawPath(smile, Paint()..color = const Color(0xFFB86D72)
       ..style = PaintingStyle.stroke..strokeWidth = 2.2..strokeCap = StrokeCap.round);
 
-    // Jacket seams and shoulder accents.
-    final seam = Paint()..color = const Color(0xFF16A88B)..style = PaintingStyle.stroke..strokeWidth = 2;
-    canvas.drawLine(const Offset(44, 216), const Offset(73, 194), seam);
-    canvas.drawLine(const Offset(176, 216), const Offset(147, 194), seam);
-    canvas.drawCircle(const Offset(110, 222), 4, Paint()..color = cyan);
-
-    canvas.restore(); // idle bob
+    // Jacket seams and luminous details.
+    canvas.drawLine(const Offset(43, 235), const Offset(75, 197), trim);
+    canvas.drawLine(const Offset(177, 235), const Offset(145, 197), trim);
+    canvas.drawCircle(const Offset(110, 231), 4, Paint()..color = cyan);
+    canvas.restore();
     canvas.restore();
   }
 
   double _blinkAmount(double t) {
     final p = (t * 3) % 1;
-    if (p < .055) return math.sin((p / .055) * math.pi);
-    return 0;
+    return p < .055 ? math.sin((p / .055) * math.pi) : 0;
   }
 
-  void _fill(Canvas canvas, Path path, Color color) {
-    canvas.drawPath(path, Paint()..color = color..style = PaintingStyle.fill);
-  }
-
+  void _fill(Canvas canvas, Path path, Color color) =>
+      canvas.drawPath(path, Paint()..color = color);
   void _shadow(Canvas canvas, Path path, Color color, double blur) {
-    canvas.drawPath(path, Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur));
+    canvas.drawPath(path, Paint()..color = color..style = PaintingStyle.stroke
+      ..strokeWidth = 2..maskFilter = MaskFilter.blur(BlurStyle.normal, blur));
   }
 
   @override
-  bool shouldRepaint(covariant _NovaPainter oldDelegate) => oldDelegate.phase != phase;
+  bool shouldRepaint(covariant _NovaPainter old) =>
+      old.phase != phase || old.skin != skin;
 }
