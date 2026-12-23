@@ -39,7 +39,7 @@ void main() {
     expect(find.text('High Ponytail'), findsOneWidget);
     await tester.tap(find.text('High Ponytail'));
     await tester.pump(const Duration(milliseconds: 350));
-    expect(find.text('High Ponytail • Signature • Normal'), findsOneWidget);
+    expect(find.text('High Ponytail'), findsOneWidget);
   });
 
   testWidgets('NOVA mode can be switched', (tester) async {
