@@ -19,8 +19,8 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
   String outfit = 'Signature';
 
   static const expressions = ['Normal', 'Happy', 'Thinking', 'Wink'];
-  static const hairStyles = ['Default', 'Layered Bob', 'Long Flow'];
-  static const outfits = ['Signature', 'Tech Suit', 'Armor'];
+  static const hairStyles = ['Default', 'Layered Bob', 'High Ponytail', 'Twin Tail', 'Medium Wolf Cut', 'Half-Up Hair', 'Long Hime Cut'];
+  static const outfits = ['Signature', 'GT Racing', 'GT Academy', 'Cyber Street', 'Mecha Armor'];
 
   @override
   Widget build(BuildContext context) {
@@ -58,20 +58,23 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
         const SizedBox(height: 18),
         _sectionTitle('CHARACTER SKINS'),
         const SizedBox(height: 10),
-        Row(children: [
-          Expanded(child: _skinCard(NovaSkin.original, 'Official base', 'Emerald bob')),
-          const SizedBox(width: 8),
-          Expanded(child: _skinCard(NovaSkin.azureMint, 'Azure Mint', 'Silver → mint')),
-          const SizedBox(width: 8),
-          Expanded(child: _skinCard(NovaSkin.emeraldArmor, 'Emerald Armor', 'Tech armor')),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _skinCard(NovaSkin.original, 'Original NOVA', 'Signature'),
+          _skinCard(NovaSkin.azureMint, 'Azure Mint', 'Silver / mint'),
+          _skinCard(NovaSkin.emeraldArmor, 'Emerald Mecha', 'Armor'),
+          _skinCard(NovaSkin.gtRacing, 'GT Racing', 'Racing suit'),
+          _skinCard(NovaSkin.gtAcademy, 'GT Academy', 'Uniform'),
+          _skinCard(NovaSkin.cyberStreet, 'Cyber Street', 'Oversized jacket'),
         ]),
+        const SizedBox(height: 14),
+        _rigPanel(),
         const SizedBox(height: 18),
         _group('Hair style', hairStyles, hair, (v) => setState(() => hair = v)),
         _group('Outfit style', outfits, outfit, (v) => setState(() => outfit = v)),
         _group('Expression', expressions, expression, (v) => setState(() => expression = v)),
         const Padding(
           padding: EdgeInsets.only(top: 4, bottom: 16),
-          child: Text('Preview animasi 2D ini adalah ilustrasi vektor sementara. Referensi turnaround yang kamu kirim tetap menjadi acuan untuk pembuatan aset karakter final dan rig animasi.',
+          child: Text('Preview saat ini masih ilustrasi vektor 2D. Profil rig tiap outfit sudah dipisahkan; mesh, skinning weights, dan animasi final akan dipasang bersama aset karakter ber-rig.',
             style: TextStyle(color: Colors.white54, fontSize: 11, height: 1.45)),
         ),
       ],
@@ -101,7 +104,10 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
         ),
         child: Column(children: [
           Icon(value == NovaSkin.azureMint ? Icons.auto_awesome
-            : value == NovaSkin.emeraldArmor ? Icons.shield_moon_outlined : Icons.person_outline,
+            : value == NovaSkin.emeraldArmor ? Icons.shield_moon_outlined
+            : value == NovaSkin.gtRacing ? Icons.speed_rounded
+            : value == NovaSkin.gtAcademy ? Icons.school_rounded
+            : value == NovaSkin.cyberStreet ? Icons.bolt_rounded : Icons.person_outline,
             color: selected ? _cyan : Colors.white60, size: 22),
           const SizedBox(height: 7),
           Text(title, textAlign: TextAlign.center,
@@ -112,6 +118,40 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
             style: const TextStyle(fontSize: 8, color: Colors.white54)),
         ]),
       ),
+    );
+  }
+
+  Widget _rigPanel() {
+    final rig = skin.outfitRig;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: _panel,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: _cyan.withOpacity(.22)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Row(children: [
+          Icon(Icons.accessibility_new_rounded, color: _cyan, size: 18),
+          SizedBox(width: 8),
+          Text('OUTFIT RIG PROFILE', style: TextStyle(
+            color: _cyan, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.2)),
+        ]),
+        const SizedBox(height: 8),
+        Text(rig.id, style: const TextStyle(fontWeight: FontWeight.w800)),
+        const SizedBox(height: 4),
+        Text('Clothing layer: ${rig.clothingLayer}',
+          style: const TextStyle(color: Colors.white60, fontSize: 11)),
+        Text('${rig.bones.length} rig joints • independent outfit profile',
+          style: const TextStyle(color: Colors.white60, fontSize: 11)),
+        if (rig.secondaryMotion)
+          const Text('Secondary motion profile: enabled',
+            style: TextStyle(color: _green, fontSize: 10)),
+        const SizedBox(height: 8),
+        const Text('Rig profile ini adalah kontrak untuk aset outfit. Skinning weights, mesh, dan uji deformasi final harus dipasang saat aset karakter ber-rig diimpor.',
+          style: TextStyle(color: Colors.white54, fontSize: 10, height: 1.4)),
+      ]),
     );
   }
 
