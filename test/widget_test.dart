@@ -31,7 +31,11 @@ void main() {
     await tester.tap(find.byTooltip('Dress Up'));
     await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('NOVA Dress Up'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Hair style'), 300,
+        scrollable: find.byType(Scrollable).last);
     expect(find.text('Hair style'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('High Ponytail'), 200,
+        scrollable: find.byType(Scrollable).last);
     expect(find.text('High Ponytail'), findsOneWidget);
     await tester.tap(find.text('High Ponytail'));
     await tester.pump(const Duration(milliseconds: 350));
