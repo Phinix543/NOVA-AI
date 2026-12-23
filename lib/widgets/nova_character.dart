@@ -144,11 +144,11 @@ class _NovaPainter extends CustomPainter {
     final aura = Paint()
       ..shader = RadialGradient(colors: [
         hairTip.withOpacity(.28), const Color(0x2222C9D5), const Color(0x0010A88B)
-      ]).createShader(const Rect.fromCircle(center: const Offset(110, 126), radius: 112));
+      ]).createShader(Rect.fromCircle(center: const Offset(110, 126), radius: 112));
     canvas.drawCircle(const Offset(110, 126), 112, aura);
     final orbit = Paint()..color = hairTip.withOpacity(.48)
       ..style = PaintingStyle.stroke..strokeWidth = 1;
-    canvas.drawOval(const Rect.fromCenter(center: const Offset(110, 128), width: 190, height: 238), orbit);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(110, 128), width: 190, height: 238), orbit);
 
     canvas.save();
     canvas.translate(0, bob);
@@ -159,7 +159,8 @@ class _NovaPainter extends CustomPainter {
       ..cubicTo(34, 48, 63, 16, 111, 18)
       ..cubicTo(168, 17, 188, 57, 174, 118)
       ..cubicTo(longHair ? 207 : 183, longHair ? 190 : 166,
-          longHair ? 195 : 169, longHair ? 244 : 197)
+          longHair ? 195 : 169, longHair ? 244 : 197,
+          longHair ? 178 : 154, longHair ? 251 : 205)
       ..cubicTo(151, longHair ? 262 : 214, 70, longHair ? 261 : 213, 48, longHair ? 193 : 184)
       ..close();
     _fill(canvas, backHair, hair);
