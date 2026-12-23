@@ -1,13 +1,64 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-enum NovaSkin { original, azureMint, emeraldArmor }
+enum NovaSkin { original, azureMint, emeraldArmor, gtRacing, gtAcademy, cyberStreet }
+
+/// Outfit-specific rig contract. Each outfit receives its own rig identity;
+/// final mesh weights and deformation are supplied with the imported character assets.
+class NovaOutfitRigProfile {
+  const NovaOutfitRigProfile({
+    required this.id,
+    required this.clothingLayer,
+    required this.bones,
+    this.secondaryMotion = false,
+  });
+
+  final String id;
+  final String clothingLayer;
+  final List<String> bones;
+  final bool secondaryMotion;
+}
+
+extension NovaSkinRig on NovaSkin {
+  NovaOutfitRigProfile get outfitRig => switch (this) {
+    NovaSkin.original => const NovaOutfitRigProfile(
+      id: 'rig_nova_signature_v1', clothingLayer: 'signature_outfit',
+      bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'knee_l', 'knee_r'],
+    ),
+    NovaSkin.azureMint => const NovaOutfitRigProfile(
+      id: 'rig_azure_mint_v1', clothingLayer: 'azure_mint_dress',
+      bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'skirt_l', 'skirt_r'],
+      secondaryMotion: true,
+    ),
+    NovaSkin.emeraldArmor => const NovaOutfitRigProfile(
+      id: 'rig_emerald_mecha_v1', clothingLayer: 'mecha_armor',
+      bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'arm_guard_l', 'arm_guard_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'knee_l', 'knee_r', 'shin_l', 'shin_r'],
+    ),
+    NovaSkin.gtRacing => const NovaOutfitRigProfile(
+      id: 'rig_gt_racing_v1', clothingLayer: 'gt_racing_suit',
+      bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'knee_l', 'knee_r'],
+    ),
+    NovaSkin.gtAcademy => const NovaOutfitRigProfile(
+      id: 'rig_gt_academy_v1', clothingLayer: 'gt_academy_uniform',
+      bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'skirt_l', 'skirt_r'],
+      secondaryMotion: true,
+    ),
+    NovaSkin.cyberStreet => const NovaOutfitRigProfile(
+      id: 'rig_cyber_street_v1', clothingLayer: 'cyber_streetwear',
+      bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'jacket_l', 'jacket_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r'],
+      secondaryMotion: true,
+    ),
+  };
+}
 
 extension NovaSkinLabel on NovaSkin {
   String get label => switch (this) {
     NovaSkin.original => 'Original',
     NovaSkin.azureMint => 'Azure Mint',
     NovaSkin.emeraldArmor => 'Emerald Armor',
+    NovaSkin.gtRacing => 'GT Racing',
+    NovaSkin.gtAcademy => 'GT Academy',
+    NovaSkin.cyberStreet => 'Cyber Street',
   };
 }
 
@@ -74,6 +125,9 @@ class _NovaPainter extends CustomPainter {
     final blink = _blinkAmount(phase);
     final longHair = skin == NovaSkin.azureMint;
     final armor = skin == NovaSkin.emeraldArmor;
+    final racing = skin == NovaSkin.gtRacing;
+    final academy = skin == NovaSkin.gtAcademy;
+    final street = skin == NovaSkin.cyberStreet;
     final hair = skin == NovaSkin.azureMint
         ? const Color(0xFFDDE8F4)
         : armor ? const Color(0xFF063E3B) : const Color(0xFF075B4D);
@@ -83,8 +137,8 @@ class _NovaPainter extends CustomPainter {
     final hairTip = skin == NovaSkin.azureMint
         ? const Color(0xFF28E5C2)
         : const Color(0xFF16C9A5);
-    final outfit = armor ? const Color(0xFFECF6F5)
-        : longHair ? const Color(0xFFF0F5F5) : const Color(0xFF111E25);
+    final outfit = armor || longHair || academy ? const Color(0xFFECF6F5)
+        : racing || street ? const Color(0xFF101A20) : const Color(0xFF111E25);
     final trim = Paint()..color = hairTip..style = PaintingStyle.stroke..strokeWidth = 2.2;
 
     final aura = Paint()
@@ -125,7 +179,7 @@ class _NovaPainter extends CustomPainter {
     _fill(canvas, chest, armor || longHair ? const Color(0xFF172B31) : const Color(0xFF071014));
     canvas.drawLine(const Offset(78, 181), const Offset(110, 211), trim);
     canvas.drawLine(const Offset(142, 181), const Offset(110, 211), trim);
-    if (armor) {
+    if (armor || racing || academy || street) {
       final shoulder = Paint()..color = const Color(0xFF21D9D2);
       canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(25, 192, 32, 19), const Radius.circular(7)), shoulder);
       canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(163, 192, 32, 19), const Radius.circular(7)), shoulder);
@@ -174,7 +228,7 @@ class _NovaPainter extends CustomPainter {
       final horn2 = Path()..moveTo(130, 43)..lineTo(145, 8)..lineTo(153, 48)..close();
       _fill(canvas, horn, hairTip);
       _fill(canvas, horn2, hairTip);
-    } else if (armor) {
+    } else if (armor || racing || academy || street) {
       final fin = Path()..moveTo(55, 74)..lineTo(35, 91)..lineTo(54, 107)..close();
       final fin2 = Path()..moveTo(165, 74)..lineTo(185, 91)..lineTo(166, 107)..close();
       _fill(canvas, fin, const Color(0xFF21D9D2));
@@ -204,6 +258,23 @@ class _NovaPainter extends CustomPainter {
     canvas.drawLine(const Offset(43, 235), const Offset(75, 197), trim);
     canvas.drawLine(const Offset(177, 235), const Offset(145, 197), trim);
     canvas.drawCircle(const Offset(110, 231), 4, Paint()..color = cyan);
+    if (racing) {
+      final badge = Paint()..color = cyan;
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(119, 184, 24, 11), const Radius.circular(3)), badge);
+      canvas.drawLine(const Offset(110, 174), const Offset(110, 240), trim);
+    }
+    if (academy) {
+      final tie = Path()..moveTo(104, 178)..lineTo(116, 178)..lineTo(114, 210)..lineTo(110, 216)..lineTo(106, 210)..close();
+      _fill(canvas, tie, const Color(0xFFB92842));
+      canvas.drawLine(const Offset(47, 236), const Offset(173, 236), trim);
+    }
+    if (street) {
+      final jacket = Paint()..color = const Color(0xFF050B10);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(22, 192, 32, 49), const Radius.circular(9)), jacket);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(166, 192, 32, 49), const Radius.circular(9)), jacket);
+      canvas.drawLine(const Offset(37, 201), const Offset(48, 232), trim);
+      canvas.drawLine(const Offset(183, 201), const Offset(172, 232), trim);
+    }
     canvas.restore();
     canvas.restore();
   }
