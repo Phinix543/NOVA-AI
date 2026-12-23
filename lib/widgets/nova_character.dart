@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-enum NovaSkin { original, azureMint, emeraldArmor, gtRacing, gtAcademy, cyberStreet }
+enum NovaSkin { original, azureMint, emeraldArmor, gtRacing, gtAcademy, cyberStreet, azureFeather, forestEmerald }
 
 /// Outfit-specific rig contract. Each outfit receives its own rig identity;
 /// final mesh weights and deformation are supplied with the imported character assets.
@@ -48,6 +48,16 @@ extension NovaSkinRig on NovaSkin {
       bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'jacket_l', 'jacket_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r'],
       secondaryMotion: true,
     ),
+    NovaSkin.azureFeather => const NovaOutfitRigProfile(
+      id: 'rig_azure_feather_v1', clothingLayer: 'feather_layered_dress',
+      bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'feather_l', 'feather_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'coat_tail_l', 'coat_tail_r'],
+      secondaryMotion: true,
+    ),
+    NovaSkin.forestEmerald => const NovaOutfitRigProfile(
+      id: 'rig_forest_emerald_v1', clothingLayer: 'forest_emerald_regalia',
+      bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'hair_back_l', 'hair_back_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'coat_tail_l', 'coat_tail_r'],
+      secondaryMotion: true,
+    ),
   };
 }
 
@@ -59,6 +69,8 @@ extension NovaSkinLabel on NovaSkin {
     NovaSkin.gtRacing => 'GT Racing',
     NovaSkin.gtAcademy => 'GT Academy',
     NovaSkin.cyberStreet => 'Cyber Street',
+    NovaSkin.azureFeather => 'Azure Feather',
+    NovaSkin.forestEmerald => 'Forest Emerald',
   };
 }
 
@@ -123,21 +135,23 @@ class _NovaPainter extends CustomPainter {
 
     final bob = math.sin(phase * math.pi * 2) * 2.0;
     final blink = _blinkAmount(phase);
-    final longHair = skin == NovaSkin.azureMint;
+    final longHair = skin == NovaSkin.azureMint || forest;
     final armor = skin == NovaSkin.emeraldArmor;
     final racing = skin == NovaSkin.gtRacing;
     final academy = skin == NovaSkin.gtAcademy;
     final street = skin == NovaSkin.cyberStreet;
-    final hair = skin == NovaSkin.azureMint
+    final feather = skin == NovaSkin.azureFeather;
+    final forest = skin == NovaSkin.forestEmerald;
+    final hair = skin == NovaSkin.azureMint || feather || forest
         ? const Color(0xFFDDE8F4)
         : armor ? const Color(0xFF063E3B) : const Color(0xFF075B4D);
-    final hairShade = skin == NovaSkin.azureMint
+    final hairShade = skin == NovaSkin.azureMint || feather || forest
         ? const Color(0xFF9DB8C9)
         : armor ? const Color(0xFF021F26) : const Color(0xFF04362F);
-    final hairTip = skin == NovaSkin.azureMint
+    final hairTip = skin == NovaSkin.azureMint || feather
         ? const Color(0xFF28E5C2)
-        : const Color(0xFF16C9A5);
-    final outfit = armor || longHair || academy ? const Color(0xFFECF6F5)
+        : forest ? const Color(0xFF16B85D) : const Color(0xFF16C9A5);
+    final outfit = armor || longHair || academy || feather || forest ? const Color(0xFFECF6F5)
         : racing || street ? const Color(0xFF101A20) : const Color(0xFF111E25);
     final trim = Paint()..color = hairTip..style = PaintingStyle.stroke..strokeWidth = 2.2;
 
@@ -229,7 +243,7 @@ class _NovaPainter extends CustomPainter {
       final horn2 = Path()..moveTo(130, 43)..lineTo(145, 8)..lineTo(153, 48)..close();
       _fill(canvas, horn, hairTip);
       _fill(canvas, horn2, hairTip);
-    } else if (armor || racing || academy || street) {
+    } else if (armor || racing || academy || street || forest) {
       final fin = Path()..moveTo(55, 74)..lineTo(35, 91)..lineTo(54, 107)..close();
       final fin2 = Path()..moveTo(165, 74)..lineTo(185, 91)..lineTo(166, 107)..close();
       _fill(canvas, fin, const Color(0xFF21D9D2));
@@ -254,6 +268,19 @@ class _NovaPainter extends CustomPainter {
     final smile = Path()..moveTo(101, 121)..quadraticBezierTo(110, 129, 120, 121);
     canvas.drawPath(smile, Paint()..color = const Color(0xFFB86D72)
       ..style = PaintingStyle.stroke..strokeWidth = 2.2..strokeCap = StrokeCap.round);
+
+    if (feather) {
+      final wingL = Path()..moveTo(48, 174)..lineTo(17, 204)..lineTo(34, 238)..lineTo(66, 204)..close();
+      final wingR = Path()..moveTo(172, 174)..lineTo(203, 204)..lineTo(186, 238)..lineTo(154, 204)..close();
+      _fill(canvas, wingL, const Color(0xFFDCEAF5));
+      _fill(canvas, wingR, const Color(0xFFDCEAF5));
+      canvas.drawPath(wingL, trim..strokeWidth = 1.5);
+      canvas.drawPath(wingR, trim..strokeWidth = 1.5);
+    }
+    if (forest) {
+      final crest = Path()..moveTo(96, 20)..lineTo(110, 2)..lineTo(124, 20)..lineTo(119, 38)..lineTo(101, 38)..close();
+      _fill(canvas, crest, const Color(0xFF16B85D));
+    }
 
     // Jacket seams and luminous details.
     canvas.drawLine(const Offset(43, 235), const Offset(75, 197), trim);
