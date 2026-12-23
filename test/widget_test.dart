@@ -31,11 +31,11 @@ void main() {
     await tester.tap(find.byTooltip('Dress Up'));
     await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('NOVA Dress Up'), findsOneWidget);
-    expect(find.text('Hair Style'), findsOneWidget);
+    expect(find.text('Hair style'), findsOneWidget);
     expect(find.text('High Ponytail'), findsOneWidget);
     await tester.tap(find.text('High Ponytail'));
     await tester.pump(const Duration(milliseconds: 350));
-    expect(find.text('High Ponytail • Gaming Streetwear'), findsOneWidget);
+    expect(find.text('High Ponytail • Signature • Normal'), findsOneWidget);
   });
 
   testWidgets('NOVA mode can be switched', (tester) async {
