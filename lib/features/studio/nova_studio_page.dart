@@ -65,6 +65,8 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
           _skinCard(NovaSkin.gtRacing, 'GT Racing', 'Racing suit'),
           _skinCard(NovaSkin.gtAcademy, 'GT Academy', 'Uniform'),
           _skinCard(NovaSkin.cyberStreet, 'Cyber Street', 'Oversized jacket'),
+          _skinCard(NovaSkin.azureFeather, 'Azure Feather', 'White / mint feather'),
+          _skinCard(NovaSkin.forestEmerald, 'Forest Emerald', 'Silver / forest green'),
         ]),
         const SizedBox(height: 14),
         _rigPanel(),
@@ -107,7 +109,9 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
             : value == NovaSkin.emeraldArmor ? Icons.shield_moon_outlined
             : value == NovaSkin.gtRacing ? Icons.speed_rounded
             : value == NovaSkin.gtAcademy ? Icons.school_rounded
-            : value == NovaSkin.cyberStreet ? Icons.bolt_rounded : Icons.person_outline,
+            : value == NovaSkin.cyberStreet ? Icons.bolt_rounded
+            : value == NovaSkin.azureFeather ? Icons.air_rounded
+            : value == NovaSkin.forestEmerald ? Icons.forest_rounded : Icons.person_outline,
             color: selected ? _cyan : Colors.white60, size: 22),
           const SizedBox(height: 7),
           Text(title, textAlign: TextAlign.center,
