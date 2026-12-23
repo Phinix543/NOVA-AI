@@ -29,12 +29,12 @@ void main() {
   testWidgets('Dress Up opens and changes the selected hairstyle', (tester) async {
     await tester.pumpWidget(const NovaApp());
     await tester.tap(find.byTooltip('Dress Up'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('NOVA Dress Up'), findsOneWidget);
     expect(find.text('Hair Style'), findsOneWidget);
     expect(find.text('High Ponytail'), findsOneWidget);
     await tester.tap(find.text('High Ponytail'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('High Ponytail • Gaming Streetwear'), findsOneWidget);
   });
 
@@ -42,7 +42,7 @@ void main() {
     await tester.pumpWidget(const NovaApp());
     expect(find.text('Interactive Mode'), findsOneWidget);
     await tester.tap(find.text('System'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('System Mode'), findsOneWidget);
   });
 }
