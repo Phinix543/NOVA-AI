@@ -3,6 +3,7 @@ import 'features/agent/nova_agent_page.dart';
 import 'features/chat/nova_chat_page.dart';
 import 'features/devices/nova_devices_page.dart';
 import 'features/studio/nova_studio_page.dart';
+import 'widgets/nova_character.dart';
 import 'package:flutter/material.dart';
 
 void main() => runApp(const NovaApp());
@@ -132,7 +133,7 @@ class _NovaHomeState extends State<NovaHome> {
           Expanded(flex: 2, child: SingleChildScrollView(child: _homeControls(wide: true))),
         ])
       : ListView(children: [
-          SizedBox(height: 280, child: _characterPanel()),
+          SizedBox(height: 360, child: _characterPanel()),
           const SizedBox(height: 12),
           _homeControls(wide: false),
         ]),
@@ -149,12 +150,8 @@ class _NovaHomeState extends State<NovaHome> {
     child: Stack(children: [
       Positioned(top: 20, right: 20, child: _statusPill('SYSTEM ONLINE')),
       Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Container(width: 142, height: 142,
-          decoration: BoxDecoration(shape: BoxShape.circle,
-            gradient: RadialGradient(colors: [emerald.withOpacity(.24), cyan.withOpacity(.04), Colors.transparent]),
-            border: Border.all(color: emerald.withOpacity(.3))),
-          child: const Icon(Icons.face_3_rounded, size: 92, color: Color(0xFF8CEBD1))),
-        const SizedBox(height: 16),
+        const NovaCharacter(width: 210, height: 230),
+        const SizedBox(height: 2),
         const Text('NOVA', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: 5)),
         const SizedBox(height: 5),
         Text(interactive ? 'Interactive Mode' : 'System Mode',
