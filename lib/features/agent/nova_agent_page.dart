@@ -267,13 +267,13 @@ class _NovaAgentPageState extends State<NovaAgentPage> {
                         itemCount: visibleTasks.length,
                         itemBuilder: (context, index) {
                           final task = visibleTasks[index];
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 8),
-                            decoration: BoxDecoration(
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Material(
                               color: agentPanel,
                               borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: CheckboxListTile(
+                              clipBehavior: Clip.antiAlias,
+                              child: CheckboxListTile(
                               value: task.done,
                               onChanged: (value) => _toggleTask(task, value),
                               activeColor: agentGreen,
@@ -311,6 +311,7 @@ class _NovaAgentPageState extends State<NovaAgentPage> {
                               ),
                               controlAffinity: ListTileControlAffinity.leading,
                               isThreeLine: false,
+                              ),
                             ),
                           );
                         },
