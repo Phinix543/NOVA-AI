@@ -96,6 +96,8 @@ class NovaCharacter extends StatefulWidget {
 
 class _NovaCharacterState extends State<NovaCharacter>
     with SingleTickerProviderStateMixin {
+  String _reaction = 'normal';
+  int _tapCount = 0;
   late final AnimationController _idle = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 3400),
@@ -108,19 +110,32 @@ class _NovaCharacterState extends State<NovaCharacter>
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _idle,
-    builder: (context, _) => CustomPaint(
-      size: Size(widget.width, widget.height),
-      painter: _NovaPainter(_idle.value, widget.skin),
+  void _reactToTouch() {
+    _tapCount++;
+    setState(() => _reaction = _tapCount.isOdd ? 'happy' : 'wink');
+    Future<void>.delayed(const Duration(milliseconds: 1400), () {
+      if (mounted) setState(() => _reaction = 'normal');
+    });
+  }
+
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: _reactToTouch,
+    child: AnimatedBuilder(
+      animation: _idle,
+      builder: (context, _) => CustomPaint(
+        size: Size(widget.width, widget.height),
+        painter: _NovaPainter(_idle.value, widget.skin, _reaction),
+      ),
     ),
   );
 }
 
 class _NovaPainter extends CustomPainter {
-  _NovaPainter(this.phase, this.skin);
+  _NovaPainter(this.phase, this.skin, this.reaction);
   final double phase;
   final NovaSkin skin;
+  final String reaction;
 
   static const cyan = Color(0xFF35E6E8);
   static const skinTone = Color(0xFFFFDCCF);
@@ -253,10 +268,13 @@ class _NovaPainter extends CustomPainter {
     }
 
     // Expressive teal eyes with periodic blink.
-    final eyeHeight = 13 * (1 - blink * .92);
+    final eyeHeight = reaction == 'wink' ? 2.0 : reaction == 'happy' ? 9.0 : 13 * (1 - blink * .92);
     final eye = Paint()..color = const Color(0xFF078E83);
     canvas.drawOval(Rect.fromCenter(center: const Offset(88, 94), width: 17, height: math.max(1.2, eyeHeight)), eye);
     canvas.drawOval(Rect.fromCenter(center: const Offset(132, 94), width: 17, height: math.max(1.2, eyeHeight)), eye);
+    if (reaction == 'wink') {
+      canvas.drawLine(const Offset(79, 94), const Offset(97, 94), Paint()..color = hairShade..strokeWidth = 2.4..strokeCap = StrokeCap.round);
+    }
     if (blink < .75) {
       final shine = Paint()..color = Colors.white.withOpacity(1 - blink);
       canvas.drawCircle(const Offset(91, 91), 2.7, shine);
@@ -265,7 +283,7 @@ class _NovaPainter extends CustomPainter {
     final brow = Paint()..color = hairShade..strokeWidth = 2.5..strokeCap = StrokeCap.round;
     canvas.drawLine(const Offset(78, 79), const Offset(96, 77), brow);
     canvas.drawLine(const Offset(124, 77), const Offset(142, 79), brow);
-    final smile = Path()..moveTo(101, 121)..quadraticBezierTo(110, 129, 120, 121);
+    final smile = Path()..moveTo(101, 121)..quadraticBezierTo(110, reaction == 'happy' ? 136 : 129, 120, 121);
     canvas.drawPath(smile, Paint()..color = const Color(0xFFB86D72)
       ..style = PaintingStyle.stroke..strokeWidth = 2.2..strokeCap = StrokeCap.round);
 
