@@ -90,16 +90,25 @@ A feature is complete only when:
 4. Permissions, privacy, failure and offline cases are handled.
 5. Android/Windows parity is checked and exceptions are documented.
 
-## Delivery sequence
-1. Foundation, CI and release reliability.
-2. AI Agent core, hybrid routing, memory and chat.
-3. Character runtime, rigging, Dress Up and voice.
-4. Companion modules and NOVA notification thread.
-5. Dynamic Island/Notch and Dock on both platforms.
-6. Secure Android–Windows pairing and synchronization.
-7. Live wallpaper/desktop companion, polish and full release verification.
+## Parallel implementation workstreams
+Workstreams are developed concurrently behind shared contracts. Integrate and test at each merge boundary; platform-specific dependencies may still require staged integration.
+
+- [ ] **Track A — Agent intelligence:** provider abstraction, hybrid routing, chat streaming, task planning/execution approvals, offline fallback and security.
+- [ ] **Track B — Memory and user experience:** persistent user-controlled memory, settings, conversation history, NOVA notification thread and notification controls.
+- [ ] **Track C — Live2D character:** Live2D runtime integration, model/texture/motion assets, expressions, physics, lip-sync, Dress Up, outfit-specific rig validation and optional skins.
+- [ ] **Track D — Companion UI and OS features:** responsive Home, Dynamic Island/Notch, Dock, Care, Technology, Live and Game Assistant modules.
+- [ ] **Track E — Cross-device and desktop:** Windows companion, laptop QR display, Android QR scanner, secure pairing, device status and approved synchronization.
+- [ ] **Track F — Platform delivery and QA:** Android/Windows CI, permissions, accessibility, automated tests, artifact checks, launch verification and release packaging.
+
+## Integration gates
+1. Shared interfaces and data contracts agreed across tracks.
+2. Each track supplies working code and tests; no UI-only placeholder counts.
+3. Cross-track integration tests cover agent↔memory, character↔voice, overlay↔OS, and pairing↔sync.
+4. Android and Windows builds run from the same commit; artifacts and checksums are recorded.
+5. Release is complete only after both platforms are launched and manually verified.
 
 ## Current verified baseline (update as work is proven)
 - Task Board / local task persistence has been added in the foundation branch.
-- A prior CI run was still in progress when this checklist was created; do not infer build success.
-- The remaining items above are not claimed complete.
+- Local memory service and its tests have been added.
+- CI run `51549804550` for commit `39df5ea40435c39705b2333144a17158a8ff8af1` completed successfully: Android APK and Windows artifacts were uploaded; both jobs ran `flutter test` and the respective release build.
+- This verifies the current foundation build only. The feature checkboxes above remain unverified until their real implementations, tests and platform checks are complete.
