@@ -124,105 +124,111 @@ class _NovaHomeState extends State<NovaHome> {
     ),
   );
 
-  Widget _home(bool wide) => Padding(
-    padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
-    child: wide
-      ? Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Expanded(flex: 6, child: _characterPanel(wide: true)),
-          const SizedBox(width: 14),
-          Expanded(flex: 4, child: SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: _homeControls(wide: true),
-          )),
-        ])
-      : ListView(padding: EdgeInsets.zero, children: [
-          SizedBox(height: 410, child: _characterPanel(wide: false)),
-          const SizedBox(height: 12),
-          _homeControls(wide: false),
+  Widget _home(bool wide) => LayoutBuilder(
+    builder: (context, constraints) {
+      final compact = constraints.maxWidth < 620;
+      return SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(compact ? 14 : 22, 4, compact ? 14 : 22, 22),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _welcomeStrip(compact),
+          const SizedBox(height: 14),
+          SizedBox(height: compact ? 430 : 500, child: _characterPanel(wide: !compact)),
+          const SizedBox(height: 14),
+          _homeControls(wide: !compact),
         ]),
+      );
+    },
   );
 
-  // Mora-inspired companion stage: character in the center, quick navigation
-  // on the left and Dress Up on the right, while keeping NOVA's own identity.
+  Widget _welcomeStrip(bool compact) => Row(children: [
+    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('WELCOME BACK', style: TextStyle(color: cyan.withOpacity(.75), fontSize: 9, letterSpacing: 2, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 4),
+      const Text('Your world, with NOVA.', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: -.4)),
+    ])),
+    _statusPill('ONLINE'),
+  ]);
+
+  // A full companion stage: NOVA is the visual focus, with floating actions
+  // and a lower identity/control strip rather than a boxed side-menu layout.
   Widget _characterPanel({required bool wide}) => Container(
-    width: double.infinity,
+    clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(28),
-      border: Border.all(color: cyan.withOpacity(.25)),
-      gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
-        colors: [Color(0xCC16433B), Color(0xCC0A1B20), Color(0xEE050B0F)]),
-      boxShadow: [BoxShadow(color: emerald.withOpacity(.08), blurRadius: 28, spreadRadius: 1)],
+      borderRadius: BorderRadius.circular(30),
+      border: Border.all(color: cyan.withOpacity(.24)),
+      gradient: const RadialGradient(center: Alignment(0, -.35), radius: 1.05,
+        colors: [Color(0xFF17483F), Color(0xFF0B2427), Color(0xFF061015)]),
+      boxShadow: [BoxShadow(color: emerald.withOpacity(.12), blurRadius: 32, spreadRadius: 1)],
     ),
     child: Stack(children: [
-      Positioned(top: -55, right: -30, child: Container(
-        width: 190, height: 190,
-        decoration: BoxDecoration(shape: BoxShape.circle, color: cyan.withOpacity(.045)),
-      )),
-      Positioned(top: 16, left: 16, child: Row(children: [
-        const Icon(Icons.circle, color: emerald, size: 8),
-        const SizedBox(width: 7),
-        _statusPill('NOVA ONLINE'),
+      Positioned(left: -70, top: 90, child: _glowOrb(190, emerald.withOpacity(.08))),
+      Positioned(right: -60, top: -65, child: _glowOrb(220, cyan.withOpacity(.08))),
+      Positioned(left: 0, right: 0, top: 24, child: Column(children: [
+        Text('YOUR AI COMPANION', style: TextStyle(color: Colors.white.withOpacity(.46), fontSize: 9, letterSpacing: 2.5)),
+        const SizedBox(height: 7),
+        const Text('NOVA', style: TextStyle(fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 5)),
       ])),
-      Positioned(top: 18, right: 18, child: Text(
-        'NOVA / COMPANION',
-        style: TextStyle(color: Colors.white.withOpacity(.42), fontSize: 9, letterSpacing: 1.5),
-      )),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(8, 54, 8, 12),
-        child: Row(children: [
-          SizedBox(width: wide ? 62 : 48, child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _quickNav(1, Icons.auto_awesome_rounded, 'Agent'),
-              const SizedBox(height: 12),
-              _quickNav(2, Icons.forum_rounded, 'Chat'),
-              const SizedBox(height: 12),
-              _quickNav(3, Icons.graphic_eq_rounded, 'Live'),
-              const SizedBox(height: 12),
-              _quickNav(4, Icons.devices_rounded, 'Devices'),
-            ],
-          )),
-          Expanded(child: Center(child: FittedBox(
-            fit: BoxFit.contain,
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              const NovaCharacter(width: 220, height: 265),
-              const SizedBox(height: 2),
-              const Text('NOVA', style: TextStyle(
-                fontSize: 25, fontWeight: FontWeight.w900, letterSpacing: 3.5)),
-              const SizedBox(height: 5),
-              Text(interactive ? 'Interactive Mode' : 'System Mode',
-                style: const TextStyle(color: cyan, fontSize: 11, letterSpacing: 1.1)),
-              const SizedBox(height: 7),
-              Text('Your personal AI Agent',
-                style: TextStyle(color: Colors.white.withOpacity(.55), fontSize: 10)),
+      Positioned(left: 12, top: 90, child: Column(children: [
+        _floatingAction(1, Icons.auto_awesome_rounded, 'Agent'),
+        const SizedBox(height: 12),
+        _floatingAction(2, Icons.forum_rounded, 'Chat'),
+        const SizedBox(height: 12),
+        _floatingAction(3, Icons.graphic_eq_rounded, 'Live'),
+      ])),
+      Positioned(right: 12, top: 90, child: Column(children: [
+        Tooltip(message: 'Dress Up', child: InkWell(
+          onTap: () => setState(() => selected = 6),
+          borderRadius: BorderRadius.circular(22),
+          child: Container(width: 54, height: 58,
+            decoration: BoxDecoration(color: Colors.black.withOpacity(.28), borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: cyan.withOpacity(.35))),
+            child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(Icons.checkroom_rounded, color: cyan, size: 22),
+              SizedBox(height: 3),
+              Text('STYLE', style: TextStyle(fontSize: 8, letterSpacing: 1, fontWeight: FontWeight.w800)),
             ]),
-          ))),
-          SizedBox(width: wide ? 76 : 58, child: Center(child: InkWell(
-            borderRadius: BorderRadius.circular(22),
-            onTap: () => setState(() => selected = 6),
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: wide ? 18 : 13, horizontal: 8),
-              decoration: BoxDecoration(
-                color: emerald.withOpacity(.10),
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: emerald.withOpacity(.32)),
-              ),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.checkroom_rounded, color: cyan, size: 24),
-                const SizedBox(height: 7),
-                Text('DRESS\nUP', textAlign: TextAlign.center,
-                  style: TextStyle(color: emerald, fontSize: wide ? 10 : 8,
-                    fontWeight: FontWeight.w900, letterSpacing: 1)),
-              ]),
-            ),
-          ))),
-        ]),
+          ),
+        )),
+        const SizedBox(height: 12),
+        _floatingAction(4, Icons.devices_rounded, 'Devices'),
+      ])),
+      Positioned.fill(
+        top: 70, bottom: 78,
+        child: Center(child: FittedBox(fit: BoxFit.contain,
+          child: const NovaCharacter(width: 285, height: 340))),
       ),
-      Positioned(bottom: 10, left: 0, right: 0, child: Center(
-        child: Text('TAP NOVA TO INTERACT',
-          style: TextStyle(color: Colors.white.withOpacity(.28), fontSize: 8, letterSpacing: 1.8)),
+      Positioned(left: 16, right: 16, bottom: 14, child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+        decoration: BoxDecoration(color: Colors.black.withOpacity(.30), borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white.withOpacity(.10))),
+        child: Row(children: [
+          Container(width: 7, height: 7, decoration: const BoxDecoration(color: emerald, shape: BoxShape.circle)),
+          const SizedBox(width: 8),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(interactive ? 'INTERACTIVE MODE' : 'SYSTEM MODE',
+              style: const TextStyle(color: cyan, fontSize: 9, letterSpacing: 1.4, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 2),
+            Text('Tap NOVA to start a conversation',
+              style: TextStyle(color: Colors.white.withOpacity(.62), fontSize: 10)),
+          ])),
+          Icon(Icons.graphic_eq_rounded, color: emerald.withOpacity(.9), size: 20),
+        ]),
       )),
     ]),
+  );
+
+  Widget _glowOrb(double size, Color color) => Container(width: size, height: size,
+    decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [BoxShadow(color: color, blurRadius: 65, spreadRadius: 22)]));
+
+  Widget _floatingAction(int index, IconData icon, String label) => Tooltip(
+    message: label,
+    child: InkWell(onTap: () => setState(() => selected = index),
+      borderRadius: BorderRadius.circular(18),
+      child: Container(width: 48, height: 48,
+        decoration: BoxDecoration(color: Colors.black.withOpacity(.28), borderRadius: BorderRadius.circular(17),
+          border: Border.all(color: Colors.white.withOpacity(.13))),
+        child: Icon(icon, color: selected == index ? emerald : Colors.white70, size: 21)),
+    ),
   );
 
   Widget _quickNav(int index, IconData icon, String label) => Tooltip(
@@ -242,53 +248,52 @@ class _NovaHomeState extends State<NovaHome> {
     ),
   );
 
-  Widget _homeControls({required bool wide}) => Column(mainAxisSize: MainAxisSize.min, children: [
-    _panelCard(child: wide
-      ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Operating Mode', style: TextStyle(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 8),
-          SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: false, label: Text('System')),
-              ButtonSegment(value: true, label: Text('Interactive')),
-            ],
-            selected: {interactive},
-            onSelectionChanged: (v) => setState(() => interactive = v.first),
-            showSelectedIcon: false,
-          ),
-        ])
-      : Row(children: [
-      const Expanded(child: Text('Operating Mode', style: TextStyle(fontWeight: FontWeight.w700))),
+  Widget _homeControls({required bool wide}) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    _panelCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        const Expanded(child: Text('Operating Mode', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14))),
+        Icon(Icons.tune_rounded, color: cyan.withOpacity(.8), size: 18),
+      ]),
+      const SizedBox(height: 12),
       SegmentedButton<bool>(
         segments: const [
-          ButtonSegment(value: false, label: Text('System')),
-          ButtonSegment(value: true, label: Text('Interactive')),
+          ButtonSegment(value: false, icon: Icon(Icons.settings_suggest_rounded), label: Text('System')),
+          ButtonSegment(value: true, icon: Icon(Icons.face_retouching_natural), label: Text('Interactive')),
         ],
         selected: {interactive},
         onSelectionChanged: (v) => setState(() => interactive = v.first),
         showSelectedIcon: false,
+        expandedInsets: EdgeInsets.zero,
       ),
     ])),
-    const SizedBox(height: 10),
+    const SizedBox(height: 12),
+    Row(children: [
+      const Expanded(child: Text('QUICK ACCESS', style: TextStyle(fontSize: 10, color: cyan, letterSpacing: 2, fontWeight: FontWeight.w800))),
+      Text('4 MODULES', style: TextStyle(fontSize: 9, color: Colors.white.withOpacity(.38), letterSpacing: 1)),
+    ]),
+    const SizedBox(height: 9),
     GridView.count(
-      crossAxisCount: wide ? 1 : 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 2.15,
+      crossAxisCount: wide ? 4 : 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: wide ? 1.55 : 1.9,
       children: [
-        _feature('NOVA Care', Icons.favorite_outline, 'Wellbeing tools'),
+        _feature('NOVA Care', Icons.favorite_outline, 'Routines & reminders'),
         _feature('Technology', Icons.memory_rounded, 'Device insights'),
         _feature('NOVA Live', Icons.graphic_eq_rounded, 'Daily utilities'),
-        _feature('Game Assistant', Icons.center_focus_strong, 'Display tools'),
+        _feature('Game Assistant', Icons.center_focus_strong, 'Gaming tools'),
       ],
     ),
-    const SizedBox(height: 10),
+    const SizedBox(height: 12),
     _panelCard(child: Row(children: [
-      const Icon(Icons.devices_other, color: cyan),
-      const SizedBox(width: 10),
+      Container(width: 42, height: 42, decoration: BoxDecoration(color: cyan.withOpacity(.10), borderRadius: BorderRadius.circular(14)),
+        child: const Icon(Icons.devices_other_rounded, color: cyan)),
+      const SizedBox(width: 12),
       const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Device pairing', style: TextStyle(fontWeight: FontWeight.w700)),
-        Text('Connect Android and Windows', style: TextStyle(fontSize: 12, color: Colors.white54)),
+        Text('Connect your devices', style: TextStyle(fontWeight: FontWeight.w800)),
+        SizedBox(height: 3),
+        Text('Pair your phone and Windows laptop', style: TextStyle(fontSize: 11, color: Colors.white54)),
       ])),
-      IconButton(tooltip: 'Open Device Center', onPressed: () => setState(() => selected = 4), icon: const Icon(Icons.chevron_right, color: emerald)),
+      IconButton(tooltip: 'Open Device Center', onPressed: () => setState(() => selected = 4),
+        icon: const Icon(Icons.arrow_forward_rounded, color: emerald)),
     ])),
   ]);
 
