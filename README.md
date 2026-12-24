@@ -22,3 +22,15 @@ The staged roadmap includes the approved NOVA character and expressions, Dress U
 ## Privacy and safety
 
 Sensitive actions must require user approval. Device pairing must be explicit, revocable, and limited to user-selected data. The Game Assistant is limited to cosmetic display tools; it must not automate gameplay.
+
+
+## Cloud AI connection (0.2.3)
+
+NOVA Chat now has an OpenRouter provider integration using the OpenAI-compatible chat completions endpoint.
+
+1. Open **Settings → AI Provider** inside NOVA.
+2. Enter an OpenRouter API key in the app. The key is stored using the platform secure-storage plugin and is not committed to this repository.
+3. Chat requests are sent to the configured external provider. Do not send passwords, one-time codes, or confidential information.
+4. The default model is `nvidia/nemotron-3-ultra-550b-a55b:free`. Free endpoints can be rate-limited or temporarily unavailable; provider availability is not guaranteed.
+
+The cloud provider currently handles text conversation, complex reasoning and summarization. Device actions remain unsupported by this provider and must not execute without explicit user approval. Voice, image understanding, streaming, persistent chat history and complete agent tool execution are still pending.
