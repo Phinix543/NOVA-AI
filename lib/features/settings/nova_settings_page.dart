@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../services/nova_language.dart';
+import 'nova_ai_connection_card.dart';
 
 const Color settingsGreen = Color(0xFF00D68F);
 const Color settingsCyan = Color(0xFF00D9E8);
@@ -104,6 +105,9 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
               ),
             ]),
           ),
+        ]),
+        _section(novaText(context, 'AI Provider', 'AI Provider'), Icons.hub_rounded, const [
+          NovaAiConnectionCard(),
         ]),
         _section(novaText(context, 'Suara', 'Sound'), Icons.volume_up_rounded, [
           _slider(novaText(context, 'Volume suara', 'Voice volume'), voiceVolume, (v) => _update(() => voiceVolume = v)),
