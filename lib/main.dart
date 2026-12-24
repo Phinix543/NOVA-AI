@@ -181,6 +181,13 @@ class _NovaHomeState extends State<NovaHome> {
         const SizedBox(height: 7),
         const Text('NOVA', style: TextStyle(fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 5)),
       ])),
+      // Character is painted first; floating controls are layered above it
+      // so they remain visible and tappable on narrow phone layouts.
+      Positioned.fill(
+        top: 70, bottom: 78,
+        child: Center(child: FittedBox(fit: BoxFit.contain,
+          child: const NovaCharacter(width: 285, height: 340))),
+      ),
       Positioned(left: 12, top: 90, child: Column(children: [
         _floatingAction(1, Icons.auto_awesome_rounded, 'Agent'),
         const SizedBox(height: 12),
@@ -205,11 +212,6 @@ class _NovaHomeState extends State<NovaHome> {
         const SizedBox(height: 12),
         _floatingAction(4, Icons.devices_rounded, 'Devices'),
       ])),
-      Positioned.fill(
-        top: 70, bottom: 78,
-        child: Center(child: FittedBox(fit: BoxFit.contain,
-          child: const NovaCharacter(width: 285, height: 340))),
-      ),
       Positioned(left: 16, right: 16, bottom: 14, child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
         decoration: BoxDecoration(color: Colors.black.withOpacity(.30), borderRadius: BorderRadius.circular(20),
