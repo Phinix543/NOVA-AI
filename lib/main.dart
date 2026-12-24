@@ -187,7 +187,7 @@ class _NovaHomeState extends State<NovaHome> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               const NovaCharacter(width: 220, height: 265),
               const SizedBox(height: 2),
-              const Text('N O V A', style: TextStyle(
+              const Text('NOVA', style: TextStyle(
                 fontSize: 25, fontWeight: FontWeight.w900, letterSpacing: 3.5)),
               const SizedBox(height: 5),
               Text(interactive ? 'Interactive Mode' : 'System Mode',
