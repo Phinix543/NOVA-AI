@@ -3,16 +3,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nova_ai/main.dart';
 import 'package:nova_ai/features/devices/nova_devices_page.dart';
 
+Future<void> pumpNovaHome(WidgetTester tester) async {
+  await tester.pumpWidget(const NovaApp());
+  // The app intentionally shows a 2.6-second animated startup screen.
+  // Advance the fake clock so tests interact with the actual destination.
+  await tester.pump(const Duration(milliseconds: 2700));
+  await tester.pump();
+}
+
 void main() {
   testWidgets('NOVA AI opens with its home screen', (tester) async {
-    await tester.pumpWidget(const NovaApp());
+    await pumpNovaHome(tester);
     expect(find.text('NOVA AI'), findsOneWidget);
     expect(find.text('NOVA'), findsOneWidget);
-    expect(find.text('Operating Mode'), findsOneWidget);
+    // The default app locale is Bahasa Indonesia.
+    expect(find.text('Mode Operasi'), findsOneWidget);
   });
 
   testWidgets('Device Center displays offline handoff information', (tester) async {
-    // Test the feature page directly to avoid coupling this check to responsive navigation.
     tester.view.physicalSize = const Size(1200, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -27,7 +35,7 @@ void main() {
   });
 
   testWidgets('Dress Up opens and changes the selected hairstyle', (tester) async {
-    await tester.pumpWidget(const NovaApp());
+    await pumpNovaHome(tester);
     await tester.tap(find.byTooltip('Dress Up'));
     await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('NOVA Dress Up'), findsOneWidget);
@@ -43,10 +51,10 @@ void main() {
   });
 
   testWidgets('NOVA mode can be switched', (tester) async {
-    await tester.pumpWidget(const NovaApp());
-    expect(find.text('Interactive Mode'), findsOneWidget);
-    await tester.tap(find.text('System'));
+    await pumpNovaHome(tester);
+    expect(find.text('INTERACTIVE MODE'), findsOneWidget);
+    await tester.tap(find.text('Sistem'));
     await tester.pump(const Duration(milliseconds: 350));
-    expect(find.text('System Mode'), findsOneWidget);
+    expect(find.text('SYSTEM MODE'), findsOneWidget);
   });
 }
