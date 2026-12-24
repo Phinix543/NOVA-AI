@@ -36,7 +36,6 @@ class _NovaChatPageState extends State<NovaChatPage> {
   }
 
   @override
-  @override
   void initState() {
     super.initState();
     _checkProvider();
@@ -47,6 +46,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
     if (mounted) setState(() => _aiConfigured = configured);
   }
 
+  @override
   void dispose() {
     _controller.dispose();
     _scrollController.dispose();
