@@ -135,13 +135,13 @@ class _NovaPainter extends CustomPainter {
 
     final bob = math.sin(phase * math.pi * 2) * 2.0;
     final blink = _blinkAmount(phase);
+    final forest = skin == NovaSkin.forestEmerald;
     final longHair = skin == NovaSkin.azureMint || forest;
     final armor = skin == NovaSkin.emeraldArmor;
     final racing = skin == NovaSkin.gtRacing;
     final academy = skin == NovaSkin.gtAcademy;
     final street = skin == NovaSkin.cyberStreet;
     final feather = skin == NovaSkin.azureFeather;
-    final forest = skin == NovaSkin.forestEmerald;
     final hair = skin == NovaSkin.azureMint || feather || forest
         ? const Color(0xFFDDE8F4)
         : armor ? const Color(0xFF063E3B) : const Color(0xFF075B4D);
