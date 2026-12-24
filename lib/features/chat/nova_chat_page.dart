@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../services/nova_language.dart';
+import '../../core/personality/nova_personality.dart';
 
 const Color novaEmerald = Color(0xFF00D68F);
 const Color novaCyan = Color(0xFF00D9E8);
@@ -15,12 +16,19 @@ class NovaChatPage extends StatefulWidget {
 class _NovaChatPageState extends State<NovaChatPage> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  final List<_ChatMessage> _messages = [
-    const _ChatMessage(
-      text: 'Halo! Aku NOVA. Ruang percakapan ini sudah siap. Koneksi AI akan diaktifkan setelah layanan AI dikonfigurasi.',
-      fromUser: false,
-    ),
-  ];
+  final List<_ChatMessage> _messages = [];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_messages.isEmpty) {
+      final language = Localizations.localeOf(context).languageCode;
+      _messages.add(_ChatMessage(
+        text: NovaPersonality.greeting(language),
+        fromUser: false,
+      ));
+    }
+  }
 
   @override
   void dispose() {
@@ -34,8 +42,9 @@ class _NovaChatPageState extends State<NovaChatPage> {
     if (text.isEmpty) return;
     setState(() {
       _messages.add(_ChatMessage(text: text, fromUser: true));
-      _messages.add(const _ChatMessage(
-        text: novaText(context, 'Pesan tersimpan di tampilan sesi ini. Layanan AI NOVA belum terhubung, jadi aku belum bisa menjawabnya secara cerdas.', 'Your message is shown in this session only. NOVA AI is not connected yet, so I cannot generate an intelligent reply.'),
+      final language = Localizations.localeOf(context).languageCode;
+      _messages.add(_ChatMessage(
+        text: NovaPersonality.offlineReply(language),
         fromUser: false,
       ));
       _controller.clear();
