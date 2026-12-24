@@ -27,6 +27,9 @@ jobs:
         run: |
           flutter create --platforms=android --project-name=nova_ai /tmp/nova_scaffold
           cp -R /tmp/nova_scaffold/android ./android
+          cp android_overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          mkdir -p android/app/src/main/res
+          cp -R android_overlay/res/. android/app/src/main/res/
       - run: flutter pub get
       - run: flutter test
       - run: flutter build apk --release
