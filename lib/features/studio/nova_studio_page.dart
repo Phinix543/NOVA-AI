@@ -14,11 +14,9 @@ class NovaStudioPage extends StatefulWidget {
 
 class _NovaStudioPageState extends State<NovaStudioPage> {
   NovaSkin skin = NovaSkin.original;
-  String expression = 'Normal';
   String hair = 'Default';
   String outfit = 'Signature';
 
-  static const expressions = ['Normal', 'Happy', 'Thinking', 'Wink'];
   static const hairStyles = ['Default', 'Layered Bob', 'High Ponytail', 'Twin Tail', 'Medium Wolf Cut', 'Half-Up Hair', 'Long Hime Cut'];
   static const outfits = ['Signature', 'GT Racing', 'GT Academy', 'Cyber Street', 'Mecha Armor'];
 
@@ -33,7 +31,7 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
           Text('NOVA Dress Up', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 5),
-        const Text('Pilih skin karakter NOVA. Karakter utama tetap tersedia.', style: TextStyle(color: Colors.white54)),
+        const Text('Pilih skin, rambut, dan outfit. Ekspresi NOVA muncul sebagai reaksi saat disentuh.', style: TextStyle(color: Colors.white54)),
         const SizedBox(height: 16),
         Container(
           height: 330,
@@ -50,7 +48,7 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
               Text(skin.label.toUpperCase(), style: const TextStyle(
                 color: _cyan, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 2)),
               const SizedBox(height: 4),
-              Text('$hair • $outfit • $expression',
+              Text('$hair • $outfit',
                 style: const TextStyle(color: Colors.white60, fontSize: 10)),
             ])),
           ]),
@@ -73,10 +71,9 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
         const SizedBox(height: 18),
         _group('Hair style', hairStyles, hair, (v) => setState(() => hair = v)),
         _group('Outfit style', outfits, outfit, (v) => setState(() => outfit = v)),
-        _group('Expression', expressions, expression, (v) => setState(() => expression = v)),
         const Padding(
           padding: EdgeInsets.only(top: 4, bottom: 16),
-          child: Text('Preview saat ini masih ilustrasi vektor 2D. Profil rig tiap outfit sudah dipisahkan; mesh, skinning weights, dan animasi final akan dipasang bersama aset karakter ber-rig.',
+          child: Text('Sentuh karakter untuk melihat reaksi ekspresinya. Preview saat ini masih ilustrasi vektor 2D. Profil rig tiap outfit sudah dipisahkan; mesh, skinning weights, dan animasi final akan dipasang bersama aset karakter ber-rig.',
             style: TextStyle(color: Colors.white54, fontSize: 11, height: 1.45)),
         ),
       ],
