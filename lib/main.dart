@@ -6,6 +6,7 @@ import 'features/studio/nova_studio_page.dart';
 import 'widgets/nova_character.dart';
 import 'widgets/nova_loading_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'services/nova_language.dart';
 
 Future<void> main() async {
@@ -28,6 +29,7 @@ class NovaApp extends StatelessWidget {
       builder: (context, locale, _) => MaterialApp(
         locale: locale,
         supportedLocales: const [Locale('id'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         title: 'NOVA AI',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
