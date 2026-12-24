@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const Color settingsGreen = Color(0xFF00D68F);
 const Color settingsCyan = Color(0xFF00D9E8);
@@ -19,6 +20,44 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
   bool dynamicIsland = false;
   bool notifications = false;
   bool syncTasks = true;
+  bool _settingsLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSettings();
+  }
+
+  Future<void> _loadSettings() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      voiceVolume = prefs.getDouble('nova_voice_volume') ?? voiceVolume;
+      musicVolume = prefs.getDouble('nova_music_volume') ?? musicVolume;
+      orientation = prefs.getString('nova_orientation') ?? orientation;
+      liveWallpaper = prefs.getBool('nova_live_wallpaper') ?? liveWallpaper;
+      dynamicIsland = prefs.getBool('nova_dynamic_island') ?? dynamicIsland;
+      notifications = prefs.getBool('nova_notification_sync') ?? notifications;
+      syncTasks = prefs.getBool('nova_task_sync') ?? syncTasks;
+      _settingsLoaded = true;
+    });
+  }
+
+  Future<void> _saveSettings() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble('nova_voice_volume', voiceVolume);
+    await prefs.setDouble('nova_music_volume', musicVolume);
+    await prefs.setString('nova_orientation', orientation);
+    await prefs.setBool('nova_live_wallpaper', liveWallpaper);
+    await prefs.setBool('nova_dynamic_island', dynamicIsland);
+    await prefs.setBool('nova_notification_sync', notifications);
+    await prefs.setBool('nova_task_sync', syncTasks);
+  }
+
+  void _update(VoidCallback change) {
+    setState(change);
+    _saveSettings();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,10 +71,11 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
         ]),
         const SizedBox(height: 5),
         const Text('Atur pengalaman NOVA di perangkat ini.', style: TextStyle(color: Colors.white54)),
+        if (!_settingsLoaded) const LinearProgressIndicator(minHeight: 2),
         const SizedBox(height: 18),
         _section('Sound', Icons.volume_up_rounded, [
-          _slider('Voice volume', voiceVolume, (v) => setState(() => voiceVolume = v)),
-          _slider('Music volume', musicVolume, (v) => setState(() => musicVolume = v)),
+          _slider('Voice volume', voiceVolume, (v) => _update(() => voiceVolume = v)),
+          _slider('Music volume', musicVolume, (v) => _update(() => musicVolume = v)),
         ]),
         _section('Screen', Icons.display_settings_rounded, [
           const Padding(
@@ -51,20 +91,20 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
                 ButtonSegment(value: 'Landscape', label: Text('Landscape')),
               ],
               selected: {orientation},
-              onSelectionChanged: (value) => setState(() => orientation = value.first),
+              onSelectionChanged: (value) => _update(() => orientation = value.first),
               showSelectedIcon: false,
             ),
           ),
           _switch('Dynamic Island', 'Floating NOVA panel (permission required later)', dynamicIsland,
-            (v) => setState(() => dynamicIsland = v)),
+            (v) => _update(() => dynamicIsland = v)),
           _switch('Live Wallpaper', 'Use NOVA as device wallpaper (service not connected)', liveWallpaper,
-            (v) => setState(() => liveWallpaper = v)),
+            (v) => _update(() => liveWallpaper = v)),
         ]),
         _section('Devices & Privacy', Icons.shield_outlined, [
           _switch('Notification sync', 'Share selected notifications with paired devices', notifications,
-            (v) => setState(() => notifications = v)),
+            (v) => _update(() => notifications = v)),
           _switch('Task sync', 'Sync NOVA task status between paired devices', syncTasks,
-            (v) => setState(() => syncTasks = v)),
+            (v) => _update(() => syncTasks = v)),
           const Padding(
             padding: EdgeInsets.fromLTRB(14, 8, 14, 14),
             child: Text(
