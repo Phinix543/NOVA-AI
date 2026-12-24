@@ -124,8 +124,8 @@ class _NovaAiConnectionCardState extends State<NovaAiConnectionCard> {
           Text(
             novaText(
               context,
-              'Hubungkan model cloud NOVA melalui OpenRouter. Pesan yang kamu kirim di Chat akan diproses oleh penyedia AI eksternal setelah koneksi diaktifkan.',
-              'Connect NOVA to a cloud model through OpenRouter. Messages you send in Chat will be processed by the external AI provider after you enable the connection.',
+              'Hubungkan model cloud NOVA melalui OpenRouter. Pesan Chat akan dikirim ke penyedia eksternal setelah koneksi diaktifkan. Jangan kirim kata sandi, kode OTP, atau informasi rahasia.',
+              'Connect NOVA to OpenRouter. Chat messages will be sent to an external provider after you enable the connection. Never send passwords, OTP codes, or confidential information.',
             ),
             style: const TextStyle(color: Colors.white60, fontSize: 11, height: 1.45),
           ),
