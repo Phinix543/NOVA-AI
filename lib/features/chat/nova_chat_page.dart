@@ -68,7 +68,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
         child: Row(children: [
           const Icon(Icons.forum_rounded, color: novaCyan),
           const SizedBox(width: 10),
-          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(novaText(context, 'Obrolan NOVA', 'NOVA Chat'), style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
             Text(novaText(context, 'Sesi lokal', 'Local session'), style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ])),
@@ -110,7 +110,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
                 maxLines: 4,
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _sendMessage(),
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: novaText(context, 'Tulis pesan untuk NOVA...', 'Write a message to NOVA...'),
                   border: InputBorder.none,
                   isDense: true,
