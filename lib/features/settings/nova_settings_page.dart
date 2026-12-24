@@ -67,10 +67,11 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        const Row(children: [
-          Icon(Icons.settings_rounded, color: settingsCyan),
-          SizedBox(width: 10),
-          Text('Settings', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+        Row(children: [
+          const Icon(Icons.settings_rounded, color: settingsCyan),
+          const SizedBox(width: 10),
+          Text(novaText(context, 'Pengaturan', 'Settings'),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 5),
         Text(novaText(context, 'Atur pengalaman NOVA di perangkat ini.', 'Customize your NOVA experience on this device.'), style: const TextStyle(color: Colors.white54)),
@@ -109,9 +110,10 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
           _slider(novaText(context, 'Volume musik', 'Music volume'), musicVolume, (v) => _update(() => musicVolume = v)),
         ]),
         _section(novaText(context, 'Layar', 'Screen'), Icons.display_settings_rounded, [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(14, 12, 14, 4),
-            child: Text(novaText(context, 'Orientasi', 'Orientation'), style: TextStyle(fontWeight: FontWeight.w600)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+            child: Text(novaText(context, 'Orientasi', 'Orientation'),
+                style: const TextStyle(fontWeight: FontWeight.w600)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
@@ -126,22 +128,26 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
               showSelectedIcon: false,
             ),
           ),
-          _switch('Dynamic Island', novaText(context, 'Panel NOVA mengambang (izin sistem belum tersedia)', 'Floating NOVA panel (system permission not connected yet)'), dynamicIsland,
-            (v) => _update(() => dynamicIsland = v)),
-          _switch(novaText(context, 'Wallpaper hidup', 'Live Wallpaper'), novaText(context, 'Gunakan NOVA sebagai wallpaper (layanan belum terhubung)', 'Use NOVA as device wallpaper (service not connected)'), liveWallpaper,
-            (v) => _update(() => liveWallpaper = v)),
+          _switch('Dynamic Island',
+            novaText(context, 'Panel NOVA mengambang (izin sistem belum tersedia)', 'Floating NOVA panel (system permission not connected yet)'),
+            dynamicIsland, (v) => _update(() => dynamicIsland = v)),
+          _switch(novaText(context, 'Wallpaper hidup', 'Live Wallpaper'),
+            novaText(context, 'Gunakan NOVA sebagai wallpaper (layanan belum terhubung)', 'Use NOVA as device wallpaper (service not connected)'),
+            liveWallpaper, (v) => _update(() => liveWallpaper = v)),
         ]),
         _section(novaText(context, 'Perangkat & Privasi', 'Devices & Privacy'), Icons.shield_outlined, [
-          _switch(novaText(context, 'Sinkronisasi notifikasi', 'Notification sync'), novaText(context, 'Bagikan notifikasi terpilih ke perangkat yang dipasangkan', notifications,
-            (v) => _update(() => notifications = v)),
-          _switch(novaText(context, 'Sinkronisasi tugas', 'Task sync'), novaText(context, 'Sinkronkan status tugas NOVA antarperangkat', syncTasks,
-            (v) => _update(() => syncTasks = v)),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(14, 8, 14, 14),
-            child: Text(
-              'Pairing and system permissions are not active yet. These switches currently store only this screen session and do not access device data.',
-              style: TextStyle(color: Colors.white54, fontSize: 11, height: 1.45),
-            ),
+          _switch(novaText(context, 'Sinkronisasi notifikasi', 'Notification sync'),
+            novaText(context, 'Bagikan notifikasi terpilih ke perangkat yang dipasangkan', 'Share selected notifications with paired devices'),
+            notifications, (v) => _update(() => notifications = v)),
+          _switch(novaText(context, 'Sinkronisasi tugas', 'Task sync'),
+            novaText(context, 'Sinkronkan status tugas NOVA antarperangkat', 'Sync NOVA task status between paired devices'),
+            syncTasks, (v) => _update(() => syncTasks = v)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+            child: Text(novaText(context,
+              'Pairing dan izin sistem belum aktif. Pengaturan ini hanya disimpan secara lokal dan belum mengakses data perangkat.',
+              'Pairing and system permissions are not active yet. These settings are stored locally and do not access device data.'),
+              style: const TextStyle(color: Colors.white54, fontSize: 11, height: 1.45)),
           ),
         ]),
         _section(novaText(context, 'Tentang', 'About'), Icons.info_outline, const [
