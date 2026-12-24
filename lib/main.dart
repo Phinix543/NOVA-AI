@@ -5,8 +5,13 @@ import 'features/devices/nova_devices_page.dart';
 import 'features/studio/nova_studio_page.dart';
 import 'widgets/nova_character.dart';
 import 'package:flutter/material.dart';
+import 'services/nova_language.dart';
 
-void main() => runApp(const NovaApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await loadNovaLanguage();
+  runApp(const NovaApp());
+}
 
 const Color emerald = Color(0xFF00D68F);
 const Color cyan = Color(0xFF00D9E8);
@@ -17,17 +22,22 @@ class NovaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'NOVA AI',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF050B0F),
-        colorScheme: ColorScheme.fromSeed(seedColor: emerald, brightness: Brightness.dark),
-        useMaterial3: true,
-        fontFamily: 'Roboto',
+    return ValueListenableBuilder<Locale>(
+      valueListenable: novaLocale,
+      builder: (context, locale, _) => MaterialApp(
+        locale: locale,
+        supportedLocales: const [Locale('id'), Locale('en')],
+        title: 'NOVA AI',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: const Color(0xFF050B0F),
+          colorScheme: ColorScheme.fromSeed(seedColor: emerald, brightness: Brightness.dark),
+          useMaterial3: true,
+          fontFamily: 'Roboto',
+        ),
+        home: const NovaHome(),
       ),
-      home: const NovaHome(),
     );
   }
 }
