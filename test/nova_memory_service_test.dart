@@ -45,6 +45,6 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     final memory = NovaMemoryService(preferences);
 
-    expect(() => memory.remember('   '), throwsArgumentError);
+    await expectLater(memory.remember('   '), throwsArgumentError);
   });
 }
