@@ -4,6 +4,7 @@ import 'features/chat/nova_chat_page.dart';
 import 'features/devices/nova_devices_page.dart';
 import 'features/studio/nova_studio_page.dart';
 import 'widgets/nova_character.dart';
+import 'widgets/nova_loading_page.dart';
 import 'package:flutter/material.dart';
 import 'services/nova_language.dart';
 
@@ -36,7 +37,7 @@ class NovaApp extends StatelessWidget {
           useMaterial3: true,
           fontFamily: 'Roboto',
         ),
-        home: const NovaHome(),
+        home: const NovaLoadingPage(destination: NovaHome()),
       ),
     );
   }
