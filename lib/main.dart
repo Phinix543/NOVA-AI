@@ -267,9 +267,9 @@ class _NovaHomeState extends State<NovaHome> {
       ]),
       const SizedBox(height: 12),
       SegmentedButton<bool>(
-        segments: const [
-          ButtonSegment(value: false, icon: Icon(Icons.settings_suggest_rounded), label: Text(novaText(context, 'Sistem', 'System'))),
-          ButtonSegment(value: true, icon: Icon(Icons.face_retouching_natural), label: Text(novaText(context, 'Interaktif', 'Interactive'))),
+        segments: [
+          ButtonSegment(value: false, icon: const Icon(Icons.settings_suggest_rounded), label: Text(novaText(context, 'Sistem', 'System'))),
+          ButtonSegment(value: true, icon: const Icon(Icons.face_retouching_natural), label: Text(novaText(context, 'Interaktif', 'Interactive'))),
         ],
         selected: {interactive},
         onSelectionChanged: (v) => setState(() => interactive = v.first),
@@ -298,10 +298,10 @@ class _NovaHomeState extends State<NovaHome> {
       Container(width: 42, height: 42, decoration: BoxDecoration(color: cyan.withOpacity(.10), borderRadius: BorderRadius.circular(14)),
         child: const Icon(Icons.devices_other_rounded, color: cyan)),
       const SizedBox(width: 12),
-      const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(novaText(context, 'Hubungkan perangkat', 'Connect your devices'), style: TextStyle(fontWeight: FontWeight.w800)),
-        SizedBox(height: 3),
-        Text(novaText(context, 'Pasangkan ponsel dan laptop Windows', 'Pair your phone and Windows laptop'), style: TextStyle(fontSize: 11, color: Colors.white54)),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(novaText(context, 'Hubungkan perangkat', 'Connect your devices'), style: const TextStyle(fontWeight: FontWeight.w800)),
+        const SizedBox(height: 3),
+        Text(novaText(context, 'Pasangkan ponsel dan laptop Windows', 'Pair your phone and Windows laptop'), style: const TextStyle(fontSize: 11, color: Colors.white54)),
       ])),
       IconButton(tooltip: 'Open Device Center', onPressed: () => setState(() => selected = 4),
         icon: const Icon(Icons.arrow_forward_rounded, color: emerald)),
