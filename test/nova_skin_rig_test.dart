@@ -13,6 +13,6 @@ void main() {
 
   test('all eight skins have display labels', () {
     expect(NovaSkin.values.length, 8);
-    expect(NovaSkin.values.map((skin) => skin.label).toSet().length, 6);
+    expect(NovaSkin.values.map((skin) => skin.label).toSet().length, 8);
   });
 }
