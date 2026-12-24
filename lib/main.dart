@@ -53,7 +53,7 @@ class _NovaHomeState extends State<NovaHome> {
   int selected = 0;
   bool interactive = true;
   bool sound = true;
-  final List<String> sections = ['Home', 'Agent', 'Chat', 'Live', 'Devices', 'Settings', 'Dress Up'];
+  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up'];
   final List<IconData> icons = [
     Icons.home_rounded, Icons.auto_awesome, Icons.forum_rounded,
     Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded,
@@ -93,9 +93,9 @@ class _NovaHomeState extends State<NovaHome> {
       const SizedBox(width: 9),
       const Text('NOVA AI', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 2)),
       const Spacer(),
-      IconButton(tooltip: 'Sound', onPressed: () => setState(() => sound = !sound),
+      IconButton(tooltip: novaText(context, 'Suara', 'Sound'), onPressed: () => setState(() => sound = !sound),
         icon: Icon(sound ? Icons.volume_up_rounded : Icons.volume_off_rounded, color: cyan)),
-      IconButton(tooltip: 'Settings', onPressed: () => setState(() => selected = 5),
+      IconButton(tooltip: novaText(context, 'Pengaturan', 'Settings'), onPressed: () => setState(() => selected = 5),
         icon: const Icon(Icons.settings_outlined, color: cyan)),
     ]),
   );
@@ -152,9 +152,9 @@ class _NovaHomeState extends State<NovaHome> {
 
   Widget _welcomeStrip(bool compact) => Row(children: [
     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('WELCOME BACK', style: TextStyle(color: cyan.withOpacity(.75), fontSize: 9, letterSpacing: 2, fontWeight: FontWeight.w800)),
+      Text(novaText(context, 'SELAMAT DATANG KEMBALI', 'WELCOME BACK'), style: TextStyle(color: cyan.withOpacity(.75), fontSize: 9, letterSpacing: 2, fontWeight: FontWeight.w800)),
       const SizedBox(height: 4),
-      const Text('Your world, with NOVA.', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: -.4)),
+      Text(novaText(context, 'Duniamu bersama NOVA.', 'Your world, with NOVA.'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: -.4)),
     ])),
     _statusPill('ONLINE'),
   ]);
@@ -174,7 +174,7 @@ class _NovaHomeState extends State<NovaHome> {
       Positioned(left: -70, top: 90, child: _glowOrb(190, emerald.withOpacity(.08))),
       Positioned(right: -60, top: -65, child: _glowOrb(220, cyan.withOpacity(.08))),
       Positioned(left: 0, right: 0, top: 24, child: Column(children: [
-        Text('YOUR AI COMPANION', style: TextStyle(color: Colors.white.withOpacity(.46), fontSize: 9, letterSpacing: 2.5)),
+        Text(novaText(context, 'ASISTEN AI PRIBADIMU', 'YOUR AI COMPANION'), style: TextStyle(color: Colors.white.withOpacity(.46), fontSize: 9, letterSpacing: 2.5)),
         const SizedBox(height: 7),
         const Text('NOVA', style: TextStyle(fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 5)),
       ])),
@@ -218,7 +218,7 @@ class _NovaHomeState extends State<NovaHome> {
             Text(interactive ? 'INTERACTIVE MODE' : 'SYSTEM MODE',
               style: const TextStyle(color: cyan, fontSize: 9, letterSpacing: 1.4, fontWeight: FontWeight.w800)),
             const SizedBox(height: 2),
-            Text('Tap NOVA to start a conversation',
+            Text(novaText(context, 'Ketuk NOVA untuk memulai percakapan', 'Tap NOVA to start a conversation'),
               style: TextStyle(color: Colors.white.withOpacity(.62), fontSize: 10)),
           ])),
           Icon(Icons.graphic_eq_rounded, color: emerald.withOpacity(.9), size: 20),
@@ -261,14 +261,14 @@ class _NovaHomeState extends State<NovaHome> {
   Widget _homeControls({required bool wide}) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
     _panelCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        const Expanded(child: Text('Operating Mode', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14))),
+        Expanded(child: Text(novaText(context, 'Mode Operasi', 'Operating Mode'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14))),
         Icon(Icons.tune_rounded, color: cyan.withOpacity(.8), size: 18),
       ]),
       const SizedBox(height: 12),
       SegmentedButton<bool>(
         segments: const [
-          ButtonSegment(value: false, icon: Icon(Icons.settings_suggest_rounded), label: Text('System')),
-          ButtonSegment(value: true, icon: Icon(Icons.face_retouching_natural), label: Text('Interactive')),
+          ButtonSegment(value: false, icon: Icon(Icons.settings_suggest_rounded), label: Text(novaText(context, 'Sistem', 'System'))),
+          ButtonSegment(value: true, icon: Icon(Icons.face_retouching_natural), label: Text(novaText(context, 'Interaktif', 'Interactive'))),
         ],
         selected: {interactive},
         onSelectionChanged: (v) => setState(() => interactive = v.first),
@@ -278,7 +278,7 @@ class _NovaHomeState extends State<NovaHome> {
     ])),
     const SizedBox(height: 12),
     Row(children: [
-      const Expanded(child: Text('QUICK ACCESS', style: TextStyle(fontSize: 10, color: cyan, letterSpacing: 2, fontWeight: FontWeight.w800))),
+      Expanded(child: Text(novaText(context, 'AKSES CEPAT', 'QUICK ACCESS'), style: TextStyle(fontSize: 10, color: cyan, letterSpacing: 2, fontWeight: FontWeight.w800))),
       Text('4 MODULES', style: TextStyle(fontSize: 9, color: Colors.white.withOpacity(.38), letterSpacing: 1)),
     ]),
     const SizedBox(height: 9),
@@ -298,9 +298,9 @@ class _NovaHomeState extends State<NovaHome> {
         child: const Icon(Icons.devices_other_rounded, color: cyan)),
       const SizedBox(width: 12),
       const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Connect your devices', style: TextStyle(fontWeight: FontWeight.w800)),
+        Text(novaText(context, 'Hubungkan perangkat', 'Connect your devices'), style: TextStyle(fontWeight: FontWeight.w800)),
         SizedBox(height: 3),
-        Text('Pair your phone and Windows laptop', style: TextStyle(fontSize: 11, color: Colors.white54)),
+        Text(novaText(context, 'Pasangkan ponsel dan laptop Windows', 'Pair your phone and Windows laptop'), style: TextStyle(fontSize: 11, color: Colors.white54)),
       ])),
       IconButton(tooltip: 'Open Device Center', onPressed: () => setState(() => selected = 4),
         icon: const Icon(Icons.arrow_forward_rounded, color: emerald)),
