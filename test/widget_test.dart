@@ -42,7 +42,9 @@ void main() {
 
   testWidgets('Dress Up opens and changes the selected hairstyle', (tester) async {
     await pumpNovaHome(tester);
-    await tester.tap(find.byTooltip('Dress Up'));
+    // On wide layouts both the navigation rail and the character-stage action
+    // expose this tooltip. Tap the stage action explicitly.
+    await tester.tap(find.byTooltip('Dress Up').last);
     await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('NOVA Dress Up'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Hair style'), 300,
