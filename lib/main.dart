@@ -3,6 +3,7 @@ import 'features/agent/nova_agent_page.dart';
 import 'features/chat/nova_chat_page.dart';
 import 'features/devices/nova_devices_page.dart';
 import 'features/studio/nova_studio_page.dart';
+import 'features/memory/nova_memory_page.dart';
 import 'widgets/nova_character.dart';
 import 'widgets/nova_loading_page.dart';
 import 'package:flutter/material.dart';
@@ -56,10 +57,10 @@ class _NovaHomeState extends State<NovaHome> {
   int selected = 0;
   bool interactive = true;
   bool sound = true;
-  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up'];
+  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory')];
   final List<IconData> icons = [
     Icons.home_rounded, Icons.auto_awesome, Icons.forum_rounded,
-    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded,
+    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded,
   ];
 
   @override
@@ -79,7 +80,7 @@ class _NovaHomeState extends State<NovaHome> {
             Expanded(
               child: Column(children: [
                 _topBar(),
-                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const NovaAgentPage() : selected == 2 ? const NovaChatPage() : selected == 4 ? const NovaDevicesPage() : selected == 5 ? const NovaSettingsPage() : selected == 6 ? const NovaStudioPage() : _sectionPage()),
+                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const NovaAgentPage() : selected == 2 ? const NovaChatPage() : selected == 4 ? const NovaDevicesPage() : selected == 5 ? const NovaSettingsPage() : selected == 6 ? const NovaStudioPage() : selected == 7 ? const NovaMemoryPage() : _sectionPage()),
                 if (!wide) _navigation(rail: false),
               ]),
             ),
@@ -358,6 +359,7 @@ class _NovaHomeState extends State<NovaHome> {
     4 => 'Pair your Android phone and Windows laptop with approval-based synchronization.',
     5 => 'Manage appearance, sound, orientation, privacy and platform permissions.',
     6 => 'Customize NOVA hair style, outfit and expressions.',
+    7 => 'Lihat, tambah, dan hapus memori yang disimpan secara lokal. Memori belum otomatis dipakai oleh AI.',
     _ => 'Welcome to NOVA AI.',
   };
 }
