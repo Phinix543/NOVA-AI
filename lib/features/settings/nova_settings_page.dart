@@ -73,7 +73,7 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
           Text('Settings', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 5),
-        const Text('Atur pengalaman NOVA di perangkat ini.', style: TextStyle(color: Colors.white54)),
+        Text(novaText(context, 'Atur pengalaman NOVA di perangkat ini.', 'Customize your NOVA experience on this device.'), style: const TextStyle(color: Colors.white54)),
         if (!_settingsLoaded) const LinearProgressIndicator(minHeight: 2),
         const SizedBox(height: 18),
         _section(novaText(context, 'Bahasa', 'Language'), Icons.translate_rounded, [
@@ -105,13 +105,13 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
           ),
         ]),
         _section(novaText(context, 'Suara', 'Sound'), Icons.volume_up_rounded, [
-          _slider('Voice volume', voiceVolume, (v) => _update(() => voiceVolume = v)),
-          _slider('Music volume', musicVolume, (v) => _update(() => musicVolume = v)),
+          _slider(novaText(context, 'Volume suara', 'Voice volume'), voiceVolume, (v) => _update(() => voiceVolume = v)),
+          _slider(novaText(context, 'Volume musik', 'Music volume'), musicVolume, (v) => _update(() => musicVolume = v)),
         ]),
-        _section('Screen', Icons.display_settings_rounded, [
+        _section(novaText(context, 'Layar', 'Screen'), Icons.display_settings_rounded, [
           const Padding(
             padding: EdgeInsets.fromLTRB(14, 12, 14, 4),
-            child: Text('Orientation', style: TextStyle(fontWeight: FontWeight.w600)),
+            child: Text(novaText(context, 'Orientasi', 'Orientation'), style: TextStyle(fontWeight: FontWeight.w600)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
@@ -126,15 +126,15 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
               showSelectedIcon: false,
             ),
           ),
-          _switch('Dynamic Island', 'Floating NOVA panel (permission required later)', dynamicIsland,
+          _switch('Dynamic Island', novaText(context, 'Panel NOVA mengambang (izin sistem belum tersedia)', 'Floating NOVA panel (system permission not connected yet)'), dynamicIsland,
             (v) => _update(() => dynamicIsland = v)),
-          _switch('Live Wallpaper', 'Use NOVA as device wallpaper (service not connected)', liveWallpaper,
+          _switch(novaText(context, 'Wallpaper hidup', 'Live Wallpaper'), novaText(context, 'Gunakan NOVA sebagai wallpaper (layanan belum terhubung)', 'Use NOVA as device wallpaper (service not connected)'), liveWallpaper,
             (v) => _update(() => liveWallpaper = v)),
         ]),
-        _section('Devices & Privacy', Icons.shield_outlined, [
-          _switch('Notification sync', 'Share selected notifications with paired devices', notifications,
+        _section(novaText(context, 'Perangkat & Privasi', 'Devices & Privacy'), Icons.shield_outlined, [
+          _switch(novaText(context, 'Sinkronisasi notifikasi', 'Notification sync'), novaText(context, 'Bagikan notifikasi terpilih ke perangkat yang dipasangkan', notifications,
             (v) => _update(() => notifications = v)),
-          _switch('Task sync', 'Sync NOVA task status between paired devices', syncTasks,
+          _switch(novaText(context, 'Sinkronisasi tugas', 'Task sync'), novaText(context, 'Sinkronkan status tugas NOVA antarperangkat', syncTasks,
             (v) => _update(() => syncTasks = v)),
           const Padding(
             padding: EdgeInsets.fromLTRB(14, 8, 14, 14),
@@ -144,7 +144,7 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
             ),
           ),
         ]),
-        _section('About', Icons.info_outline, const [
+        _section(novaText(context, 'Tentang', 'About'), Icons.info_outline, const [
           ListTile(
             dense: true,
             title: Text('NOVA AI'),
