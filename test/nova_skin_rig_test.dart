@@ -11,7 +11,7 @@ void main() {
     expect(profiles.every((profile) => profile.bones.contains('spine')), isTrue);
   });
 
-  test('all eight skins have display labels', () {
+  test('all eight skins have unique display labels', () {
     expect(NovaSkin.values.length, 8);
     expect(NovaSkin.values.map((skin) => skin.label).toSet().length, 8);
   });
