@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../services/nova_language.dart';
 
 const Color novaEmerald = Color(0xFF00D68F);
 const Color novaCyan = Color(0xFF00D9E8);
@@ -34,7 +35,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
     setState(() {
       _messages.add(_ChatMessage(text: text, fromUser: true));
       _messages.add(const _ChatMessage(
-        text: 'Pesan tersimpan di tampilan sesi ini. Layanan AI NOVA belum terhubung, jadi aku belum bisa menjawabnya secara cerdas.',
+        text: novaText(context, 'Pesan tersimpan di tampilan sesi ini. Layanan AI NOVA belum terhubung, jadi aku belum bisa menjawabnya secara cerdas.', 'Your message is shown in this session only. NOVA AI is not connected yet, so I cannot generate an intelligent reply.'),
         fromUser: false,
       ));
       _controller.clear();
@@ -59,8 +60,8 @@ class _NovaChatPageState extends State<NovaChatPage> {
           const Icon(Icons.forum_rounded, color: novaCyan),
           const SizedBox(width: 10),
           const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('NOVA Chat', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
-            Text('Bahasa Indonesia • Sesi lokal', style: TextStyle(color: Colors.white54, fontSize: 12)),
+            Text(novaText(context, 'Obrolan NOVA', 'NOVA Chat'), style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+            Text(novaText(context, 'Sesi lokal', 'Local session'), style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ])),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -69,7 +70,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.orange.withOpacity(.35)),
             ),
-            child: const Text('AI belum terhubung', style: TextStyle(color: Colors.orange, fontSize: 10)),
+            child: Text(novaText(context, 'AI belum terhubung', 'AI not connected'), style: const TextStyle(color: Colors.orange, fontSize: 10)),
           ),
         ]),
       ),
@@ -101,7 +102,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _sendMessage(),
                 decoration: const InputDecoration(
-                  hintText: 'Tulis pesan untuk NOVA...',
+                  hintText: novaText(context, 'Tulis pesan untuk NOVA...', 'Write a message to NOVA...'),
                   border: InputBorder.none,
                   isDense: true,
                 ),
