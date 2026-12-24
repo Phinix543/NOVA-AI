@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../services/nova_language.dart';
 
 const Color settingsGreen = Color(0xFF00D68F);
 const Color settingsCyan = Color(0xFF00D9E8);
@@ -21,6 +22,7 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
   bool notifications = false;
   bool syncTasks = true;
   bool _settingsLoaded = false;
+  String languageCode = 'id';
 
   @override
   void initState() {
@@ -32,6 +34,7 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
     setState(() {
+      languageCode = prefs.getString('nova_language') ?? 'id';
       voiceVolume = prefs.getDouble('nova_voice_volume') ?? voiceVolume;
       musicVolume = prefs.getDouble('nova_music_volume') ?? musicVolume;
       orientation = prefs.getString('nova_orientation') ?? orientation;
@@ -73,7 +76,35 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
         const Text('Atur pengalaman NOVA di perangkat ini.', style: TextStyle(color: Colors.white54)),
         if (!_settingsLoaded) const LinearProgressIndicator(minHeight: 2),
         const SizedBox(height: 18),
-        _section('Sound', Icons.volume_up_rounded, [
+        _section(novaText(context, 'Bahasa', 'Language'), Icons.translate_rounded, [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
+            child: Row(children: [
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(novaText(context, 'Bahasa aplikasi', 'App language'),
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 3),
+                Text(novaText(context, 'Pilih bahasa untuk antarmuka NOVA.',
+                    'Choose the language used by NOVA.'),
+                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              ])),
+              const SizedBox(width: 10),
+              DropdownButton<String>(
+                value: languageCode,
+                items: const [
+                  DropdownMenuItem(value: 'id', child: Text('Bahasa Indonesia')),
+                  DropdownMenuItem(value: 'en', child: Text('English')),
+                ],
+                onChanged: (value) async {
+                  if (value == null) return;
+                  setState(() => languageCode = value);
+                  await setNovaLanguage(value);
+                },
+              ),
+            ]),
+          ),
+        ]),
+        _section(novaText(context, 'Suara', 'Sound'), Icons.volume_up_rounded, [
           _slider('Voice volume', voiceVolume, (v) => _update(() => voiceVolume = v)),
           _slider('Music volume', musicVolume, (v) => _update(() => musicVolume = v)),
         ]),
