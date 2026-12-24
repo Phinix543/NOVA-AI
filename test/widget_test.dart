@@ -4,6 +4,12 @@ import 'package:nova_ai/main.dart';
 import 'package:nova_ai/features/devices/nova_devices_page.dart';
 
 Future<void> pumpNovaHome(WidgetTester tester) async {
+  // Use a desktop-sized viewport so responsive home cards are not artificially
+  // constrained by the test binding's small default surface.
+  tester.view.physicalSize = const Size(1200, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(const NovaApp());
   // The app intentionally shows a 2.6-second animated startup screen.
   // Advance the fake clock so tests interact with the actual destination.
