@@ -1,4 +1,4 @@
-name: NOVA AI Build
+name: AUREVA AI Build
 
 on:
   workflow_dispatch:
@@ -25,8 +25,8 @@ jobs:
           channel: stable
       - name: Generate Android platform scaffold
         run: |
-          flutter create --platforms=android --project-name=nova_ai /tmp/nova_scaffold
-          cp -R /tmp/nova_scaffold/android ./android
+          flutter create --platforms=android --project-name=aureva_ai /tmp/aureva_scaffold
+          cp -R /tmp/aureva_scaffold/android ./android
           cp android_overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           mkdir -p android/app/src/main/res
           cp -R android_overlay/res/. android/app/src/main/res/
@@ -37,7 +37,7 @@ jobs:
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
-          name: NOVA-AI-Android-APK
+          name: AUREVA-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
 
   windows:
@@ -51,12 +51,12 @@ jobs:
       - name: Generate Windows platform scaffold
         shell: pwsh
         run: |
-          flutter create --platforms=windows --project-name=nova_ai $env:TEMP/nova_scaffold
+          flutter create --platforms=windows --project-name=aureva_ai $env:TEMP/aureva_scaffold
           Copy-Item -Recurse "$env:TEMP/nova_scaffold/windows" ".\windows"
       - run: flutter pub get
       - run: flutter test
       - run: flutter build windows --release
       - uses: actions/upload-artifact@v4
         with:
-          name: NOVA-AI-Windows
+          name: AUREVA-Windows
           path: build/windows/x64/runner/Release/**
