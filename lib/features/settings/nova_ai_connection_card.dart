@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import '../../core/intelligence/nova_openrouter_provider.dart';
 import '../../services/nova_language.dart';
 
-class NovaAiConnectionCard extends StatefulWidget {
-  const NovaAiConnectionCard({super.key});
+class AurevaAiConnectionCard extends StatefulWidget {
+  const AurevaAiConnectionCard({super.key});
 
   @override
-  State<NovaAiConnectionCard> createState() => _NovaAiConnectionCardState();
+  State<AurevaAiConnectionCard> createState() => _AurevaAiConnectionCardState();
 }
 
-class _NovaAiConnectionCardState extends State<NovaAiConnectionCard> {
-  final NovaOpenRouterProvider _provider = NovaOpenRouterProvider();
+class _AurevaAiConnectionCardState extends State<AurevaAiConnectionCard> {
+  final AurevaOpenRouterProvider _provider = AurevaOpenRouterProvider();
   final TextEditingController _apiKeyController = TextEditingController();
   bool _configured = false;
   bool _loading = true;
@@ -124,8 +124,8 @@ class _NovaAiConnectionCardState extends State<NovaAiConnectionCard> {
           Text(
             novaText(
               context,
-              'Hubungkan model cloud NOVA melalui OpenRouter. Pesan Chat akan dikirim ke penyedia eksternal setelah koneksi diaktifkan. Jangan kirim kata sandi, kode OTP, atau informasi rahasia.',
-              'Connect NOVA to OpenRouter. Chat messages will be sent to an external provider after you enable the connection. Never send passwords, OTP codes, or confidential information.',
+              'Hubungkan model cloud AUREVA melalui OpenRouter. Pesan Chat akan dikirim ke penyedia eksternal setelah koneksi diaktifkan. Jangan kirim kata sandi, kode OTP, atau informasi rahasia.',
+              'Connect AUREVA to OpenRouter. Chat messages will be sent to an external provider after you enable the connection. Never send passwords, OTP codes, or confidential information.',
             ),
             style: const TextStyle(color: Colors.white60, fontSize: 11, height: 1.45),
           ),
@@ -178,8 +178,8 @@ class _NovaAiConnectionCardState extends State<NovaAiConnectionCard> {
           Text(
             novaText(
               context,
-              'Model awal: ${NovaOpenRouterProvider.defaultModel}. Ketersediaan model mengikuti OpenRouter. Jangan bagikan API key kepada siapa pun.',
-              'Default model: ${NovaOpenRouterProvider.defaultModel}. Model availability is controlled by OpenRouter. Never share your API key.',
+              'Model awal: ${AurevaOpenRouterProvider.defaultModel}. Ketersediaan model mengikuti OpenRouter. Jangan bagikan API key kepada siapa pun.',
+              'Default model: ${AurevaOpenRouterProvider.defaultModel}. Model availability is controlled by OpenRouter. Never share your API key.',
             ),
             style: const TextStyle(color: Colors.white38, fontSize: 10, height: 1.4),
           ),
