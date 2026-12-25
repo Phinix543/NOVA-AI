@@ -39,8 +39,8 @@ class NovaIslandService : Service() {
   val state=TextView(this).apply { text="Assistant"; textSize=8f; setTextColor(Color.LTGRAY) }
   info.addView(name); info.addView(state); root.addView(info)
   val spacer=View(this); root.addView(spacer,LinearLayout.LayoutParams(0,1,1f))
-  clock=TextView(this).apply { textSize=12f; setTextColor(Color.WHITE); setPadding(dp(7),0,dp(7),0) }; root.addView(clock)
   root.addView(TextView(this).apply { text="▰"; textSize=13f; setTextColor(Color.rgb(0,214,143)) })
+  clock=TextView(this).apply { textSize=12f; setTextColor(Color.WHITE); setPadding(dp(7),0,dp(1),0) }; root.addView(clock)
   var expanded=false
   root.setOnClickListener { expanded=!expanded; state.text=if(expanded) "NOVA siap membantu" else "Assistant"; name.text=if(expanded) "NOVA • ACTIVE" else "NOVA" }
   root.setOnTouchListener(object:View.OnTouchListener {
