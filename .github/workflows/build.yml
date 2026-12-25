@@ -30,6 +30,8 @@ jobs:
           cp android_overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           mkdir -p android/app/src/main/res
           cp -R android_overlay/res/. android/app/src/main/res/
+          mkdir -p android/app/src/main/kotlin/com/example/nova_ai
+          cp -R android_overlay/kotlin/com/example/nova_ai/. android/app/src/main/kotlin/com/example/nova_ai/
       - run: flutter pub get
       - run: flutter test
       - run: flutter build apk --release
