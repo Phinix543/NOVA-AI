@@ -8,18 +8,18 @@ const Color novaEmerald = Color(0xFF00D68F);
 const Color novaCyan = Color(0xFF00D9E8);
 const Color novaPanel = Color(0xFF101B20);
 
-class NovaChatPage extends StatefulWidget {
-  const NovaChatPage({super.key});
+class AurevaChatPage extends StatefulWidget {
+  const AurevaChatPage({super.key});
 
   @override
-  State<NovaChatPage> createState() => _NovaChatPageState();
+  State<AurevaChatPage> createState() => _AurevaChatPageState();
 }
 
-class _NovaChatPageState extends State<NovaChatPage> {
+class _AurevaChatPageState extends State<AurevaChatPage> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final List<_ChatMessage> _messages = [];
-  final NovaOpenRouterProvider _provider = NovaOpenRouterProvider();
+  final AurevaOpenRouterProvider _provider = AurevaOpenRouterProvider();
   bool _sending = false;
   bool _aiConfigured = false;
 
@@ -29,7 +29,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
     if (_messages.isEmpty) {
       final language = Localizations.localeOf(context).languageCode;
       _messages.add(_ChatMessage(
-        text: NovaPersonality.greeting(language),
+        text: AurevaPersonality.greeting(language),
         fromUser: false,
       ));
     }
@@ -55,13 +55,13 @@ class _NovaChatPageState extends State<NovaChatPage> {
   }
 
   String _buildConversationPrompt() {
-    // Keep recent turns so NOVA can respond with conversational continuity.
+    // Keep recent turns so AUREVA can respond with conversational continuity.
     // The latest user message is already in _messages at this point.
     final recent = _messages.length > 12
         ? _messages.sublist(_messages.length - 12)
         : _messages;
     final transcript = recent.map((message) {
-      final speaker = message.fromUser ? 'User' : 'NOVA';
+      final speaker = message.fromUser ? 'User' : 'AUREVA';
       return '$speaker: ${message.text}';
     }).join('\\n');
     return 'Continue this conversation naturally. Use the recent context, '
@@ -80,8 +80,8 @@ class _NovaChatPageState extends State<NovaChatPage> {
     _scrollToBottom();
 
     try {
-      final response = await _provider.generate(NovaAiRequest(
-        task: NovaAiTask.conversation,
+      final response = await _provider.generate(AurevaAiRequest(
+        task: AurevaAiTask.conversation,
         prompt: _buildConversationPrompt(),
         allowCloudProcessing: true,
       ));
@@ -94,7 +94,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
     } catch (error) {
       if (!mounted) return;
       final language = Localizations.localeOf(context).languageCode;
-      final detail = error.toString().replaceFirst('NovaAiRoutingException: ', '');
+      final detail = error.toString().replaceFirst('AurevaAiRoutingException: ', '');
       setState(() {
         _messages.add(_ChatMessage(
           text: language == 'en'
@@ -129,7 +129,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
           const Icon(Icons.forum_rounded, color: novaCyan),
           const SizedBox(width: 10),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(novaText(context, 'Obrolan NOVA', 'NOVA Chat'), style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+            Text(novaText(context, 'Obrolan AUREVA', 'AUREVA Chat'), style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
             Text(_aiConfigured ? 'OpenRouter • Cloud AI' : novaText(context, 'Konfigurasi AI diperlukan', 'AI setup required'), style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ])),
           Container(
@@ -157,7 +157,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2)),
             SizedBox(width: 8),
-            Text('NOVA sedang berpikir...', style: TextStyle(color: Colors.white54, fontSize: 11)),
+            Text('AUREVA sedang berpikir...', style: TextStyle(color: Colors.white54, fontSize: 11)),
           ]),
         ),
       Padding(
@@ -180,7 +180,7 @@ class _NovaChatPageState extends State<NovaChatPage> {
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _sendMessage(),
                 decoration: InputDecoration(
-                  hintText: novaText(context, 'Tulis pesan untuk NOVA...', 'Write a message to NOVA...'),
+                  hintText: novaText(context, 'Tulis pesan untuk AUREVA...', 'Write a message to AUREVA...'),
                   border: InputBorder.none,
                   isDense: true,
                 ),
