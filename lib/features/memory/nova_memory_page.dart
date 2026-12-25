@@ -7,17 +7,17 @@ const Color _memoryGreen = Color(0xFF00D68F);
 const Color _memoryCyan = Color(0xFF00D9E8);
 const Color _memoryPanel = Color(0xFF101B20);
 
-class NovaMemoryPage extends StatefulWidget {
-  const NovaMemoryPage({super.key});
+class AurevaMemoryPage extends StatefulWidget {
+  const AurevaMemoryPage({super.key});
 
   @override
-  State<NovaMemoryPage> createState() => _NovaMemoryPageState();
+  State<AurevaMemoryPage> createState() => _AurevaMemoryPageState();
 }
 
-class _NovaMemoryPageState extends State<NovaMemoryPage> {
+class _AurevaMemoryPageState extends State<AurevaMemoryPage> {
   final TextEditingController _controller = TextEditingController();
-  NovaMemoryService? _service;
-  List<NovaMemoryEntry> _entries = const [];
+  AurevaMemoryService? _service;
+  List<AurevaMemoryEntry> _entries = const [];
   bool _loading = true;
   bool _saving = false;
   String? _error;
@@ -37,7 +37,7 @@ class _NovaMemoryPageState extends State<NovaMemoryPage> {
   Future<void> _initialize() async {
     try {
       final preferences = await SharedPreferences.getInstance();
-      final service = NovaMemoryService(preferences);
+      final service = AurevaMemoryService(preferences);
       if (!mounted) return;
       setState(() {
         _service = service;
@@ -69,7 +69,7 @@ class _NovaMemoryPageState extends State<NovaMemoryPage> {
     }
   }
 
-  Future<void> _deleteMemory(NovaMemoryEntry entry) async {
+  Future<void> _deleteMemory(AurevaMemoryEntry entry) async {
     final service = _service;
     if (service == null) return;
     try {
@@ -85,7 +85,7 @@ class _NovaMemoryPageState extends State<NovaMemoryPage> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Hapus semua memori?'),
-        content: const Text('Tindakan ini menghapus seluruh memori lokal NOVA di perangkat ini.'),
+        content: const Text('Tindakan ini menghapus seluruh memori lokal AUREVA di perangkat ini.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
           FilledButton(
@@ -113,10 +113,10 @@ class _NovaMemoryPageState extends State<NovaMemoryPage> {
         const Row(children: [
           Icon(Icons.psychology_alt_rounded, color: _memoryCyan),
           SizedBox(width: 10),
-          Text('NOVA Memory', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+          Text('AUREVA Memory', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 5),
-        const Text('Kendalikan informasi yang disimpan NOVA di perangkat ini.',
+        const Text('Kendalikan informasi yang disimpan AUREVA di perangkat ini.',
           style: TextStyle(color: Colors.white54)),
         const SizedBox(height: 14),
         Container(
