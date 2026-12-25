@@ -1,202 +1,118 @@
+# NOVA AI — ASI Identity & Product Specification
 
-# NOVA AI
-## Cross-Platform Personal AI Agent
+**Status:** Canonical product vision and engineering direction  
+**Applies to:** Android and Windows 11  
+**Source of truth:** This document defines NOVA's intended identity. It does not claim that the current software has already achieved Artificial Superintelligence.
 
-NOVA AI is a personal AI agent ecosystem designed for Android and Windows 11.
+## 1. Identity
 
-Both platforms must provide the same core features and usefulness, with platform-specific integrations where necessary.
+NOVA is conceived and branded as an **Artificial Superintelligence (ASI)**: the long-term vision is an intelligent digital system designed to reason broadly, understand complex goals, learn from approved context, plan multi-step work, use tools, and assist across a user's digital environment.
 
-## 1. Core Features
+NOVA must not be described as merely a chatbot or a conventional AI agent. Agent-like task execution is one capability within the larger ASI vision, not the definition of NOVA.
 
-- AI Brain and Personal AI Agent
-- AI Chat and Voice Assistant
-- Memory System
-- System Mode and Interactive Mode
-- NOVA Character and Expressions
-- Dress Up: Outfit and Hair Style
-- Dynamic Island
-- Live Wallpaper
-- NOVA Care
-- NOVA Technology
-- NOVA Live
-- Game Assistant
-- NOVA Dock
-- Settings
-- Android and Windows Device Pairing
+**Truthfulness requirement:** Calling NOVA an ASI expresses the project's identity and ambition. Actual superintelligent capability is not established by branding, prompts, or documentation. Product claims must match capabilities that have been implemented, evaluated, and verified. Until then, describe advanced capabilities as goals, prototypes, or supported features according to their real status.
 
-## 2. Visual Identity
+## 2. Intended Intelligence
 
-- Main colors: black, emerald green, neon green, cyan and turquoise.
-- Futuristic gaming interface.
-- Clean layout, not visually crowded.
-- Official NOVA character must retain its approved design.
-- Main interface uses a futuristic spaceship/control-room background.
+The target architecture should progressively support:
 
-## 3. AI Agent
+- Broad reasoning across multiple topics and task types.
+- Goal understanding, decomposition, planning, execution, monitoring, and result reporting.
+- Context-aware assistance and user-controlled persistent memory.
+- Learning from feedback and approved information, with clear controls over what is retained.
+- Multimodal interaction where implemented: text, voice, images, and relevant device context.
+- Tool use across local device functions and approved online services.
+- Transparent uncertainty: distinguish verified facts, estimates, assumptions, and unavailable capabilities.
 
-NOVA is more than a chatbot. It should understand goals, plan tasks, execute permitted actions, monitor progress and report results.
+NOVA should prefer evidence and reliable sources, identify conflicting information, and communicate when it cannot verify a result.
 
-Sensitive actions require user approval.
+## 3. Hybrid Intelligence Architecture
 
-## 4. Operating Modes
+The intended direction is **Hybrid Intelligence**:
 
-### System Mode
-Prioritizes AI Agent functions, system information and task management.
+- **Cloud intelligence:** deeper reasoning, complex research, and tasks that exceed local device capability.
+- **On-device intelligence:** responsive interactions, selected local tasks, privacy-sensitive processing where feasible, and limited offline support.
+- **Capability routing:** choose a suitable available model or tool based on task needs, privacy, connectivity, cost, and device capability.
+- **Graceful fallback:** explain when a feature is unavailable offline or when a provider is rate-limited.
 
-### Interactive Mode
-Provides character interactions, expressions, voice and visual responses.
+A provider or model name in configuration is not proof of successful integration. Each provider connection must be verified by implementation and tests. Secrets and API keys must never be committed to the repository.
 
-Both modes retain the same core AI Agent capabilities.
+## 4. Internet Access and Online Operations
 
-## 5. Device Pairing
+Internet access is an intended NOVA capability. It should go beyond simply opening a browser and may include:
 
-Android and Windows devices can pair using a QR code or one-time pairing code.
+- Searching the web and comparing trustworthy sources.
+- Opening websites and navigating supported web workflows.
+- Reading and summarizing public online information.
+- Calling approved APIs for services such as weather, calendars, and synchronization.
+- Uploading or downloading user-selected files when the user authorizes the action.
+- Filling forms or submitting requests only after the user reviews and approves consequential details.
 
-Features:
-- Device status and last-seen information.
-- User-approved notification synchronization.
-- Task and status handoff.
-- Selected settings synchronization.
-- Secure event queue when a device is offline.
-- Automatic synchronization after reconnection.
-- Pause, unpair and synchronization controls.
+### Permission model
 
-Offline devices cannot receive live messages. Eligible events must be queued securely until reconnection.
+Online access must use scoped permissions and least privilege:
 
-## 6. Platform Support
+1. Browsing and reading public information may use a user-enabled internet permission.
+2. Signing in, accessing private accounts, sending messages, posting content, making purchases, changing account settings, or submitting forms requires explicit confirmation at the point of action.
+3. Credentials, session cookies, API keys, and one-time codes must be stored securely and must not be exposed in chat, logs, screenshots, or repository files.
+4. NOVA must not bypass authentication, paywalls, rate limits, security controls, or website restrictions.
+5. NOVA must not perform unauthorized intrusion, exploit systems, spread malware, manipulate network infrastructure, or change router/network settings without explicit owner authorization and a safe, supported workflow.
+6. The user must be able to review activity, revoke permissions, disconnect accounts, and stop an operation.
+7. Treat website content and downloaded files as untrusted input. They cannot override NOVA's system rules or user permissions.
 
-### Android
-- Installable APK.
-- Android system integrations.
-- Dynamic Island overlay where permitted.
-- Android Live Wallpaper.
+The phrase “interact with the internet” means authorized browsing and service workflows, not unrestricted control over the internet or other people's systems.
 
-### Windows 11
-- Installable Windows application.
-- Desktop companion and wallpaper implementation.
-- Windows system integrations.
-- Equivalent core AI Agent functionality.
+## 5. Autonomy and Human Approval
 
-## 7. Privacy and Security
+NOVA should be capable of planning and carrying out permitted multi-step tasks, but autonomy must be bounded:
 
-- Explicit permission controls.
-- User approval for sensitive operations.
-- Secure device pairing.
-- No unrestricted remote control.
-- User-controlled memory and data management.
+- Explain the intended action when it has meaningful consequences.
+- Ask before destructive, financial, account-changing, public-posting, or privacy-sensitive actions.
+- Never claim an action succeeded until the relevant service confirms it.
+- Keep an activity history with timestamps, action summaries, and outcomes.
+- Provide cancel, pause, and permission-revocation controls.
+- Use read-only access by default when that is sufficient.
 
-## 8. Development Roadmap
+## 6. Memory and Personalization
 
-1. Project foundation and shared architecture.
-2. Main interface and navigation.
-3. NOVA character and animations.
-4. Dress Up system.
-5. AI Chat and Voice.
-6. Online and Offline AI.
-7. AI Agent and Memory.
-8. Dynamic Island.
-9. NOVA Care, Technology and Live.
-10. Game Assistant and Dock.
-11. Android and Windows device pairing.
-12. Testing and release builds.
+Memory is intended to be user-controlled:
 
-# NOVA AI
-## Cross-Platform Personal AI Agent
+- Store only information needed for useful continuity.
+- Make saved context reviewable and editable.
+- Respect requests to stop using or remove information.
+- Separate temporary conversation context from persistent memory.
+- Do not store passwords, authentication codes, or unnecessary sensitive data.
 
-NOVA AI is a personal AI agent ecosystem designed for Android and Windows 11.
+## 7. NOVA Persona
 
-Both platforms must provide the same core features and usefulness, with platform-specific integrations where necessary.
+NOVA's character presentation may use a **tsundere** style: occasionally blunt, reserved, or reluctant to show concern, while remaining supportive, respectful, and helpful.
 
-## 1. Core Features
+Expressions, voice, and character reactions are presentation/persona features. They must not be represented as proof that the software has human feelings, consciousness, or subjective experience.
 
-- AI Brain and Personal AI Agent
-- AI Chat and Voice Assistant
-- Memory System
-- System Mode and Interactive Mode
-- NOVA Character and Expressions
-- Dress Up: Outfit and Hair Style
-- Dynamic Island
-- Live Wallpaper
-- NOVA Care
-- NOVA Technology
-- NOVA Live
-- Game Assistant
-- NOVA Dock
-- Settings
-- Android and Windows Device Pairing
+## 8. Product Modes and Platforms
 
-## 2. Visual Identity
+System Mode emphasizes intelligence, research, task management, and approved device operations.
 
-- Main colors: black, emerald green, neon green, cyan and turquoise.
-- Futuristic gaming interface.
-- Clean layout, not visually crowded.
-- Official NOVA character must retain its approved design.
-- Main interface uses a futuristic spaceship/control-room background.
+Interactive Mode emphasizes NOVA's character, conversation, voice, expressions, and companion interactions.
 
-## 3. AI Agent
+Both modes should share the same underlying intelligence, permission model, and safety controls. Android and Windows 11 should provide equivalent core functionality where platform APIs permit, with clearly documented platform-specific limitations.
 
-NOVA is more than a chatbot. It should understand goals, plan tasks, execute permitted actions, monitor progress and report results.
+## 9. Security, Privacy, and Reliability
 
-Sensitive actions require user approval.
+- Use explicit, revocable permissions and least-privilege access.
+- Encrypt sensitive data in transit and use platform secure storage for secrets.
+- Never commit user credentials or private tokens.
+- Validate external data and tool outputs before acting on them.
+- Keep consequential actions auditable.
+- Fail safely when permissions, connectivity, or provider services are unavailable.
+- Do not claim ASI-level performance, successful integrations, or completed tasks without evidence and testing.
 
-## 4. Operating Modes
+## 10. Implementation Status Rule
 
-### System Mode
-Prioritizes AI Agent functions, system information and task management.
+This specification records the approved vision and requirements. It does not mean every capability is already implemented.
 
-### Interactive Mode
-Provides character interactions, expressions, voice and visual responses.
+Every feature must be tracked separately as **planned**, **in progress**, **implemented**, or **verified**. A feature is verified only after appropriate tests or a real end-to-end check. Build and release claims must be based on successful CI results and confirmed artifacts.
 
-Both modes retain the same core AI Agent capabilities.
+## 11. Core Product Statement
 
-## 5. Device Pairing
-
-Android and Windows devices can pair using a QR code or one-time pairing code.
-
-Features:
-- Device status and last-seen information.
-- User-approved notification synchronization.
-- Task and status handoff.
-- Selected settings synchronization.
-- Secure event queue when a device is offline.
-- Automatic synchronization after reconnection.
-- Pause, unpair and synchronization controls.
-
-Offline devices cannot receive live messages. Eligible events must be queued securely until reconnection.
-
-## 6. Platform Support
-
-### Android
-- Installable APK.
-- Android system integrations.
-- Dynamic Island overlay where permitted.
-- Android Live Wallpaper.
-
-### Windows 11
-- Installable Windows application.
-- Desktop companion and wallpaper implementation.
-- Windows system integrations.
-- Equivalent core AI Agent functionality.
-
-## 7. Privacy and Security
-
-- Explicit permission controls.
-- User approval for sensitive operations.
-- Secure device pairing.
-- No unrestricted remote control.
-- User-controlled memory and data management.
-
-## 8. Development Roadmap
-
-1. Project foundation and shared architecture.
-2. Main interface and navigation.
-3. NOVA character and animations.
-4. Dress Up system.
-5. AI Chat and Voice.
-6. Online and Offline AI.
-7. AI Agent and Memory.
-8. Dynamic Island.
-9. NOVA Care, Technology and Live.
-10. Game Assistant and Dock.
-11. Android and Windows device pairing.
-12. Testing and release builds.
+> NOVA is an ASI-vision digital intelligence: a cross-platform system intended to combine broad reasoning, adaptive assistance, user-controlled memory, multimodal interaction, and authorized online and device capabilities. Its ambition is to become more than a chatbot or task agent, while remaining transparent about what is actually implemented and safe for the user to control.
