@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'dart:io' show Platform;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../services/nova_language.dart';
 import 'nova_ai_connection_card.dart';
@@ -56,6 +58,42 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
     await prefs.setBool('nova_dynamic_island', dynamicIsland);
     await prefs.setBool('nova_notification_sync', notifications);
     await prefs.setBool('nova_task_sync', syncTasks);
+  }
+
+
+  static const _islandChannel = MethodChannel('nova/dynamic_island');
+
+  Future<void> _toggleDynamicIsland(bool enabled) async {
+    if (!Platform.isAndroid) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Dynamic Island mengambang tersedia pada Android.')),
+      );
+      return;
+    }
+    try {
+      if (enabled) {
+        final allowed = await _islandChannel.invokeMethod<bool>('hasOverlayPermission') ?? false;
+        if (!allowed) {
+          await _islandChannel.invokeMethod('requestOverlayPermission');
+          if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Izinkan NOVA tampil di atas aplikasi lain, kembali ke sini, lalu aktifkan lagi.')),
+          );
+          return;
+        }
+        await _islandChannel.invokeMethod('startIsland');
+      } else {
+        await _islandChannel.invokeMethod('stopIsland');
+      }
+      _update(() => dynamicIsland = enabled);
+    } on PlatformException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Dynamic Island belum dapat dijalankan: ${e.message ?? e.code}')),
+      );
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Dynamic Island gagal diaktifkan: $e')),
+      );
+    }
   }
 
   void _update(VoidCallback change) {
@@ -133,8 +171,8 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
             ),
           ),
           _switch('Dynamic Island',
-            novaText(context, 'Panel NOVA mengambang (izin sistem belum tersedia)', 'Floating NOVA panel (system permission not connected yet)'),
-            dynamicIsland, (v) => _update(() => dynamicIsland = v)),
+            novaText(context, 'Panel NOVA mengambang di atas aplikasi lain', 'Floating NOVA panel over other apps'),
+            dynamicIsland, _toggleDynamicIsland),
           _switch(novaText(context, 'Wallpaper hidup', 'Live Wallpaper'),
             novaText(context, 'Gunakan NOVA sebagai wallpaper (layanan belum terhubung)', 'Use NOVA as device wallpaper (service not connected)'),
             liveWallpaper, (v) => _update(() => liveWallpaper = v)),
@@ -149,8 +187,8 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
             child: Text(novaText(context,
-              'Pairing dan izin sistem belum aktif. Pengaturan ini hanya disimpan secara lokal dan belum mengakses data perangkat.',
-              'Pairing and system permissions are not active yet. These settings are stored locally and do not access device data.'),
+              'Dynamic Island memerlukan izin tampil di atas aplikasi lain. Pairing perangkat masih dalam pengembangan.',
+              'Dynamic Island requires display-over-other-apps permission. Device pairing is still in development.'),
               style: const TextStyle(color: Colors.white54, fontSize: 11, height: 1.45)),
           ),
         ]),
