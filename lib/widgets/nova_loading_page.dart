@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// NOVA startup screen. The composition adapts to portrait Android and
-/// landscape Windows; supplied character artwork can replace the emblem later.
+/// landscape Windows; the startup display is held for at least two seconds.
 class NovaLoadingPage extends StatefulWidget {
   final Widget destination;
 
@@ -29,7 +29,7 @@ class _NovaLoadingPageState extends State<NovaLoadingPage>
   void initState() {
     super.initState();
     _progress.forward();
-    Future<void>.delayed(const Duration(milliseconds: 2600), () {
+    Future<void>.delayed(const Duration(milliseconds: 2000), () {
       if (mounted) setState(() => _finished = true);
     });
   }
