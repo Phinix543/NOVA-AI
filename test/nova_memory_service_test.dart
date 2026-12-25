@@ -11,7 +11,7 @@ void main() {
 
   test('memory is persisted and can be read', () async {
     final preferences = await SharedPreferences.getInstance();
-    final memory = NovaMemoryService(preferences);
+    final memory = AurevaMemoryService(preferences);
 
     final saved = await memory.remember('  Suka tema emerald  ');
 
@@ -22,7 +22,7 @@ void main() {
 
   test('a memory can be forgotten by id', () async {
     final preferences = await SharedPreferences.getInstance();
-    final memory = NovaMemoryService(preferences);
+    final memory = AurevaMemoryService(preferences);
     final saved = await memory.remember('Preferensi karakter 2D');
 
     expect(await memory.forget(saved.id), isTrue);
@@ -32,7 +32,7 @@ void main() {
 
   test('clear removes all saved memories', () async {
     final preferences = await SharedPreferences.getInstance();
-    final memory = NovaMemoryService(preferences);
+    final memory = AurevaMemoryService(preferences);
     await memory.remember('Satu');
     await memory.remember('Dua');
 
@@ -43,7 +43,7 @@ void main() {
 
   test('blank memory is rejected', () async {
     final preferences = await SharedPreferences.getInstance();
-    final memory = NovaMemoryService(preferences);
+    final memory = AurevaMemoryService(preferences);
 
     await expectLater(memory.remember('   '), throwsArgumentError);
   });
