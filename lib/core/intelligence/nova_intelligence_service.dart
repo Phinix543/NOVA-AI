@@ -1,17 +1,17 @@
 import 'nova_ai_contracts.dart';
 
-class NovaIntelligenceService {
-  NovaIntelligenceService({
+class AurevaIntelligenceService {
+  AurevaIntelligenceService({
     required this.providers,
-    this.mode = NovaAiMode.automatic,
+    this.mode = AurevaAiMode.automatic,
   });
 
-  final List<NovaAiProvider> providers;
-  NovaAiMode mode;
+  final List<AurevaAiProvider> providers;
+  AurevaAiMode mode;
 
-  Future<NovaAiResponse> respond(NovaAiRequest request) async {
-    if (request.task == NovaAiTask.deviceAction && !request.actionApproved) {
-      throw const NovaAiRoutingException(
+  Future<AurevaAiResponse> respond(AurevaAiRequest request) async {
+    if (request.task == AurevaAiTask.deviceAction && !request.actionApproved) {
+      throw const AurevaAiRoutingException(
         'Tindakan perangkat memerlukan persetujuan pengguna.',
       );
     }
@@ -30,35 +30,35 @@ class NovaIntelligenceService {
     }
 
     if (lastError != null) {
-      throw NovaAiRoutingException('Semua provider gagal: $lastError');
+      throw AurevaAiRoutingException('Semua provider gagal: $lastError');
     }
-    throw const NovaAiRoutingException(
+    throw const AurevaAiRoutingException(
       'Tidak ada provider AI yang tersedia untuk tugas ini.',
     );
   }
 
-  List<NovaAiProvider> _orderedCandidates(NovaAiRequest request) {
+  List<AurevaAiProvider> _orderedCandidates(AurevaAiRequest request) {
     final eligible = providers.where((provider) {
-      if (mode == NovaAiMode.cloudOnly &&
-          provider.kind != NovaAiProviderKind.cloud) return false;
-      if (mode == NovaAiMode.localOnly &&
-          provider.kind != NovaAiProviderKind.local) return false;
+      if (mode == AurevaAiMode.cloudOnly &&
+          provider.kind != AurevaAiProviderKind.cloud) return false;
+      if (mode == AurevaAiMode.localOnly &&
+          provider.kind != AurevaAiProviderKind.local) return false;
       if (request.requiresOffline &&
-          provider.kind != NovaAiProviderKind.local) return false;
+          provider.kind != AurevaAiProviderKind.local) return false;
       if (request.containsPrivateData &&
           !request.allowCloudProcessing &&
-          provider.kind != NovaAiProviderKind.local) return false;
-      if (provider.kind == NovaAiProviderKind.cloud &&
+          provider.kind != AurevaAiProviderKind.local) return false;
+      if (provider.kind == AurevaAiProviderKind.cloud &&
           !request.allowCloudProcessing &&
           request.containsPrivateData) return false;
       return true;
     }).toList();
 
-    if (mode != NovaAiMode.automatic) return eligible;
+    if (mode != AurevaAiMode.automatic) return eligible;
 
     // Prefer local for quick/basic tasks and cloud for complex reasoning.
-    if (request.task == NovaAiTask.complexReasoning ||
-        request.task == NovaAiTask.imageUnderstanding) {
+    if (request.task == AurevaAiTask.complexReasoning ||
+        request.task == AurevaAiTask.imageUnderstanding) {
       eligible.sort((a, b) =>
           _priority(b.kind).compareTo(_priority(a.kind)));
     } else {
@@ -68,6 +68,6 @@ class NovaIntelligenceService {
     return eligible;
   }
 
-  int _priority(NovaAiProviderKind kind) =>
-      kind == NovaAiProviderKind.local ? 0 : 1;
+  int _priority(AurevaAiProviderKind kind) =>
+      kind == AurevaAiProviderKind.local ? 0 : 1;
 }
