@@ -25,8 +25,8 @@ jobs:
           channel: stable
       - name: Generate Android platform scaffold
         run: |
-          flutter create --platforms=android --project-name=aureva_ai /tmp/aureva_scaffold
-          cp -R /tmp/aureva_scaffold/android ./android
+          flutter create --platforms=android --project-name=nova_ai /tmp/nova_scaffold
+          cp -R /tmp/nova_scaffold/android ./android
           cp android_overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           mkdir -p android/app/src/main/res
           cp -R android_overlay/res/. android/app/src/main/res/
@@ -51,7 +51,7 @@ jobs:
       - name: Generate Windows platform scaffold
         shell: pwsh
         run: |
-          flutter create --platforms=windows --project-name=aureva_ai $env:TEMP/aureva_scaffold
+          flutter create --platforms=windows --project-name=nova_ai $env:TEMP/nova_scaffold
           Copy-Item -Recurse "$env:TEMP/nova_scaffold/windows" ".\windows"
       - run: flutter pub get
       - run: flutter test
