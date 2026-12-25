@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
-/// NOVA startup screen. The composition adapts to portrait Android and
+/// AUREVA startup screen. The composition adapts to portrait Android and
 /// landscape Windows; the startup display is held for at least two seconds.
-class NovaLoadingPage extends StatefulWidget {
+class AurevaLoadingPage extends StatefulWidget {
   final Widget destination;
 
-  const NovaLoadingPage({super.key, required this.destination});
+  const AurevaLoadingPage({super.key, required this.destination});
 
   @override
-  State<NovaLoadingPage> createState() => _NovaLoadingPageState();
+  State<AurevaLoadingPage> createState() => _AurevaLoadingPageState();
 }
 
-class _NovaLoadingPageState extends State<NovaLoadingPage>
+class _AurevaLoadingPageState extends State<AurevaLoadingPage>
     with TickerProviderStateMixin {
   late final AnimationController _pulse = AnimationController(
     vsync: this,
@@ -134,7 +134,7 @@ class _NovaLoadingPageState extends State<NovaLoadingPage>
                       ),
                       const SizedBox(height: 22),
                       const Text(
-                        'NOVA',
+                        'AUREVA',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 34,
@@ -185,7 +185,7 @@ class _NovaLoadingPageState extends State<NovaLoadingPage>
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          'INITIALIZING NOVA SYSTEM',
+                          'INITIALIZING AUREVA SYSTEM',
                           style: TextStyle(
                             color: Colors.white.withOpacity(.42),
                             fontSize: 8,
@@ -226,7 +226,7 @@ class _NovaLoadingPageState extends State<NovaLoadingPage>
             left: 0,
             right: 0,
             child: Text(
-              'NOVA AI  •  VERSION 0.2',
+              'AUREVA AI  •  VERSION 0.2',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withOpacity(.25),
