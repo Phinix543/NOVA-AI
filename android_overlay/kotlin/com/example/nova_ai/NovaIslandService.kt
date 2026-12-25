@@ -31,7 +31,7 @@ class AurevaIslandService : Service() {
  private fun dp(v:Int)=(v*resources.displayMetrics.density).toInt()
  private fun showIsland(){
   val root=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(11),dp(7),dp(11),dp(7)); background=android.graphics.drawable.GradientDrawable().apply { setColor(Color.rgb(7,17,20)); cornerRadius=dp(26).toFloat(); setStroke(dp(1),Color.rgb(0,214,143)) } }
-  val avatar=TextView(this).apply { text="N"; textSize=17f; setTextColor(Color.rgb(0,217,232)); gravity=Gravity.CENTER; setTypeface(typeface,1); background=android.graphics.drawable.GradientDrawable().apply { shape=1; setColor(Color.rgb(18,55,51)) } }
+  val avatar=TextView(this).apply { text="A"; textSize=17f; setTextColor(Color.rgb(0,217,232)); gravity=Gravity.CENTER; setTypeface(typeface,1); background=android.graphics.drawable.GradientDrawable().apply { shape=1; setColor(Color.rgb(18,55,51)) } }
   root.addView(avatar,LinearLayout.LayoutParams(dp(31),dp(31)))
   val gap=View(this); root.addView(gap,LinearLayout.LayoutParams(dp(7),1))
   val info=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
