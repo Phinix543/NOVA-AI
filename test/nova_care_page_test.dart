@@ -6,14 +6,14 @@ import 'package:nova_ai/features/care/nova_care_page.dart';
 void main() {
   testWidgets('AUREVA Care shows routines and focus timer', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.view.setPhysicalSize(const Size(900, 1000));
+    tester.view.physicalSize = const Size(900, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(
+    await tester.pumpWidget(MaterialApp(
       theme: ThemeData.dark(),
-      home: Scaffold(body: AurevaCarePage()),
+      home: const Scaffold(body: AurevaCarePage()),
     ));
     await tester.pumpAndSettle();
 
