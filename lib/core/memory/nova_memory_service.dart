@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// User-controlled local memory. Nothing is uploaded or synced by this service.
-class NovaMemoryEntry {
-  const NovaMemoryEntry({
+class AurevaMemoryEntry {
+  const AurevaMemoryEntry({
     required this.id,
     required this.text,
     required this.createdAt,
@@ -20,8 +20,8 @@ class NovaMemoryEntry {
         'createdAt': createdAt.toUtc().toIso8601String(),
       };
 
-  factory NovaMemoryEntry.fromJson(Map<String, dynamic> json) {
-    return NovaMemoryEntry(
+  factory AurevaMemoryEntry.fromJson(Map<String, dynamic> json) {
+    return AurevaMemoryEntry(
       id: json['id'] as String,
       text: json['text'] as String,
       createdAt: DateTime.parse(json['createdAt'] as String).toLocal(),
@@ -29,19 +29,19 @@ class NovaMemoryEntry {
   }
 }
 
-class NovaMemoryService {
-  NovaMemoryService(this._preferences);
+class AurevaMemoryService {
+  AurevaMemoryService(this._preferences);
 
   static const storageKey = 'nova.memory.entries.v1';
   final SharedPreferences _preferences;
 
-  List<NovaMemoryEntry> getAll() {
+  List<AurevaMemoryEntry> getAll() {
     final raw = _preferences.getString(storageKey);
     if (raw == null || raw.isEmpty) return const [];
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
       return decoded
-          .map((item) => NovaMemoryEntry.fromJson(
+          .map((item) => AurevaMemoryEntry.fromJson(
                 Map<String, dynamic>.from(item as Map),
               ))
           .toList(growable: false);
@@ -52,12 +52,12 @@ class NovaMemoryService {
     }
   }
 
-  Future<NovaMemoryEntry> remember(String text) async {
+  Future<AurevaMemoryEntry> remember(String text) async {
     final normalized = text.trim();
     if (normalized.isEmpty) {
       throw ArgumentError.value(text, 'text', 'Memory cannot be empty.');
     }
-    final entry = NovaMemoryEntry(
+    final entry = AurevaMemoryEntry(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       text: normalized,
       createdAt: DateTime.now(),
@@ -77,7 +77,7 @@ class NovaMemoryService {
 
   Future<void> clear() => _preferences.remove(storageKey);
 
-  Future<void> _save(List<NovaMemoryEntry> entries) async {
+  Future<void> _save(List<AurevaMemoryEntry> entries) async {
     await _preferences.setString(
       storageKey,
       jsonEncode(entries.map((entry) => entry.toJson()).toList()),
