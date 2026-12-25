@@ -4,14 +4,14 @@ const _green = Color(0xFF00D68F);
 const _cyan = Color(0xFF00D9E8);
 const _panel = Color(0xFF101B20);
 
-class NovaDevicesPage extends StatefulWidget {
-  const NovaDevicesPage({super.key});
+class AurevaDevicesPage extends StatefulWidget {
+  const AurevaDevicesPage({super.key});
 
   @override
-  State<NovaDevicesPage> createState() => _NovaDevicesPageState();
+  State<AurevaDevicesPage> createState() => _AurevaDevicesPageState();
 }
 
-class _NovaDevicesPageState extends State<NovaDevicesPage> {
+class _AurevaDevicesPageState extends State<AurevaDevicesPage> {
   bool pairingStarted = false;
   bool syncTasks = true;
   bool syncNotifications = false;
@@ -28,7 +28,7 @@ class _NovaDevicesPageState extends State<NovaDevicesPage> {
           Text('Device Center', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 5),
-        const Text('Satu ekosistem NOVA untuk Android dan Windows 11.', style: TextStyle(color: Colors.white54)),
+        const Text('Satu ekosistem AUREVA untuk Android dan Windows 11.', style: TextStyle(color: Colors.white54)),
         const SizedBox(height: 18),
         _card(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Row(children: [
@@ -72,7 +72,7 @@ class _NovaDevicesPageState extends State<NovaDevicesPage> {
             title: const Text('Agent tasks'), subtitle: const Text('Task status across paired devices')),
           SwitchListTile(contentPadding: EdgeInsets.zero, value: syncSettings,
             onChanged: (v) => setState(() => syncSettings = v), activeColor: _green,
-            title: const Text('Selected settings'), subtitle: const Text('Sync approved NOVA preferences')),
+            title: const Text('Selected settings'), subtitle: const Text('Sync approved AUREVA preferences')),
           SwitchListTile(contentPadding: EdgeInsets.zero, value: syncNotifications,
             onChanged: (v) => setState(() => syncNotifications = v), activeColor: _green,
             title: const Text('Notifications'), subtitle: const Text('Requires notification access and pairing')),
