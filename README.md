@@ -1,6 +1,10 @@
 # NOVA AI
 
-Cross-platform personal AI Agent foundation for Android and Windows 11.
+**NOVA's product identity and long-term vision: Artificial Superintelligence (ASI).**
+
+NOVA is being developed as a cross-platform ASI-vision digital intelligence for Android and Windows 11. It is intended to be more than a chatbot or conventional AI agent: task execution is one capability within the broader vision. This is a product direction, not a claim that the current build has already achieved superintelligence.
+
+The canonical identity, architecture, internet-access requirements, permission model, and implementation-status rules are documented in [NOVA ASI Identity & Product Specification](docs/NOVA_PRODUCT_SPEC.md).
 
 ## Current foundation
 
@@ -23,14 +27,13 @@ The staged roadmap includes the approved NOVA character and expressions, Dress U
 
 Sensitive actions must require user approval. Device pairing must be explicit, revocable, and limited to user-selected data. The Game Assistant is limited to cosmetic display tools; it must not automate gameplay.
 
-
 ## Cloud AI connection (0.2.3)
 
-NOVA Chat now has an OpenRouter provider integration using the OpenAI-compatible chat completions endpoint.
+NOVA Chat has an OpenRouter provider integration using the OpenAI-compatible chat completions endpoint.
 
 1. Open **Settings → AI Provider** inside NOVA.
 2. Enter an OpenRouter API key in the app. The key is stored using the platform secure-storage plugin and is not committed to this repository.
 3. Chat requests are sent to the configured external provider. Do not send passwords, one-time codes, or confidential information.
-4. The default model is `nvidia/nemotron-3-ultra-550b-a55b:free`. Free endpoints can be rate-limited or temporarily unavailable; provider availability is not guaranteed.
+4. The configured default model is `nvidia/nemotron-3-ultra-550b-a55b:free`. Free endpoints can be rate-limited or temporarily unavailable; provider availability is not guaranteed.
 
-The cloud provider currently handles text conversation, complex reasoning and summarization. Device actions remain unsupported by this provider and must not execute without explicit user approval. Voice, image understanding, streaming, persistent chat history and complete agent tool execution are still pending.
+The cloud provider is intended for text conversation, complex reasoning and summarization. Device actions must not execute without explicit user approval. Voice, image understanding, streaming, persistent chat history and complete agent tool execution remain pending unless separately implemented and verified.
