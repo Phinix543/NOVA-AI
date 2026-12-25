@@ -4,13 +4,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// App-wide language preference shared by Android and Windows builds.
 final ValueNotifier<Locale> novaLocale = ValueNotifier(const Locale('id'));
 
-Future<void> loadNovaLanguage() async {
+Future<void> loadAurevaLanguage() async {
   final preferences = await SharedPreferences.getInstance();
   final code = preferences.getString('nova_language') ?? 'id';
   novaLocale.value = Locale(code == 'en' ? 'en' : 'id');
 }
 
-Future<void> setNovaLanguage(String languageCode) async {
+Future<void> setAurevaLanguage(String languageCode) async {
   final code = languageCode == 'en' ? 'en' : 'id';
   novaLocale.value = Locale(code);
   final preferences = await SharedPreferences.getInstance();
