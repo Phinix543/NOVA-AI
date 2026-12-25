@@ -1,10 +1,10 @@
-# NOVA AI
+# AUREVA AI
 
-**NOVA's product identity and long-term vision: Artificial Superintelligence (ASI).**
+**AUREVA's product identity and long-term vision: Artificial Superintelligence (ASI).**
 
-NOVA is being developed as a cross-platform ASI-vision digital intelligence for Android and Windows 11. It is intended to be more than a chatbot or conventional AI agent: task execution is one capability within the broader vision. This is a product direction, not a claim that the current build has already achieved superintelligence.
+AUREVA is being developed as a cross-platform ASI-vision digital intelligence for Android and Windows 11. It is intended to be more than a chatbot or conventional AI agent: task execution is one capability within the broader vision. This is a product direction, not a claim that the current build has already achieved superintelligence.
 
-The canonical identity, architecture, internet-access requirements, permission model, and implementation-status rules are documented in [NOVA ASI Identity & Product Specification](docs/NOVA_PRODUCT_SPEC.md).
+The canonical identity, architecture, internet-access requirements, permission model, and implementation-status rules are documented in [AUREVA ASI Identity & Product Specification](docs/AUREVA_PRODUCT_SPEC.md).
 
 ## Current foundation
 
@@ -12,7 +12,7 @@ The canonical identity, architecture, internet-access requirements, permission m
 - Dark futuristic visual theme using emerald and cyan accents.
 - Home, Agent, Chat, Live, Devices and Settings navigation.
 - System Mode and Interactive Mode selector.
-- NOVA Chat interface with a local in-session message list. It clearly indicates that a real AI service is not connected yet.
+- AUREVA Chat interface with a local in-session message list. It clearly indicates that a real AI service is not connected yet.
 - GitHub Actions workflow intended to build an Android APK and Windows release package.
 
 ## Build status
@@ -21,7 +21,7 @@ The source foundation and CI workflow are in progress. Do not treat an APK or Wi
 
 ## Planned modules
 
-The staged roadmap includes the approved NOVA character and expressions, Dress Up, AI provider integration, voice, agent task execution with approvals, memory controls, Dynamic Island-style interfaces, platform integrations, and secure Android/Windows device pairing.
+The staged roadmap includes the approved AUREVA character and expressions, Dress Up, AI provider integration, voice, agent task execution with approvals, memory controls, Dynamic Island-style interfaces, platform integrations, and secure Android/Windows device pairing.
 
 ## Privacy and safety
 
@@ -29,9 +29,9 @@ Sensitive actions must require user approval. Device pairing must be explicit, r
 
 ## Cloud AI connection (0.2.3)
 
-NOVA Chat has an OpenRouter provider integration using the OpenAI-compatible chat completions endpoint.
+AUREVA Chat has an OpenRouter provider integration using the OpenAI-compatible chat completions endpoint.
 
-1. Open **Settings → AI Provider** inside NOVA.
+1. Open **Settings → AI Provider** inside AUREVA.
 2. Enter an OpenRouter API key in the app. The key is stored using the platform secure-storage plugin and is not committed to this repository.
 3. Chat requests are sent to the configured external provider. Do not send passwords, one-time codes, or confidential information.
 4. The configured default model is `nvidia/nemotron-3-ultra-550b-a55b:free`. Free endpoints can be rate-limited or temporarily unavailable; provider availability is not guaranteed.
