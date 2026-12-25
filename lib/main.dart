@@ -124,8 +124,11 @@ class _NovaHomeState extends State<NovaHome> {
       margin: const EdgeInsets.fromLTRB(12, 6, 12, 12), padding: const EdgeInsets.symmetric(vertical: 7),
       decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(20),
         border: Border.all(color: emerald.withOpacity(.18))),
-      child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: List.generate(sections.length, (i) => _navButton(i, false))),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(mainAxisSize: MainAxisSize.min,
+          children: List.generate(sections.length, (i) => _navButton(i, false))),
+      ),
     );
   }
 
