@@ -5,15 +5,15 @@ const _green = Color(0xFF00D68F);
 const _cyan = Color(0xFF00D9E8);
 const _panel = Color(0xFF101B20);
 
-class NovaStudioPage extends StatefulWidget {
-  const NovaStudioPage({super.key});
+class AurevaStudioPage extends StatefulWidget {
+  const AurevaStudioPage({super.key});
 
   @override
-  State<NovaStudioPage> createState() => _NovaStudioPageState();
+  State<AurevaStudioPage> createState() => _AurevaStudioPageState();
 }
 
-class _NovaStudioPageState extends State<NovaStudioPage> {
-  NovaSkin skin = NovaSkin.original;
+class _AurevaStudioPageState extends State<AurevaStudioPage> {
+  AurevaSkin skin = AurevaSkin.original;
   String hair = 'Default';
   String outfit = 'Signature';
 
@@ -28,10 +28,10 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
         const Row(children: [
           Icon(Icons.checkroom_rounded, color: _cyan),
           SizedBox(width: 10),
-          Text('NOVA Dress Up', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+          Text('AUREVA Dress Up', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 5),
-        const Text('Pilih skin, rambut, dan outfit. Ekspresi NOVA muncul sebagai reaksi saat disentuh.', style: TextStyle(color: Colors.white54)),
+        const Text('Pilih skin, rambut, dan outfit. Ekspresi AUREVA muncul sebagai reaksi saat disentuh.', style: TextStyle(color: Colors.white54)),
         const SizedBox(height: 16),
         Container(
           height: 330,
@@ -44,7 +44,7 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
           child: Stack(children: [
             Positioned(top: 14, right: 14, child: _pill('CHARACTER PREVIEW')),
             Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              NovaCharacter(width: 190, height: 235, skin: skin),
+              AurevaCharacter(width: 190, height: 235, skin: skin),
               Text(skin.label.toUpperCase(), style: const TextStyle(
                 color: _cyan, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 2)),
               const SizedBox(height: 4),
@@ -57,14 +57,14 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
         _sectionTitle('CHARACTER SKINS'),
         const SizedBox(height: 10),
         Wrap(spacing: 8, runSpacing: 8, children: [
-          _skinCard(NovaSkin.original, 'Original NOVA', 'Signature'),
-          _skinCard(NovaSkin.azureMint, 'Azure Mint', 'Silver / mint'),
-          _skinCard(NovaSkin.emeraldArmor, 'Emerald Mecha', 'Armor'),
-          _skinCard(NovaSkin.gtRacing, 'GT Racing', 'Racing suit'),
-          _skinCard(NovaSkin.gtAcademy, 'GT Academy', 'Uniform'),
-          _skinCard(NovaSkin.cyberStreet, 'Cyber Street', 'Oversized jacket'),
-          _skinCard(NovaSkin.azureFeather, 'Azure Feather', 'White / mint feather'),
-          _skinCard(NovaSkin.forestEmerald, 'Forest Emerald', 'Silver / forest green'),
+          _skinCard(AurevaSkin.original, 'Original AUREVA', 'Signature'),
+          _skinCard(AurevaSkin.azureMint, 'Azure Mint', 'Silver / mint'),
+          _skinCard(AurevaSkin.emeraldArmor, 'Emerald Mecha', 'Armor'),
+          _skinCard(AurevaSkin.gtRacing, 'GT Racing', 'Racing suit'),
+          _skinCard(AurevaSkin.gtAcademy, 'GT Academy', 'Uniform'),
+          _skinCard(AurevaSkin.cyberStreet, 'Cyber Street', 'Oversized jacket'),
+          _skinCard(AurevaSkin.azureFeather, 'Azure Feather', 'White / mint feather'),
+          _skinCard(AurevaSkin.forestEmerald, 'Forest Emerald', 'Silver / forest green'),
         ]),
         const SizedBox(height: 14),
         _rigPanel(),
@@ -89,7 +89,7 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
       border: Border.all(color: _green.withOpacity(.4))),
     child: Text(text, style: const TextStyle(color: _green, fontSize: 9, letterSpacing: 1)));
 
-  Widget _skinCard(NovaSkin value, String title, String subtitle) {
+  Widget _skinCard(AurevaSkin value, String title, String subtitle) {
     final selected = skin == value;
     return InkWell(
       borderRadius: BorderRadius.circular(14),
@@ -102,13 +102,13 @@ class _NovaStudioPageState extends State<NovaStudioPage> {
           border: Border.all(color: selected ? _green : Colors.white12, width: selected ? 1.4 : 1),
         ),
         child: Column(children: [
-          Icon(value == NovaSkin.azureMint ? Icons.auto_awesome
-            : value == NovaSkin.emeraldArmor ? Icons.shield_moon_outlined
-            : value == NovaSkin.gtRacing ? Icons.speed_rounded
-            : value == NovaSkin.gtAcademy ? Icons.school_rounded
-            : value == NovaSkin.cyberStreet ? Icons.bolt_rounded
-            : value == NovaSkin.azureFeather ? Icons.air_rounded
-            : value == NovaSkin.forestEmerald ? Icons.forest_rounded : Icons.person_outline,
+          Icon(value == AurevaSkin.azureMint ? Icons.auto_awesome
+            : value == AurevaSkin.emeraldArmor ? Icons.shield_moon_outlined
+            : value == AurevaSkin.gtRacing ? Icons.speed_rounded
+            : value == AurevaSkin.gtAcademy ? Icons.school_rounded
+            : value == AurevaSkin.cyberStreet ? Icons.bolt_rounded
+            : value == AurevaSkin.azureFeather ? Icons.air_rounded
+            : value == AurevaSkin.forestEmerald ? Icons.forest_rounded : Icons.person_outline,
             color: selected ? _cyan : Colors.white60, size: 22),
           const SizedBox(height: 7),
           Text(title, textAlign: TextAlign.center,
