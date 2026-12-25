@@ -2,88 +2,88 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nova_ai/core/intelligence/nova_ai_contracts.dart';
 import 'package:nova_ai/core/intelligence/nova_intelligence_service.dart';
 
-class FakeProvider implements NovaAiProvider {
+class FakeProvider implements AurevaAiProvider {
   FakeProvider(this.kind, {this.available = true});
   @override
-  final NovaAiProviderKind kind;
+  final AurevaAiProviderKind kind;
   final bool available;
 
   @override
-  bool supports(NovaAiTask task) => true;
+  bool supports(AurevaAiTask task) => true;
 
   @override
   Future<bool> isAvailable() async => available;
 
   @override
-  Future<NovaAiResponse> generate(NovaAiRequest request) async =>
-      NovaAiResponse(text: 'ok', provider: kind, modelName: 'fake');
+  Future<AurevaAiResponse> generate(AurevaAiRequest request) async =>
+      AurevaAiResponse(text: 'ok', provider: kind, modelName: 'fake');
 }
 
 void main() {
   test('simple tasks prefer local AI', () async {
-    final service = NovaIntelligenceService(providers: [
-      FakeProvider(NovaAiProviderKind.cloud),
-      FakeProvider(NovaAiProviderKind.local),
+    final service = AurevaIntelligenceService(providers: [
+      FakeProvider(AurevaAiProviderKind.cloud),
+      FakeProvider(AurevaAiProviderKind.local),
     ]);
     final result = await service.respond(
-      const NovaAiRequest(task: NovaAiTask.conversation, prompt: 'Halo'),
+      const AurevaAiRequest(task: AurevaAiTask.conversation, prompt: 'Halo'),
     );
-    expect(result.provider, NovaAiProviderKind.local);
+    expect(result.provider, AurevaAiProviderKind.local);
   });
 
   test('complex reasoning prefers cloud AI', () async {
-    final service = NovaIntelligenceService(providers: [
-      FakeProvider(NovaAiProviderKind.local),
-      FakeProvider(NovaAiProviderKind.cloud),
+    final service = AurevaIntelligenceService(providers: [
+      FakeProvider(AurevaAiProviderKind.local),
+      FakeProvider(AurevaAiProviderKind.cloud),
     ]);
     final result = await service.respond(
-      const NovaAiRequest(
-        task: NovaAiTask.complexReasoning,
+      const AurevaAiRequest(
+        task: AurevaAiTask.complexReasoning,
         prompt: 'Analisis mendalam',
         allowCloudProcessing: true,
       ),
     );
-    expect(result.provider, NovaAiProviderKind.cloud);
+    expect(result.provider, AurevaAiProviderKind.cloud);
   });
 
   test('private data stays local unless cloud is explicitly allowed', () async {
-    final service = NovaIntelligenceService(providers: [
-      FakeProvider(NovaAiProviderKind.cloud),
-      FakeProvider(NovaAiProviderKind.local),
+    final service = AurevaIntelligenceService(providers: [
+      FakeProvider(AurevaAiProviderKind.cloud),
+      FakeProvider(AurevaAiProviderKind.local),
     ]);
     final result = await service.respond(
-      const NovaAiRequest(
-        task: NovaAiTask.conversation,
+      const AurevaAiRequest(
+        task: AurevaAiTask.conversation,
         prompt: 'Data pribadi',
         containsPrivateData: true,
       ),
     );
-    expect(result.provider, NovaAiProviderKind.local);
+    expect(result.provider, AurevaAiProviderKind.local);
   });
 
   test('device actions require user approval', () async {
-    final service = NovaIntelligenceService(providers: [
-      FakeProvider(NovaAiProviderKind.local),
+    final service = AurevaIntelligenceService(providers: [
+      FakeProvider(AurevaAiProviderKind.local),
     ]);
     expect(
-      () => service.respond(const NovaAiRequest(
-        task: NovaAiTask.deviceAction,
+      () => service.respond(const AurevaAiRequest(
+        task: AurevaAiTask.deviceAction,
         prompt: 'Ubah pengaturan',
       )),
-      throwsA(isA<NovaAiRoutingException>()),
+      throwsA(isA<AurevaAiRoutingException>()),
     );
   });
 
   test('local provider is used when offline is required', () async {
-    final service = NovaIntelligenceService(providers: [
-      FakeProvider(NovaAiProviderKind.cloud),
-      FakeProvider(NovaAiProviderKind.local),
+    final service = AurevaIntelligenceService(providers: [
+      FakeProvider(AurevaAiProviderKind.cloud),
+      FakeProvider(AurevaAiProviderKind.local),
     ]);
-    final result = await service.respond(const NovaAiRequest(
-      task: NovaAiTask.conversation,
+    final result = await service.respond(const AurevaAiRequest(
+      task: AurevaAiTask.conversation,
       prompt: 'Tetap offline',
       requiresOffline: true,
     ));
-    expect(result.provider, NovaAiProviderKind.local);
+    expect(result.provider, AurevaAiProviderKind.local);
   });
 }
