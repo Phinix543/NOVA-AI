@@ -13,16 +13,16 @@ import 'services/nova_language.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await loadNovaLanguage();
-  runApp(const NovaApp());
+  await loadAurevaLanguage();
+  runApp(const AurevaApp());
 }
 
 const Color emerald = Color(0xFF00D68F);
 const Color cyan = Color(0xFF00D9E8);
 const Color panel = Color(0xFF101B20);
 
-class NovaApp extends StatelessWidget {
-  const NovaApp({super.key});
+class AurevaApp extends StatelessWidget {
+  const AurevaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class NovaApp extends StatelessWidget {
         locale: locale,
         supportedLocales: const [Locale('id'), Locale('en')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        title: 'NOVA AI',
+        title: 'AUREVA AI',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           brightness: Brightness.dark,
@@ -41,20 +41,20 @@ class NovaApp extends StatelessWidget {
           useMaterial3: true,
           fontFamily: 'Roboto',
         ),
-        home: const NovaLoadingPage(destination: NovaHome()),
+        home: const AurevaLoadingPage(destination: AurevaHome()),
       ),
     );
   }
 }
 
-class NovaHome extends StatefulWidget {
-  const NovaHome({super.key});
+class AurevaHome extends StatefulWidget {
+  const AurevaHome({super.key});
 
   @override
-  State<NovaHome> createState() => _NovaHomeState();
+  State<AurevaHome> createState() => _AurevaHomeState();
 }
 
-class _NovaHomeState extends State<NovaHome> {
+class _AurevaHomeState extends State<AurevaHome> {
   int selected = 0;
   bool interactive = true;
   bool sound = true;
@@ -81,7 +81,7 @@ class _NovaHomeState extends State<NovaHome> {
             Expanded(
               child: Column(children: [
                 _topBar(),
-                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const NovaAgentPage() : selected == 2 ? const NovaChatPage() : selected == 4 ? const NovaDevicesPage() : selected == 5 ? const NovaSettingsPage() : selected == 6 ? const NovaStudioPage() : selected == 7 ? const NovaMemoryPage() : selected == 8 ? const NovaCarePage() : _sectionPage()),
+                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const AurevaAgentPage() : selected == 2 ? const AurevaChatPage() : selected == 4 ? const AurevaDevicesPage() : selected == 5 ? const AurevaSettingsPage() : selected == 6 ? const AurevaStudioPage() : selected == 7 ? const AurevaMemoryPage() : selected == 8 ? const AurevaCarePage() : _sectionPage()),
                 if (!wide) _navigation(rail: false),
               ]),
             ),
@@ -96,7 +96,7 @@ class _NovaHomeState extends State<NovaHome> {
     child: Row(children: [
       const Icon(Icons.blur_on_rounded, color: cyan, size: 27),
       const SizedBox(width: 9),
-      const Text('NOVA AI', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 2)),
+      const Text('AUREVA AI', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 2)),
       const Spacer(),
       IconButton(tooltip: novaText(context, 'Suara', 'Sound'), onPressed: () => setState(() => sound = !sound),
         icon: Icon(sound ? Icons.volume_up_rounded : Icons.volume_off_rounded, color: cyan)),
@@ -162,12 +162,12 @@ class _NovaHomeState extends State<NovaHome> {
     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(novaText(context, 'SELAMAT DATANG KEMBALI', 'WELCOME BACK'), style: TextStyle(color: cyan.withOpacity(.75), fontSize: 9, letterSpacing: 2, fontWeight: FontWeight.w800)),
       const SizedBox(height: 4),
-      Text(novaText(context, 'Duniamu bersama NOVA.', 'Your world, with NOVA.'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: -.4)),
+      Text(novaText(context, 'Duniamu bersama AUREVA.', 'Your world, with AUREVA.'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: -.4)),
     ])),
     _statusPill('ONLINE'),
   ]);
 
-  // A full companion stage: NOVA is the visual focus, with floating actions
+  // A full companion stage: AUREVA is the visual focus, with floating actions
   // and a lower identity/control strip rather than a boxed side-menu layout.
   Widget _characterPanel({required bool wide}) => Container(
     clipBehavior: Clip.antiAlias,
@@ -184,14 +184,14 @@ class _NovaHomeState extends State<NovaHome> {
       Positioned(left: 0, right: 0, top: 24, child: Column(children: [
         Text(novaText(context, 'ASISTEN AI PRIBADIMU', 'YOUR AI COMPANION'), style: TextStyle(color: Colors.white.withOpacity(.46), fontSize: 9, letterSpacing: 2.5)),
         const SizedBox(height: 7),
-        const Text('NOVA', style: TextStyle(fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 5)),
+        const Text('AUREVA', style: TextStyle(fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 5)),
       ])),
       // Character is painted first; floating controls are layered above it
       // so they remain visible and tappable on narrow phone layouts.
       Positioned.fill(
         top: 70, bottom: 78,
         child: Center(child: FittedBox(fit: BoxFit.contain,
-          child: const NovaCharacter(width: 285, height: 340))),
+          child: const AurevaCharacter(width: 285, height: 340))),
       ),
       Positioned(left: 12, top: 90, child: Column(children: [
         _floatingAction(1, Icons.auto_awesome_rounded, 'Agent'),
@@ -228,7 +228,7 @@ class _NovaHomeState extends State<NovaHome> {
             Text(interactive ? 'INTERACTIVE MODE' : 'SYSTEM MODE',
               style: const TextStyle(color: cyan, fontSize: 9, letterSpacing: 1.4, fontWeight: FontWeight.w800)),
             const SizedBox(height: 2),
-            Text(novaText(context, 'Ketuk NOVA untuk memulai percakapan', 'Tap NOVA to start a conversation'),
+            Text(novaText(context, 'Ketuk AUREVA untuk memulai percakapan', 'Tap AUREVA to start a conversation'),
               style: TextStyle(color: Colors.white.withOpacity(.62), fontSize: 10)),
           ])),
           Icon(Icons.graphic_eq_rounded, color: emerald.withOpacity(.9), size: 20),
@@ -296,9 +296,9 @@ class _NovaHomeState extends State<NovaHome> {
       crossAxisCount: wide ? 4 : 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: wide ? 1.55 : 1.9,
       children: [
-        _feature('NOVA Care', Icons.favorite_outline, 'Routines & reminders'),
+        _feature('AUREVA Care', Icons.favorite_outline, 'Routines & reminders'),
         _feature('Technology', Icons.memory_rounded, 'Device insights'),
-        _feature('NOVA Live', Icons.graphic_eq_rounded, 'Daily utilities'),
+        _feature('AUREVA Live', Icons.graphic_eq_rounded, 'Daily utilities'),
         _feature('Game Assistant', Icons.center_focus_strong, 'Gaming tools'),
       ],
     ),
@@ -318,7 +318,7 @@ class _NovaHomeState extends State<NovaHome> {
   ]);
 
   Widget _feature(String title, IconData icon, String subtitle) => InkWell(
-    onTap: () => setState(() => selected = title == 'NOVA Care' ? 8 : title == 'NOVA Live' ? 3 : 1),
+    onTap: () => setState(() => selected = title == 'AUREVA Care' ? 8 : title == 'AUREVA Live' ? 3 : 1),
     borderRadius: BorderRadius.circular(18),
     child: _panelCard(child: Row(children: [
       Icon(icon, color: emerald, size: 25), const SizedBox(width: 9),
@@ -362,8 +362,8 @@ class _NovaHomeState extends State<NovaHome> {
     3 => 'Daily utilities, media controls and reminders.',
     4 => 'Pair your Android phone and Windows laptop with approval-based synchronization.',
     5 => 'Manage appearance, sound, orientation, privacy and platform permissions.',
-    6 => 'Customize NOVA hair style, outfit and expressions.',
+    6 => 'Customize AUREVA hair style, outfit and expressions.',
     7 => 'Lihat, tambah, dan hapus memori yang disimpan secara lokal. Memori belum otomatis dipakai oleh AI.',
-    _ => 'Welcome to NOVA AI.',
+    _ => 'Welcome to AUREVA AI.',
   };
 }
