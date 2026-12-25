@@ -24,14 +24,14 @@ extension on _TaskPriority {
       };
 }
 
-class NovaAgentPage extends StatefulWidget {
-  const NovaAgentPage({super.key});
+class AurevaAgentPage extends StatefulWidget {
+  const AurevaAgentPage({super.key});
 
   @override
-  State<NovaAgentPage> createState() => _NovaAgentPageState();
+  State<AurevaAgentPage> createState() => _AurevaAgentPageState();
 }
 
-class _NovaAgentPageState extends State<NovaAgentPage> {
+class _AurevaAgentPageState extends State<AurevaAgentPage> {
   static const _storageKey = 'nova_agent_tasks_v1';
 
   final TextEditingController _taskController = TextEditingController();
@@ -141,7 +141,7 @@ class _NovaAgentPageState extends State<NovaAgentPage> {
           const Row(children: [
             Icon(Icons.auto_awesome, color: agentCyan),
             SizedBox(width: 10),
-            Text('NOVA Agent',
+            Text('AUREVA Agent',
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
           ]),
           const SizedBox(height: 5),
@@ -329,7 +329,7 @@ class _NovaAgentPageState extends State<NovaAgentPage> {
             const Padding(
               padding: EdgeInsets.only(top: 8),
               child: Text(
-                'Tugas disimpan lokal di perangkat ini. NOVA belum menjalankan tindakan otomatis.',
+                'Tugas disimpan lokal di perangkat ini. AUREVA belum menjalankan tindakan otomatis.',
                 style: TextStyle(color: Colors.white38, fontSize: 11),
               ),
             ),
