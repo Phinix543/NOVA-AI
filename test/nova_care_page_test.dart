@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:nova_ai/features/care/nova_care_page.dart';
 
 void main() {
-  testWidgets('NOVA Care shows routines and focus timer', (tester) async {
+  testWidgets('AUREVA Care shows routines and focus timer', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.view.setPhysicalSize(const Size(900, 1000));
     tester.view.devicePixelRatio = 1;
@@ -13,11 +13,11 @@ void main() {
 
     await tester.pumpWidget(const MaterialApp(
       theme: ThemeData.dark(),
-      home: Scaffold(body: NovaCarePage()),
+      home: Scaffold(body: AurevaCarePage()),
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('NOVA Care'), findsOneWidget);
+    expect(find.text('AUREVA Care'), findsOneWidget);
     expect(find.text('Rutinitas hari ini'), findsOneWidget);
     expect(find.text('Minum air'), findsOneWidget);
     expect(find.text('Focus timer'), findsOneWidget);
