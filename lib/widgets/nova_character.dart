@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-enum NovaSkin { original, azureMint, emeraldArmor, gtRacing, gtAcademy, cyberStreet, azureFeather, forestEmerald }
+enum AurevaSkin { original, azureMint, emeraldArmor, gtRacing, gtAcademy, cyberStreet, azureFeather, forestEmerald }
 
 /// Outfit-specific rig contract. Each outfit receives its own rig identity;
 /// final mesh weights and deformation are supplied with the imported character assets.
-class NovaOutfitRigProfile {
-  const NovaOutfitRigProfile({
+class AurevaOutfitRigProfile {
+  const AurevaOutfitRigProfile({
     required this.id,
     required this.clothingLayer,
     required this.bones,
@@ -19,41 +19,41 @@ class NovaOutfitRigProfile {
   final bool secondaryMotion;
 }
 
-extension NovaSkinRig on NovaSkin {
-  NovaOutfitRigProfile get outfitRig => switch (this) {
-    NovaSkin.original => const NovaOutfitRigProfile(
+extension AurevaSkinRig on AurevaSkin {
+  AurevaOutfitRigProfile get outfitRig => switch (this) {
+    AurevaSkin.original => const AurevaOutfitRigProfile(
       id: 'rig_nova_signature_v1', clothingLayer: 'signature_outfit',
       bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'knee_l', 'knee_r'],
     ),
-    NovaSkin.azureMint => const NovaOutfitRigProfile(
+    AurevaSkin.azureMint => const AurevaOutfitRigProfile(
       id: 'rig_azure_mint_v1', clothingLayer: 'azure_mint_dress',
       bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'skirt_l', 'skirt_r'],
       secondaryMotion: true,
     ),
-    NovaSkin.emeraldArmor => const NovaOutfitRigProfile(
+    AurevaSkin.emeraldArmor => const AurevaOutfitRigProfile(
       id: 'rig_emerald_mecha_v1', clothingLayer: 'mecha_armor',
       bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'arm_guard_l', 'arm_guard_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'knee_l', 'knee_r', 'shin_l', 'shin_r'],
     ),
-    NovaSkin.gtRacing => const NovaOutfitRigProfile(
+    AurevaSkin.gtRacing => const AurevaOutfitRigProfile(
       id: 'rig_gt_racing_v1', clothingLayer: 'gt_racing_suit',
       bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'knee_l', 'knee_r'],
     ),
-    NovaSkin.gtAcademy => const NovaOutfitRigProfile(
+    AurevaSkin.gtAcademy => const AurevaOutfitRigProfile(
       id: 'rig_gt_academy_v1', clothingLayer: 'gt_academy_uniform',
       bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'skirt_l', 'skirt_r'],
       secondaryMotion: true,
     ),
-    NovaSkin.cyberStreet => const NovaOutfitRigProfile(
+    AurevaSkin.cyberStreet => const AurevaOutfitRigProfile(
       id: 'rig_cyber_street_v1', clothingLayer: 'cyber_streetwear',
       bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'jacket_l', 'jacket_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r'],
       secondaryMotion: true,
     ),
-    NovaSkin.azureFeather => const NovaOutfitRigProfile(
+    AurevaSkin.azureFeather => const AurevaOutfitRigProfile(
       id: 'rig_azure_feather_v1', clothingLayer: 'feather_layered_dress',
       bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'feather_l', 'feather_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'coat_tail_l', 'coat_tail_r'],
       secondaryMotion: true,
     ),
-    NovaSkin.forestEmerald => const NovaOutfitRigProfile(
+    AurevaSkin.forestEmerald => const AurevaOutfitRigProfile(
       id: 'rig_forest_emerald_v1', clothingLayer: 'forest_emerald_regalia',
       bones: ['root', 'spine', 'chest', 'shoulder_l', 'shoulder_r', 'upper_arm_l', 'upper_arm_r', 'forearm_l', 'forearm_r', 'hair_back_l', 'hair_back_r', 'hip_l', 'hip_r', 'thigh_l', 'thigh_r', 'coat_tail_l', 'coat_tail_r'],
       secondaryMotion: true,
@@ -61,40 +61,40 @@ extension NovaSkinRig on NovaSkin {
   };
 }
 
-extension NovaSkinLabel on NovaSkin {
+extension AurevaSkinLabel on AurevaSkin {
   String get label => switch (this) {
-    NovaSkin.original => 'Original',
-    NovaSkin.azureMint => 'Azure Mint',
-    NovaSkin.emeraldArmor => 'Emerald Armor',
-    NovaSkin.gtRacing => 'GT Racing',
-    NovaSkin.gtAcademy => 'GT Academy',
-    NovaSkin.cyberStreet => 'Cyber Street',
-    NovaSkin.azureFeather => 'Azure Feather',
-    NovaSkin.forestEmerald => 'Forest Emerald',
+    AurevaSkin.original => 'Original',
+    AurevaSkin.azureMint => 'Azure Mint',
+    AurevaSkin.emeraldArmor => 'Emerald Armor',
+    AurevaSkin.gtRacing => 'GT Racing',
+    AurevaSkin.gtAcademy => 'GT Academy',
+    AurevaSkin.cyberStreet => 'Cyber Street',
+    AurevaSkin.azureFeather => 'Azure Feather',
+    AurevaSkin.forestEmerald => 'Forest Emerald',
   };
 }
 
-/// Lightweight animated 2D NOVA illustration. The skin enum is the hook for
+/// Lightweight animated 2D AUREVA illustration. The skin enum is the hook for
 /// replacing these vector previews with the user's final layered character art.
-class NovaCharacter extends StatefulWidget {
-  const NovaCharacter({
+class AurevaCharacter extends StatefulWidget {
+  const AurevaCharacter({
     super.key,
     this.width = 190,
     this.height = 230,
-    this.skin = NovaSkin.original,
+    this.skin = AurevaSkin.original,
     this.compact = false,
   });
 
   final double width;
   final double height;
-  final NovaSkin skin;
+  final AurevaSkin skin;
   final bool compact;
 
   @override
-  State<NovaCharacter> createState() => _NovaCharacterState();
+  State<AurevaCharacter> createState() => _AurevaCharacterState();
 }
 
-class _NovaCharacterState extends State<NovaCharacter>
+class _AurevaCharacterState extends State<AurevaCharacter>
     with SingleTickerProviderStateMixin {
   String _reaction = 'normal';
   int _tapCount = 0;
@@ -125,16 +125,16 @@ class _NovaCharacterState extends State<NovaCharacter>
       animation: _idle,
       builder: (context, _) => CustomPaint(
         size: Size(widget.width, widget.height),
-        painter: _NovaPainter(_idle.value, widget.skin, _reaction),
+        painter: _AurevaPainter(_idle.value, widget.skin, _reaction),
       ),
     ),
   );
 }
 
-class _NovaPainter extends CustomPainter {
-  _NovaPainter(this.phase, this.skin, this.reaction);
+class _AurevaPainter extends CustomPainter {
+  _AurevaPainter(this.phase, this.skin, this.reaction);
   final double phase;
-  final NovaSkin skin;
+  final AurevaSkin skin;
   final String reaction;
 
   static const cyan = Color(0xFF35E6E8);
@@ -150,20 +150,20 @@ class _NovaPainter extends CustomPainter {
 
     final bob = math.sin(phase * math.pi * 2) * 2.0;
     final blink = _blinkAmount(phase);
-    final forest = skin == NovaSkin.forestEmerald;
-    final longHair = skin == NovaSkin.azureMint || forest;
-    final armor = skin == NovaSkin.emeraldArmor;
-    final racing = skin == NovaSkin.gtRacing;
-    final academy = skin == NovaSkin.gtAcademy;
-    final street = skin == NovaSkin.cyberStreet;
-    final feather = skin == NovaSkin.azureFeather;
-    final hair = skin == NovaSkin.azureMint || feather || forest
+    final forest = skin == AurevaSkin.forestEmerald;
+    final longHair = skin == AurevaSkin.azureMint || forest;
+    final armor = skin == AurevaSkin.emeraldArmor;
+    final racing = skin == AurevaSkin.gtRacing;
+    final academy = skin == AurevaSkin.gtAcademy;
+    final street = skin == AurevaSkin.cyberStreet;
+    final feather = skin == AurevaSkin.azureFeather;
+    final hair = skin == AurevaSkin.azureMint || feather || forest
         ? const Color(0xFFDDE8F4)
         : armor ? const Color(0xFF063E3B) : const Color(0xFF075B4D);
-    final hairShade = skin == NovaSkin.azureMint || feather || forest
+    final hairShade = skin == AurevaSkin.azureMint || feather || forest
         ? const Color(0xFF9DB8C9)
         : armor ? const Color(0xFF021F26) : const Color(0xFF04362F);
-    final hairTip = skin == NovaSkin.azureMint || feather
+    final hairTip = skin == AurevaSkin.azureMint || feather
         ? const Color(0xFF28E5C2)
         : forest ? const Color(0xFF16B85D) : const Color(0xFF16C9A5);
     final outfit = armor || longHair || academy || feather || forest ? const Color(0xFFECF6F5)
@@ -338,6 +338,6 @@ class _NovaPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _NovaPainter old) =>
+  bool shouldRepaint(covariant _AurevaPainter old) =>
       old.phase != phase || old.skin != skin;
 }
