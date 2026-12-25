@@ -17,25 +17,25 @@ void main() {
 
     await tester.pumpWidget(const MaterialApp(
       home: Scaffold(
-        body: SizedBox(height: 850, child: NovaAgentPage()),
+        body: SizedBox(height: 850, child: AurevaAgentPage()),
       ),
     ));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextField), 'Siapkan rencana NOVA');
+    await tester.enterText(find.byType(TextField), 'Siapkan rencana AUREVA');
     await tester.tap(find.byTooltip('Tambah tugas'));
     await tester.pumpAndSettle();
-    expect(find.text('Siapkan rencana NOVA'), findsOneWidget);
+    expect(find.text('Siapkan rencana AUREVA'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const MaterialApp(
       home: Scaffold(
-        body: SizedBox(height: 850, child: NovaAgentPage()),
+        body: SizedBox(height: 850, child: AurevaAgentPage()),
       ),
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('Siapkan rencana NOVA'), findsOneWidget);
+    expect(find.text('Siapkan rencana AUREVA'), findsOneWidget);
   });
 
   testWidgets('agent task filters show only matching task states',
@@ -47,7 +47,7 @@ void main() {
     });
     await tester.pumpWidget(const MaterialApp(
       home: Scaffold(
-        body: SizedBox(height: 850, child: NovaAgentPage()),
+        body: SizedBox(height: 850, child: AurevaAgentPage()),
       ),
     ));
     await tester.pumpAndSettle();
