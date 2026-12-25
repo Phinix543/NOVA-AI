@@ -9,14 +9,14 @@ const Color settingsGreen = Color(0xFF00D68F);
 const Color settingsCyan = Color(0xFF00D9E8);
 const Color settingsPanel = Color(0xFF101B20);
 
-class NovaSettingsPage extends StatefulWidget {
-  const NovaSettingsPage({super.key});
+class AurevaSettingsPage extends StatefulWidget {
+  const AurevaSettingsPage({super.key});
 
   @override
-  State<NovaSettingsPage> createState() => _NovaSettingsPageState();
+  State<AurevaSettingsPage> createState() => _AurevaSettingsPageState();
 }
 
-class _NovaSettingsPageState extends State<NovaSettingsPage> {
+class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
   double voiceVolume = 0.8;
   double musicVolume = 0.55;
   String orientation = 'Auto';
@@ -76,7 +76,7 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
         if (!allowed) {
           await _islandChannel.invokeMethod('requestOverlayPermission');
           if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Izinkan NOVA tampil di atas aplikasi lain, kembali ke sini, lalu aktifkan lagi.')),
+            const SnackBar(content: Text('Izinkan AUREVA tampil di atas aplikasi lain, kembali ke sini, lalu aktifkan lagi.')),
           );
           return;
         }
@@ -113,7 +113,7 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 5),
-        Text(novaText(context, 'Atur pengalaman NOVA di perangkat ini.', 'Customize your NOVA experience on this device.'), style: const TextStyle(color: Colors.white54)),
+        Text(novaText(context, 'Atur pengalaman AUREVA di perangkat ini.', 'Customize your AUREVA experience on this device.'), style: const TextStyle(color: Colors.white54)),
         if (!_settingsLoaded) const LinearProgressIndicator(minHeight: 2),
         const SizedBox(height: 18),
         _section(novaText(context, 'Bahasa', 'Language'), Icons.translate_rounded, [
@@ -124,8 +124,8 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
                 Text(novaText(context, 'Bahasa aplikasi', 'App language'),
                   style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 3),
-                Text(novaText(context, 'Pilih bahasa untuk antarmuka NOVA.',
-                    'Choose the language used by NOVA.'),
+                Text(novaText(context, 'Pilih bahasa untuk antarmuka AUREVA.',
+                    'Choose the language used by AUREVA.'),
                   style: const TextStyle(color: Colors.white54, fontSize: 11)),
               ])),
               const SizedBox(width: 10),
@@ -138,14 +138,14 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
                 onChanged: (value) async {
                   if (value == null) return;
                   setState(() => languageCode = value);
-                  await setNovaLanguage(value);
+                  await setAurevaLanguage(value);
                 },
               ),
             ]),
           ),
         ]),
         _section(novaText(context, 'AI Provider', 'AI Provider'), Icons.hub_rounded, const [
-          NovaAiConnectionCard(),
+          AurevaAiConnectionCard(),
         ]),
         _section(novaText(context, 'Suara', 'Sound'), Icons.volume_up_rounded, [
           _slider(novaText(context, 'Volume suara', 'Voice volume'), voiceVolume, (v) => _update(() => voiceVolume = v)),
@@ -171,10 +171,10 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
             ),
           ),
           _switch('Dynamic Island',
-            novaText(context, 'Panel NOVA mengambang di atas aplikasi lain', 'Floating NOVA panel over other apps'),
+            novaText(context, 'Panel AUREVA mengambang di atas aplikasi lain', 'Floating AUREVA panel over other apps'),
             dynamicIsland, _toggleDynamicIsland),
           _switch(novaText(context, 'Wallpaper hidup', 'Live Wallpaper'),
-            novaText(context, 'Gunakan NOVA sebagai wallpaper (layanan belum terhubung)', 'Use NOVA as device wallpaper (service not connected)'),
+            novaText(context, 'Gunakan AUREVA sebagai wallpaper (layanan belum terhubung)', 'Use AUREVA as device wallpaper (service not connected)'),
             liveWallpaper, (v) => _update(() => liveWallpaper = v)),
         ]),
         _section(novaText(context, 'Perangkat & Privasi', 'Devices & Privacy'), Icons.shield_outlined, [
@@ -182,7 +182,7 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
             novaText(context, 'Bagikan notifikasi terpilih ke perangkat yang dipasangkan', 'Share selected notifications with paired devices'),
             notifications, (v) => _update(() => notifications = v)),
           _switch(novaText(context, 'Sinkronisasi tugas', 'Task sync'),
-            novaText(context, 'Sinkronkan status tugas NOVA antarperangkat', 'Sync NOVA task status between paired devices'),
+            novaText(context, 'Sinkronkan status tugas AUREVA antarperangkat', 'Sync AUREVA task status between paired devices'),
             syncTasks, (v) => _update(() => syncTasks = v)),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
@@ -195,7 +195,7 @@ class _NovaSettingsPageState extends State<NovaSettingsPage> {
         _section(novaText(context, 'Tentang', 'About'), Icons.info_outline, const [
           ListTile(
             dense: true,
-            title: Text('NOVA AI'),
+            title: Text('AUREVA AI'),
             subtitle: Text('Foundation 0.2.1 • Android & Windows 11'),
             trailing: Icon(Icons.blur_on_rounded, color: settingsCyan),
           ),
