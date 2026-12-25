@@ -8,14 +8,14 @@ const _careGreen = Color(0xFF00D68F);
 const _careCyan = Color(0xFF00D9E8);
 const _carePanel = Color(0xFF101B20);
 
-class NovaCarePage extends StatefulWidget {
-  const NovaCarePage({super.key});
+class AurevaCarePage extends StatefulWidget {
+  const AurevaCarePage({super.key});
 
   @override
-  State<NovaCarePage> createState() => _NovaCarePageState();
+  State<AurevaCarePage> createState() => _AurevaCarePageState();
 }
 
-class _NovaCarePageState extends State<NovaCarePage> {
+class _AurevaCarePageState extends State<AurevaCarePage> {
   static const _routineIds = ['water', 'eyes', 'stretch', 'tidy'];
   static const _routineLabels = {
     'water': ('Minum air', 'Ambil jeda untuk minum air.'),
@@ -155,7 +155,7 @@ class _NovaCarePageState extends State<NovaCarePage> {
         const Row(children: [
           Icon(Icons.favorite_rounded, color: _careCyan),
           SizedBox(width: 10),
-          Text('NOVA Care', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+          Text('AUREVA Care', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 5),
         const Text('Jaga ritme aktivitas dan waktu istirahatmu.', style: TextStyle(color: Colors.white54)),
