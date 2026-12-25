@@ -1,4 +1,5 @@
 import 'features/settings/nova_settings_page.dart';
+import 'features/care/nova_care_page.dart';
 import 'features/agent/nova_agent_page.dart';
 import 'features/chat/nova_chat_page.dart';
 import 'features/devices/nova_devices_page.dart';
@@ -57,10 +58,10 @@ class _NovaHomeState extends State<NovaHome> {
   int selected = 0;
   bool interactive = true;
   bool sound = true;
-  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory')];
+  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory'), 'Care'];
   final List<IconData> icons = [
     Icons.home_rounded, Icons.auto_awesome, Icons.forum_rounded,
-    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded,
+    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded, Icons.favorite_rounded,
   ];
 
   @override
@@ -80,7 +81,7 @@ class _NovaHomeState extends State<NovaHome> {
             Expanded(
               child: Column(children: [
                 _topBar(),
-                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const NovaAgentPage() : selected == 2 ? const NovaChatPage() : selected == 4 ? const NovaDevicesPage() : selected == 5 ? const NovaSettingsPage() : selected == 6 ? const NovaStudioPage() : selected == 7 ? const NovaMemoryPage() : _sectionPage()),
+                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const NovaAgentPage() : selected == 2 ? const NovaChatPage() : selected == 4 ? const NovaDevicesPage() : selected == 5 ? const NovaSettingsPage() : selected == 6 ? const NovaStudioPage() : selected == 7 ? const NovaMemoryPage() : selected == 8 ? const NovaCarePage() : _sectionPage()),
                 if (!wide) _navigation(rail: false),
               ]),
             ),
@@ -314,7 +315,7 @@ class _NovaHomeState extends State<NovaHome> {
   ]);
 
   Widget _feature(String title, IconData icon, String subtitle) => InkWell(
-    onTap: () => setState(() => selected = title == 'NOVA Live' ? 3 : 1),
+    onTap: () => setState(() => selected = title == 'NOVA Care' ? 8 : title == 'NOVA Live' ? 3 : 1),
     borderRadius: BorderRadius.circular(18),
     child: _panelCard(child: Row(children: [
       Icon(icon, color: emerald, size: 25), const SizedBox(width: 9),
