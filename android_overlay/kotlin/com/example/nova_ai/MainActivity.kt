@@ -20,12 +20,12 @@ class MainActivity : FlutterActivity() {
     "startIsland" -> {
      if (!Settings.canDrawOverlays(this)) result.error("NO_PERMISSION", "Izin tampil di atas aplikasi lain belum diberikan.", null)
      else {
-      val intent = Intent(this, NovaIslandService::class.java).setAction(NovaIslandService.ACTION_SHOW)
+      val intent = Intent(this, AurevaIslandService::class.java).setAction(AurevaIslandService.ACTION_SHOW)
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent) else startService(intent)
       result.success(true)
      }
     }
-    "stopIsland" -> { stopService(Intent(this, NovaIslandService::class.java)); result.success(true) }
+    "stopIsland" -> { stopService(Intent(this, AurevaIslandService::class.java)); result.success(true) }
     else -> result.notImplemented()
    }
   }
