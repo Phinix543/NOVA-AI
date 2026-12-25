@@ -1,6 +1,6 @@
-enum NovaAiProviderKind { cloud, local }
+enum AurevaAiProviderKind { cloud, local }
 
-enum NovaAiTask {
+enum AurevaAiTask {
   conversation,
   complexReasoning,
   summarization,
@@ -8,10 +8,10 @@ enum NovaAiTask {
   deviceAction,
 }
 
-enum NovaAiMode { automatic, cloudOnly, localOnly }
+enum AurevaAiMode { automatic, cloudOnly, localOnly }
 
-class NovaAiRequest {
-  const NovaAiRequest({
+class AurevaAiRequest {
+  const AurevaAiRequest({
     required this.task,
     required this.prompt,
     this.containsPrivateData = false,
@@ -20,7 +20,7 @@ class NovaAiRequest {
     this.actionApproved = false,
   });
 
-  final NovaAiTask task;
+  final AurevaAiTask task;
   final String prompt;
   final bool containsPrivateData;
   final bool allowCloudProcessing;
@@ -28,29 +28,29 @@ class NovaAiRequest {
   final bool actionApproved;
 }
 
-class NovaAiResponse {
-  const NovaAiResponse({
+class AurevaAiResponse {
+  const AurevaAiResponse({
     required this.text,
     required this.provider,
     this.modelName = 'unknown',
   });
 
   final String text;
-  final NovaAiProviderKind provider;
+  final AurevaAiProviderKind provider;
   final String modelName;
 }
 
-abstract interface class NovaAiProvider {
-  NovaAiProviderKind get kind;
-  bool supports(NovaAiTask task);
+abstract interface class AurevaAiProvider {
+  AurevaAiProviderKind get kind;
+  bool supports(AurevaAiTask task);
   Future<bool> isAvailable();
-  Future<NovaAiResponse> generate(NovaAiRequest request);
+  Future<AurevaAiResponse> generate(AurevaAiRequest request);
 }
 
-class NovaAiRoutingException implements Exception {
-  const NovaAiRoutingException(this.message);
+class AurevaAiRoutingException implements Exception {
+  const AurevaAiRoutingException(this.message);
   final String message;
 
   @override
-  String toString() => 'NovaAiRoutingException: $message';
+  String toString() => 'AurevaAiRoutingException: $message';
 }
