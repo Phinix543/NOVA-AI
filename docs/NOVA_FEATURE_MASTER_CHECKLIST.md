@@ -1,9 +1,9 @@
-# NOVA AI — Master Feature Delivery Checklist
+# AUREVA AI — Master Feature Delivery Checklist
 
-This document is the authoritative scope for the NOVA AI Android and Windows 11 applications. Items are **planned until implemented and verified**. A UI placeholder does not count as a completed feature.
+This document is the authoritative scope for the AUREVA AI Android and Windows 11 applications. Items are **planned until implemented and verified**. A UI placeholder does not count as a completed feature.
 
 ## Product principles
-- NOVA is an AI Agent, not merely a chat screen.
+- AUREVA is an AI Agent, not merely a chat screen.
 - Long-term direction: advanced intelligence / ASI aspiration. Never claim ASI-level capability unless independently demonstrated; current deliverables must be described accurately.
 - Hybrid Intelligence: cloud reasoning for complex tasks; local inference/logic for fast interaction, limited offline capability, privacy-sensitive operations and device integration.
 - User approval is required before sensitive or consequential actions. Memory must be user-controlled.
@@ -20,7 +20,7 @@ This document is the authoritative scope for the NOVA AI Android and Windows 11 
 - [ ] Verify artifacts can be downloaded and launched; publish release notes and checksums.
 - [ ] Do not mark a feature complete until tests and platform verification pass.
 
-## 2. NOVA Intelligence / AI Agent
+## 2. AUREVA Intelligence / AI Agent
 - [ ] Hybrid cloud + local routing with capability/availability-aware task selection.
 - [ ] Chat interface with streaming responses, cancellation and retry.
 - [ ] Agent task planning, decomposition, progress, results and recovery.
@@ -32,7 +32,7 @@ This document is the authoritative scope for the NOVA AI Android and Windows 11 
 - [ ] Security boundaries for prompts, tools, files and external content.
 
 ## 3. Character, animation, Dress Up and voice
-- [ ] Official 2D anime NOVA character as the primary in-app character (not a 3D replacement).
+- [ ] Official 2D anime AUREVA character as the primary in-app character (not a 3D replacement).
 - [ ] Idle animation, expressions, tap/click reactions and speech mouth-sync.
 - [ ] Natural character voice; avoid robotic delivery. Support language/voice settings.
 - [ ] Dress Up screen and optional skins; preserve the official base skin.
@@ -44,7 +44,7 @@ This document is the authoritative scope for the NOVA AI Android and Windows 11 
 
 ## 4. Dynamic Island / Notch / Dock
 - [ ] Android Dynamic Island/Notch companion and Windows desktop companion equivalent.
-- [ ] Chibi NOVA only in the compact/overlay island; main app character remains non-chibi.
+- [ ] Chibi AUREVA only in the compact/overlay island; main app character remains non-chibi.
 - [ ] Compact head-only and expanded upper-body states.
 - [ ] Floating Dynamic style and flush Notch style.
 - [ ] Auto-hide in fullscreen and optional bottom Dock.
@@ -60,8 +60,8 @@ This document is the authoritative scope for the NOVA AI Android and Windows 11 
 - [ ] Technology: technology information and permitted device controls.
 - [ ] Live: current/live information with source and freshness indicators.
 - [ ] Game Assistant: companion utilities and optional cosmetic FPS crosshair only; no gameplay automation or anti-cheat evasion.
-- [ ] NOVA Dock and complete settings.
-- [ ] In-app NOVA conversation/notification thread for reminders, task progress, alerts and updates.
+- [ ] AUREVA Dock and complete settings.
+- [ ] In-app AUREVA conversation/notification thread for reminders, task progress, alerts and updates.
 - [ ] Notification category controls: mute, pause and configure.
 - [ ] Android live wallpaper mode (optional and permission-aware).
 - [ ] Windows desktop wallpaper/companion mode, separately adapted to desktop behavior.
@@ -76,7 +76,7 @@ This document is the authoritative scope for the NOVA AI Android and Windows 11 
 - [ ] Reconnect, timeout, duplicate pairing and offline recovery tests.
 
 ## 7. Visual and interaction requirements
-- [ ] Home composition: NOVA centered, Dress Up on the right, navigation on the left, feature shortcuts at the bottom, Sound and Settings top-right.
+- [ ] Home composition: AUREVA centered, Dress Up on the right, navigation on the left, feature shortcuts at the bottom, Sound and Settings top-right.
 - [ ] Adapt the supplied Mora-like layout structure without copying its assets or proprietary design.
 - [ ] Dark futuristic room/space-window background with cyan/teal neon accents where supplied assets are available.
 - [ ] Android portrait splash and separate 16:9 Windows landscape splash.
@@ -94,7 +94,7 @@ A feature is complete only when:
 Workstreams are developed concurrently behind shared contracts. Integrate and test at each merge boundary; platform-specific dependencies may still require staged integration.
 
 - [ ] **Track A — Agent intelligence:** provider abstraction, hybrid routing, chat streaming, task planning/execution approvals, offline fallback and security.
-- [ ] **Track B — Memory and user experience:** persistent user-controlled memory, settings, conversation history, NOVA notification thread and notification controls.
+- [ ] **Track B — Memory and user experience:** persistent user-controlled memory, settings, conversation history, AUREVA notification thread and notification controls.
 - [ ] **Track C — Live2D character:** Live2D runtime integration, model/texture/motion assets, expressions, physics, lip-sync, Dress Up, outfit-specific rig validation and optional skins.
 - [ ] **Track D — Companion UI and OS features:** responsive Home, Dynamic Island/Notch, Dock, Care, Technology, Live and Game Assistant modules.
 - [ ] **Track E — Cross-device and desktop:** Windows companion, laptop QR display, Android QR scanner, secure pairing, device status and approved synchronization.
