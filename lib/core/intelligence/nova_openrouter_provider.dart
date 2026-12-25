@@ -9,8 +9,8 @@ import '../personality/nova_personality.dart';
 
 /// OpenRouter-backed cloud provider. The API key is stored in the platform's
 /// secure credential store and is never written into source code or prefs.
-class NovaOpenRouterProvider implements NovaAiProvider {
-  NovaOpenRouterProvider({
+class AurevaOpenRouterProvider implements AurevaAiProvider {
+  AurevaOpenRouterProvider({
     FlutterSecureStorage? secureStorage,
     HttpClient? httpClient,
     this.model = defaultModel,
@@ -26,7 +26,7 @@ class NovaOpenRouterProvider implements NovaAiProvider {
   final String model;
 
   @override
-  NovaAiProviderKind get kind => NovaAiProviderKind.cloud;
+  AurevaAiProviderKind get kind => AurevaAiProviderKind.cloud;
 
   Future<void> saveApiKey(String apiKey) async {
     final normalized = apiKey.trim();
@@ -45,29 +45,29 @@ class NovaOpenRouterProvider implements NovaAiProvider {
   }
 
   @override
-  bool supports(NovaAiTask task) => task == NovaAiTask.conversation ||
-      task == NovaAiTask.complexReasoning ||
-      task == NovaAiTask.summarization;
+  bool supports(AurevaAiTask task) => task == AurevaAiTask.conversation ||
+      task == AurevaAiTask.complexReasoning ||
+      task == AurevaAiTask.summarization;
 
   @override
   Future<bool> isAvailable() => hasApiKey();
 
   @override
-  Future<NovaAiResponse> generate(NovaAiRequest request) async {
+  Future<AurevaAiResponse> generate(AurevaAiRequest request) async {
     if (!supports(request.task)) {
-      throw const NovaAiRoutingException(
+      throw const AurevaAiRoutingException(
         'OpenRouter provider tidak mendukung jenis tugas ini.',
       );
     }
     if (request.containsPrivateData && !request.allowCloudProcessing) {
-      throw const NovaAiRoutingException(
+      throw const AurevaAiRoutingException(
         'Data pribadi tidak dikirim ke layanan cloud tanpa persetujuan.',
       );
     }
 
     final apiKey = await _secureStorage.read(key: apiKeyStorageKey);
     if (apiKey == null || apiKey.trim().isEmpty) {
-      throw const NovaAiRoutingException(
+      throw const AurevaAiRoutingException(
         'API key OpenRouter belum diatur. Buka Pengaturan > AI Provider.',
       );
     }
@@ -79,12 +79,12 @@ class NovaOpenRouterProvider implements NovaAiProvider {
     httpRequest.headers
       ..set(HttpHeaders.authorizationHeader, 'Bearer ${apiKey.trim()}')
       ..set(HttpHeaders.contentTypeHeader, 'application/json')
-      ..set('X-Title', 'NOVA AI');
+      ..set('X-Title', 'AUREVA AI');
 
     httpRequest.write(jsonEncode({
       'model': model,
       'messages': [
-        {'role': 'system', 'content': NovaPersonality.systemPrompt},
+        {'role': 'system', 'content': AurevaPersonality.systemPrompt},
         {'role': 'user', 'content': request.prompt},
       ],
       'temperature': 0.7,
@@ -106,27 +106,27 @@ class NovaOpenRouterProvider implements NovaAiProvider {
       } catch (_) {
         // Keep the status-only message if the provider response is not JSON.
       }
-      throw NovaAiRoutingException('OpenRouter gagal: $detail');
+      throw AurevaAiRoutingException('OpenRouter gagal: $detail');
     }
 
     final decoded = jsonDecode(responseBody) as Map<String, dynamic>;
     final choices = decoded['choices'];
     if (choices is! List || choices.isEmpty) {
-      throw const NovaAiRoutingException(
+      throw const AurevaAiRoutingException(
         'OpenRouter tidak mengembalikan jawaban.',
       );
     }
     final message = (choices.first as Map)['message'];
     final content = message is Map ? message['content'] : null;
     if (content is! String || content.trim().isEmpty) {
-      throw const NovaAiRoutingException(
+      throw const AurevaAiRoutingException(
         'Jawaban AI kosong atau memiliki format yang tidak didukung.',
       );
     }
 
-    return NovaAiResponse(
+    return AurevaAiResponse(
       text: content.trim(),
-      provider: NovaAiProviderKind.cloud,
+      provider: AurevaAiProviderKind.cloud,
       modelName: model,
     );
   }
