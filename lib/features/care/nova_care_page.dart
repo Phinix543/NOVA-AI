@@ -259,6 +259,9 @@ class _AurevaCarePageState extends State<AurevaCarePage> {
       borderRadius: BorderRadius.circular(18),
       border: Border.all(color: _careGreen.withOpacity(.17)),
     ),
-    child: child,
+    child: Material(
+      color: Colors.transparent,
+      child: child,
+    ),
   );
 }
