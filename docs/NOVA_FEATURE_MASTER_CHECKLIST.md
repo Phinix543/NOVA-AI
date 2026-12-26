@@ -159,6 +159,30 @@ Reference scope: public ReyLand feature catalogue. This section defines function
 - [ ] Indonesian and English language switching without restart.
 - [ ] Settings for island size, dynamic/notch layout, monitor placement, auto-hide and optional dock.
 
+### Mandatory Android + Windows feature-parity matrix
+
+The following is a release requirement: every user-facing ReyLand-inspired feature must have an Android implementation and a Windows 11 implementation wherever the platform exposes a supported API. A feature must not be marked complete based solely on one platform.
+
+| Feature family | Android target | Windows 11 target |
+|---|---|---|
+| Companion / island / dock | Compact overlay, expanded companion, notifications, supported status | Desktop companion, configurable dock, hover/click/drag, supported status |
+| Media / lyrics | Android media-session metadata and controls; lawful lyrics source | Windows media-session metadata and controls; lawful lyrics source |
+| Calendar / tasks / timer | Local agenda, tasks, timer, Pomodoro, reminders | Local agenda, tasks, timer, Pomodoro, reminders |
+| Notifications / privacy | Notification listener only with explicit user grant; supported privacy indicators | Windows notifications and supported camera/mic privacy indicators |
+| Clipboard / file shelf | User-approved clipboard and file sharing using Android APIs | User-approved clipboard history and file shelf using Windows APIs |
+| Screenshot / recording | MediaProjection consent flow; screenshot via supported Android APIs | Windows Graphics Capture / supported capture APIs with clear consent |
+| QR pairing / transfer | Scan laptop QR, confirm pairing, send/receive selected files | Display short-lived QR, confirm pairing, send/receive selected files |
+| Weather / prayer / care | Provider-backed weather, offline prayer calculations, configurable reminders | Same data and settings, desktop notifications and reminders |
+| Bluetooth / connectivity | Android Bluetooth and connectivity APIs with permissions | Windows Bluetooth and network APIs with permissions |
+
+Parity acceptance:
+- [ ] Each feature family has a real Android implementation and tests.
+- [ ] Each feature family has a real Windows 11 implementation and tests.
+- [ ] Shared data models, settings, localization and permission explanations are consistent.
+- [ ] Platform-specific API gaps are documented with a safe equivalent; never silently omit a platform.
+- [ ] Android and Windows Release artifacts are built from the same commit.
+- [ ] Manual smoke tests are recorded for both platforms before a release is called complete.
+
 ### Platform delivery rules
 - Windows 11 is the primary target for dock, desktop notifications, media sessions, downloads, screen capture and window previews.
 - Android receives equivalent functions only where Android APIs and permissions support them; use Android-native notifications, media sessions, sharing and QR pairing rather than pretending Windows-only APIs exist.
