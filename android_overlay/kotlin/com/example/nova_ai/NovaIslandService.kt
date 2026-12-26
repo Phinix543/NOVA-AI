@@ -89,17 +89,17 @@ class AurevaIslandService : Service() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(11), dp(7), dp(11), dp(7))
+            setPadding(dp(8), dp(4), dp(8), dp(4))
             background = android.graphics.drawable.GradientDrawable().apply {
                 setColor(Color.rgb(7, 17, 20))
-                cornerRadius = dp(26).toFloat()
+                cornerRadius = dp(20).toFloat()
                 setStroke(dp(1), Color.rgb(0, 214, 143))
             }
         }
 
         val avatar = TextView(this).apply {
             text = "A"
-            textSize = 17f
+            textSize = 12f
             setTextColor(Color.rgb(0, 217, 232))
             gravity = Gravity.CENTER
             setTypeface(typeface, 1)
@@ -108,8 +108,8 @@ class AurevaIslandService : Service() {
                 setColor(Color.rgb(18, 55, 51))
             }
         }
-        root.addView(avatar, LinearLayout.LayoutParams(dp(31), dp(31)))
-        root.addView(View(this), LinearLayout.LayoutParams(dp(7), 1))
+        root.addView(avatar, LinearLayout.LayoutParams(dp(21), dp(21)))
+        root.addView(View(this), LinearLayout.LayoutParams(dp(5), 1))
 
         val info = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -135,7 +135,7 @@ class AurevaIslandService : Service() {
             text = batteryPercent()
             textSize = 10f
             setTextColor(Color.rgb(0, 214, 143))
-            setPadding(dp(5), 0, dp(3), 0)
+            setPadding(dp(3), 0, dp(2), 0)
         }
         root.addView(battery)
 
@@ -143,14 +143,14 @@ class AurevaIslandService : Service() {
             text = format.format(Date())
             textSize = 12f
             setTextColor(Color.WHITE)
-            setPadding(dp(4), 0, dp(1), 0)
+            setPadding(dp(2), 0, dp(1), 0)
         }
         root.addView(clock)
 
         var expanded = false
         root.setOnClickListener {
             expanded = !expanded
-            state.text = if (expanded) "AUREVA siap membantu" else "Assistant"
+            state.text = if (expanded) "Siap membantu" else ""
             name.text = if (expanded) "AUREVA • ACTIVE" else "AUREVA"
             root.setPadding(
                 dp(11),
