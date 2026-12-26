@@ -150,14 +150,17 @@ class AurevaIslandService : Service() {
         var expanded = false
         root.setOnClickListener {
             expanded = !expanded
-            state.text = if (expanded) "Siap membantu" else ""
+            state.text = if (expanded) "Siap membantu" else "Assistant"
             name.text = if (expanded) "AUREVA • ACTIVE" else "AUREVA"
             root.setPadding(
-                dp(11),
-                if (expanded) dp(11) else dp(7),
-                dp(11),
-                if (expanded) dp(11) else dp(7)
+                dp(8),
+                if (expanded) dp(9) else dp(4),
+                dp(8),
+                if (expanded) dp(9) else dp(4)
             )
+            val windowParams = island?.layoutParams as? WindowManager.LayoutParams
+            windowParams?.width = dp(if (expanded) 260 else 196)
+            windowParams?.let { wm.updateViewLayout(root, it) }
         }
 
         root.setOnTouchListener(object : View.OnTouchListener {
@@ -206,7 +209,7 @@ class AurevaIslandService : Service() {
             WindowManager.LayoutParams.TYPE_PHONE
         }
         val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT,
+            dp(196),
             WindowManager.LayoutParams.WRAP_CONTENT,
             type,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
