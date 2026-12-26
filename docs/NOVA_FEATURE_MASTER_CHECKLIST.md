@@ -112,3 +112,56 @@ Workstreams are developed concurrently behind shared contracts. Integrate and te
 - Local memory service and its tests have been added.
 - CI run `51549804550` for commit `39df5ea40435c39705b2333144a17158a8ff8af1` completed successfully: Android APK and Windows artifacts were uploaded; both jobs ran `flutter test` and the respective release build.
 - This verifies the current foundation build only. The feature checkboxes above remain unverified until their real implementations, tests and platform checks are complete.
+
+## 9. ReyLand functional-parity target (original AUREVA implementation)
+
+Reference scope: public ReyLand feature catalogue. This section defines functional inspiration only; AUREVA must use its own UI, code, branding, character and interaction design. Each item remains planned until real behavior, tests and platform checks are complete.
+
+### Dynamic Island and desktop dock
+- [ ] Compact island with hover/tap expansion, tab switching, drag/position controls and fullscreen auto-hide.
+- [ ] Optional Windows bottom dock with pinned apps, folders, running-app indicators, previews and configurable appearance.
+- [ ] Status capsule for Wi-Fi, Bluetooth, volume, battery, clock, brightness and Caps Lock where supported.
+- [ ] Smooth media progress ring and notification attention animations.
+
+### Media and connected accessories
+- [ ] Detect active Windows/Android media sessions and show title, artist, artwork and playback controls.
+- [ ] Synchronized lyrics with seek adjustment and correction/report controls where a lawful lyrics source is available.
+- [ ] Optional compact lyrics overlay for borderless fullscreen games.
+- [ ] Bluetooth earbuds connection and battery status when exposed by the OS.
+
+### Daily life, health reminders and productivity
+- [ ] Calendar, agenda, public holidays and editable to-do list.
+- [ ] Offline prayer-time calculations with selectable supported calculation method and manually selected city; optional adhan reminder/audio.
+- [ ] Timer, stopwatch, movable timer pill and Pomodoro/focus sessions.
+- [ ] Hydration and eye-rest reminders with user-configurable intervals and quiet hours.
+- [ ] Weather and near-term rain alerts using a documented weather provider and user-selected location.
+
+### Files, capture and cross-device
+- [ ] File shelf: temporarily collect, preview and move user-selected files using supported OS file APIs.
+- [ ] Screenshot: full-screen and selected-area capture, with save-location controls.
+- [ ] Screen recording with explicit start/stop and microphone permission controls.
+- [ ] Clipboard history for text/images, optional and user-controlled; exclude one-time codes and sensitive fields.
+- [ ] Browser download progress for supported browsers where public OS/browser integration permits.
+- [ ] Secure laptop-to-phone pairing: laptop displays short-lived QR; phone scans; both devices confirm; revoke pairing at any time.
+- [ ] Send selected files and text both directions over the local network with authenticated, encrypted transport.
+
+### Notifications, meetings and privacy indicators
+- [ ] Notification summaries with source-app identity, expandable message text, copy action and open-source-app action where supported.
+- [ ] One-time codes must be handled transiently and must never be retained in clipboard history or logs.
+- [ ] Meeting mode for supported conferencing apps, with clear mic state and a user-confirmed mute action only when OS integration allows it.
+- [ ] Camera/microphone use indicators based on supported OS privacy APIs; never record or intercept those streams.
+- [ ] Internet connectivity lost/restored notices.
+- [ ] Notification controls: pause, mute categories, quiet hours and per-app settings.
+
+### AUREVA companion and personalization
+- [ ] Original Nemi/AUREVA companion reactions driven by media, idle state and permitted device status; cosmetic only.
+- [ ] Theme and accent customization using AUREVA's emerald/cyan identity.
+- [ ] Indonesian and English language switching without restart.
+- [ ] Settings for island size, dynamic/notch layout, monitor placement, auto-hide and optional dock.
+
+### Platform delivery rules
+- Windows 11 is the primary target for dock, desktop notifications, media sessions, downloads, screen capture and window previews.
+- Android receives equivalent functions only where Android APIs and permissions support them; use Android-native notifications, media sessions, sharing and QR pairing rather than pretending Windows-only APIs exist.
+- Never silently request broad permissions. Explain each permission, request it only when the feature is enabled, and provide an off switch.
+- Do not claim feature parity where an OS limitation prevents it. Record the limitation and offer the closest supported alternative.
+- Deliver in vertical slices: (1) calendar/to-do/timer and island navigation, (2) media and notifications, (3) shelf/capture/clipboard, (4) QR pairing and file transfer, (5) weather/prayer/health reminders, (6) desktop dock and advanced status integrations.
