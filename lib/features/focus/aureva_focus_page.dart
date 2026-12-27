@@ -125,7 +125,7 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
                   child: Stack(alignment: Alignment.center, children: [
                     SizedBox.expand(
                       child: CircularProgressIndicator(
-                        value: progress.clamp(0.0, 1.0),
+                        value: progress.clamp(0.0, 1.0).toDouble(),
                         strokeWidth: 8,
                         backgroundColor: Colors.white12,
                         valueColor: const AlwaysStoppedAnimation(_mint),
