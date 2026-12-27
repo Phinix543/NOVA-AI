@@ -109,7 +109,6 @@ class _AurevaCharacterState extends State<AurevaCharacter>
     super.dispose();
   }
 
-  @override
   void _reactToTouch() {
     _tapCount++;
     setState(() => _reaction = _tapCount.isOdd ? 'happy' : 'wink');
@@ -157,6 +156,8 @@ class _AurevaPainter extends CustomPainter {
     final academy = skin == AurevaSkin.gtAcademy;
     final street = skin == AurevaSkin.cyberStreet;
     final feather = skin == AurevaSkin.azureFeather;
+    final hasSecondaryMotion = skin.outfitRig.secondaryMotion;
+    final hairSway = hasSecondaryMotion ? math.sin(phase * math.pi * 2) * .025 : 0.0;
     final hair = skin == AurevaSkin.azureMint || feather || forest
         ? const Color(0xFFDDE8F4)
         : armor ? const Color(0xFF063E3B) : const Color(0xFF075B4D);
@@ -192,8 +193,13 @@ class _AurevaPainter extends CustomPainter {
           longHair ? 178 : 154, longHair ? 251 : 205)
       ..cubicTo(151, longHair ? 262 : 214, 70, longHair ? 261 : 213, 48, longHair ? 193 : 184)
       ..close();
+    canvas.save();
+    canvas.translate(110, 130);
+    canvas.rotate(hairSway * .55);
+    canvas.translate(-110, -130);
     _fill(canvas, backHair, hair);
     _shadow(canvas, backHair, hairTip.withOpacity(.45), 12);
+    canvas.restore();
 
     // Torso, shoulders and clean futuristic collar.
     final body = Path()
@@ -244,8 +250,18 @@ class _AurevaPainter extends CustomPainter {
     final rightLock = Path()
       ..moveTo(151, 70)..cubicTo(longHair ? 190 : 179, 120, longHair ? 190 : 176, longHair ? 212 : 159, longHair ? 197 : 154, longHair ? 245 : 188)
       ..cubicTo(141, longHair ? 203 : 151, 154, 109, 139, 81)..close();
+    canvas.save();
+    canvas.translate(58, 92);
+    canvas.rotate(hairSway);
+    canvas.translate(-58, -92);
     _fill(canvas, leftLock, hair);
+    canvas.restore();
+    canvas.save();
+    canvas.translate(152, 92);
+    canvas.rotate(-hairSway);
+    canvas.translate(-152, -92);
     _fill(canvas, rightLock, hair);
+    canvas.restore();
     final highlights = Paint()..color = hairTip..style = PaintingStyle.stroke
       ..strokeWidth = 3..strokeCap = StrokeCap.round;
     canvas.drawPath(Path()..moveTo(62, 55)..quadraticBezierTo(50, 119, longHair ? 39 : 64, longHair ? 220 : 151), highlights);
@@ -339,5 +355,5 @@ class _AurevaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _AurevaPainter old) =>
-      old.phase != phase || old.skin != skin;
+      old.phase != phase || old.skin != skin || old.reaction != reaction;
 }
