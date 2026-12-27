@@ -297,10 +297,11 @@ class _AurevaHomeState extends State<AurevaHome> {
       crossAxisCount: wide ? 4 : 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: wide ? 1.55 : 1.9,
       children: [
-        _feature('AUREVA Care', Icons.favorite_outline, 'Routines & reminders'),
-        _feature('Technology', Icons.memory_rounded, 'Device insights'),
-        _feature('AUREVA Live', Icons.graphic_eq_rounded, 'Daily utilities'),
-        _feature('Game Assistant', Icons.center_focus_strong, 'Gaming tools'),
+        _feature('AUREVA Care', Icons.favorite_outline, 'Routines & reminders', 8),
+        _feature('Technology', Icons.memory_rounded, 'Device insights', 4),
+        _feature('AUREVA Live', Icons.graphic_eq_rounded, 'Daily utilities', 3),
+        _feature('Game Assistant', Icons.sports_esports_rounded, 'Gaming tools', 1),
+        _feature('Focus Center', Icons.timer_rounded, 'Pomodoro & stopwatch', 9),
       ],
     ),
     const SizedBox(height: 12),
@@ -318,8 +319,8 @@ class _AurevaHomeState extends State<AurevaHome> {
     ])),
   ]);
 
-  Widget _feature(String title, IconData icon, String subtitle) => InkWell(
-    onTap: () => setState(() => selected = title == 'AUREVA Care' ? 8 : title == 'AUREVA Live' ? 3 : 1),
+  Widget _feature(String title, IconData icon, String subtitle, int destination) => InkWell(
+    onTap: () => setState(() => selected = destination),
     borderRadius: BorderRadius.circular(18),
     child: _panelCard(child: Row(children: [
       Icon(icon, color: emerald, size: 25), const SizedBox(width: 9),
