@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show FontFeature;
 
 import 'package:flutter/material.dart';
 
@@ -17,7 +18,8 @@ class AurevaFocusPage extends StatefulWidget {
 
 class _AurevaFocusPageState extends State<AurevaFocusPage> {
   static const _focusLength = Duration(minutes: 25);
-  Timer? _ticker;
+  Timer? _focusTicker;
+  Timer? _stopwatchTicker;
   Duration _remaining = _focusLength;
   Duration _elapsed = Duration.zero;
   bool _running = false;
@@ -26,17 +28,17 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
 
   @override
   void dispose() {
-    _ticker?.cancel();
+    _focusTicker?.cancel();
     super.dispose();
   }
 
   void _startFocus() {
     if (_running) return;
     setState(() => _running = true);
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+    _focusTicker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       if (_remaining <= Duration.zero) {
-        _ticker?.cancel();
+        _focusTicker?.cancel();
         setState(() => _running = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(_breakMode
@@ -50,12 +52,12 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
   }
 
   void _pauseFocus() {
-    _ticker?.cancel();
+    _focusTicker?.cancel();
     setState(() => _running = false);
   }
 
   void _resetFocus() {
-    _ticker?.cancel();
+    _focusTicker?.cancel();
     setState(() {
       _running = false;
       _breakMode = false;
@@ -66,7 +68,7 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
   void _startStopwatch() {
     if (_stopwatchRunning) return;
     setState(() => _stopwatchRunning = true);
-    _ticker ??= Timer.periodic(const Duration(seconds: 1), (_) {
+    _stopwatchTicker ??= Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || !_stopwatchRunning) return;
       setState(() => _elapsed += const Duration(seconds: 1));
     });
