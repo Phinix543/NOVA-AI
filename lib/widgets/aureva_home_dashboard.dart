@@ -1,0 +1,397 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'nova_character.dart';
+
+const Color _mint = Color(0xFF00D68F);
+const Color _ice = Color(0xFF00D9E8);
+const Color _surface = Color(0xFF101B20);
+
+class AurevaHomeDashboard extends StatefulWidget {
+  const AurevaHomeDashboard({
+    super.key,
+    required this.onNavigate,
+    required this.interactive,
+    required this.onInteractiveChanged,
+  });
+
+  final ValueChanged<int> onNavigate;
+  final bool interactive;
+  final ValueChanged<bool> onInteractiveChanged;
+
+  @override
+  State<AurevaHomeDashboard> createState() => _AurevaHomeDashboardState();
+}
+
+class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _float =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))
+        ..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _float.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final compact = width < 620;
+    final medium = width >= 620 && width < 1050;
+    final wide = width >= 1050;
+
+    return LayoutBuilder(builder: (context, constraints) {
+      final maxWidth = wide ? 1320.0 : 920.0;
+      return Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(compact ? 15 : 26, 10, compact ? 15 : 26, 28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _heading(compact),
+                const SizedBox(height: 16),
+                _systemStrip(compact),
+                const SizedBox(height: 16),
+                if (wide)
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Expanded(flex: 7, child: _hero(compact: false, tall: true)),
+                    const SizedBox(width: 16),
+                    Expanded(flex: 4, child: _sideColumn()),
+                  ])
+                else ...[
+                  _hero(compact: compact, tall: false),
+                  const SizedBox(height: 16),
+                  _modeCard(),
+                ],
+                const SizedBox(height: 18),
+                _sectionHeader('QUICK ACCESS', 'Akses fitur utama'),
+                const SizedBox(height: 10),
+                _quickGrid(compact: compact, columns: wide ? 4 : medium ? 3 : 2),
+                const SizedBox(height: 16),
+                _connectionCard(),
+                const SizedBox(height: 12),
+                _footerNote(),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
+  }
+
+  Widget _heading(bool compact) => Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('AUREVA / PERSONAL AI',
+                  style: TextStyle(color: _ice, fontSize: 9, letterSpacing: 2.1, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 5),
+              Text(compact ? 'Selamat datang.' : 'Selamat datang kembali.',
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: -.5)),
+              const SizedBox(height: 3),
+              const Text('Satu ruang untuk aktivitas digitalmu.',
+                  style: TextStyle(color: Colors.white60, fontSize: 11)),
+            ]),
+          ),
+          _statusBadge(),
+        ],
+      );
+
+  Widget _statusBadge() => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+        decoration: BoxDecoration(
+          color: _mint.withOpacity(.09),
+          borderRadius: BorderRadius.circular(30),
+          border: Border.all(color: _mint.withOpacity(.32)),
+        ),
+        child: const Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(Icons.circle, color: _mint, size: 7),
+          SizedBox(width: 7),
+          Text('APP READY', style: TextStyle(color: _mint, fontSize: 9, fontWeight: FontWeight.w800, letterSpacing: 1)),
+        ]),
+      );
+
+  Widget _systemStrip(bool compact) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        decoration: BoxDecoration(
+          color: _surface.withOpacity(.88),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: _ice.withOpacity(.15)),
+        ),
+        child: Row(children: [
+          Expanded(child: _systemItem(Icons.devices_rounded, 'PLATFORM',
+              defaultTargetPlatform == TargetPlatform.windows ? 'Windows' : 'Android')),
+          _verticalDivider(),
+          Expanded(child: _systemItem(Icons.link_rounded, 'DEVICE LINK', 'Belum terhubung')),
+          _verticalDivider(),
+          Expanded(child: _systemItem(Icons.timer_outlined, 'FOCUS', 'Siap digunakan')),
+        ]),
+      );
+
+  Widget _verticalDivider() => Container(width: 1, height: 31, color: Colors.white12);
+
+  Widget _systemItem(IconData icon, String label, String value) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 7),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(icon, color: _ice, size: 13),
+            const SizedBox(width: 5),
+            Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: Colors.white45, fontSize: 8, letterSpacing: .7, fontWeight: FontWeight.w800))),
+          ]),
+          const SizedBox(height: 6),
+          Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
+        ]),
+      );
+
+  Widget _hero({required bool compact, required bool tall}) => Container(
+        height: tall ? 610 : compact ? 440 : 520,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(color: _ice.withOpacity(.22)),
+          gradient: const RadialGradient(center: Alignment(0, -.35), radius: 1.12,
+              colors: [Color(0xFF17483F), Color(0xFF0B2427), Color(0xFF061015)]),
+          boxShadow: [BoxShadow(color: _mint.withOpacity(.10), blurRadius: 30, spreadRadius: 1)],
+        ),
+        child: Stack(children: [
+          Positioned(left: -75, top: 110, child: _orb(190, _mint.withOpacity(.10))),
+          Positioned(right: -65, top: -70, child: _orb(210, _ice.withOpacity(.09))),
+          Positioned(top: 20, left: 0, right: 0,
+              child: Column(children: [
+                const Text('YOUR DIGITAL COMPANION',
+                    style: TextStyle(color: Colors.white54, fontSize: 9, letterSpacing: 2.4)),
+                const SizedBox(height: 5),
+                const Text('A U R E V A',
+                    style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900, letterSpacing: 3)),
+              ])),
+          Positioned.fill(
+            top: 66,
+            bottom: 76,
+            child: Center(
+              child: AnimatedBuilder(
+                animation: _float,
+                builder: (context, child) => Transform.translate(
+                  offset: Offset(0, -3 + _float.value * 6),
+                  child: child,
+                ),
+                child: FittedBox(
+                  fit: BoxFit.contain,
+                  child: const AurevaCharacter(width: 285, height: 350),
+                ),
+              ),
+            ),
+          ),
+          Positioned(left: 12, top: 94,
+              child: _actionColumn([
+                _action(1, Icons.auto_awesome_rounded, 'Agent'),
+                _action(2, Icons.forum_rounded, 'Chat'),
+                _action(3, Icons.graphic_eq_rounded, 'Live'),
+              ])),
+          Positioned(right: 12, top: 94,
+              child: _actionColumn([
+                _action(6, Icons.checkroom_rounded, 'Dress Up'),
+                _action(4, Icons.devices_rounded, 'Devices'),
+                _action(9, Icons.timer_rounded, 'Focus'),
+              ])),
+          Positioned(left: 14, right: 14, bottom: 13,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(.34),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: Colors.white.withOpacity(.10)),
+                ),
+                child: Row(children: [
+                  const Icon(Icons.touch_app_rounded, color: _mint, size: 18),
+                  const SizedBox(width: 9),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(widget.interactive ? 'INTERACTIVE MODE' : 'SYSTEM MODE',
+                        style: const TextStyle(color: _ice, fontSize: 9, fontWeight: FontWeight.w800, letterSpacing: 1.2)),
+                    const SizedBox(height: 3),
+                    Text('Pilih fitur atau sentuh karakter untuk mulai.',
+                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: Colors.white.withOpacity(.65), fontSize: 10)),
+                  ])),
+                  const Icon(Icons.graphic_eq_rounded, color: _mint, size: 19),
+                ]),
+              )),
+        ]),
+      );
+
+  Widget _actionColumn(List<Widget> children) => Column(children: [
+        for (var i = 0; i < children.length; i++) ...[
+          children[i],
+          if (i != children.length - 1) const SizedBox(height: 10),
+        ],
+      ]);
+
+  Widget _action(int index, IconData icon, String label) => Tooltip(
+        message: label,
+        child: InkWell(
+          onTap: () => widget.onNavigate(index),
+          borderRadius: BorderRadius.circular(15),
+          child: Container(
+            width: 49,
+            height: 49,
+            decoration: BoxDecoration(
+              color: Colors.black.withOpacity(.34),
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: Colors.white.withOpacity(.17)),
+            ),
+            child: Icon(icon, color: _ice, size: 21),
+          ),
+        ),
+      );
+
+  Widget _orb(double size, Color color) => Container(width: size, height: size,
+      decoration: BoxDecoration(shape: BoxShape.circle,
+          boxShadow: [BoxShadow(color: color, blurRadius: 65, spreadRadius: 22)]));
+
+  Widget _sideColumn() => Column(children: [
+        _modeCard(),
+        const SizedBox(height: 14),
+        _sideInfoCard(Icons.auto_awesome_rounded, 'AUREVA Companion',
+            'Akses percakapan, fitur harian, dan personalisasi dalam satu tempat.'),
+        const SizedBox(height: 14),
+        _sideInfoCard(Icons.shield_outlined, 'Kontrol tetap di tanganmu',
+            'Izin perangkat dan koneksi ditampilkan sebelum integrasi diaktifkan.'),
+      ]);
+
+  Widget _modeCard() => _card(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Row(children: [
+            Icon(Icons.tune_rounded, color: _ice, size: 18),
+            SizedBox(width: 8),
+            Text('MODE OPERASI', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1)),
+          ]),
+          const SizedBox(height: 12),
+          SegmentedButton<bool>(
+            segments: const [
+              ButtonSegment(value: false, icon: Icon(Icons.settings_suggest_rounded), label: Text('Sistem')),
+              ButtonSegment(value: true, icon: Icon(Icons.face_retouching_natural), label: Text('Interaktif')),
+            ],
+            selected: {widget.interactive},
+            onSelectionChanged: (values) => widget.onInteractiveChanged(values.first),
+            showSelectedIcon: false,
+            expandedInsets: EdgeInsets.zero,
+          ),
+        ]),
+      );
+
+  Widget _sideInfoCard(IconData icon, String title, String description) => _card(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Container(width: 38, height: 38,
+              decoration: BoxDecoration(color: _ice.withOpacity(.10), borderRadius: BorderRadius.circular(12)),
+              child: Icon(icon, color: _ice, size: 20)),
+          const SizedBox(width: 11),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+            const SizedBox(height: 5),
+            Text(description, style: const TextStyle(color: Colors.white54, fontSize: 10, height: 1.45)),
+          ])),
+        ]),
+      );
+
+  Widget _sectionHeader(String eyebrow, String title) => Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(eyebrow, style: const TextStyle(color: _ice, fontSize: 9, letterSpacing: 2, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 4),
+            Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+          ])),
+          const Text('5 MODULES', style: TextStyle(color: Colors.white38, fontSize: 9, letterSpacing: 1)),
+        ],
+      );
+
+  Widget _quickGrid({required bool compact, required int columns}) {
+    final items = [
+      ('AUREVA Care', 'Rutinitas & pengingat', Icons.favorite_outline_rounded, 8),
+      ('Technology', 'Kontrol perangkat', Icons.memory_rounded, 4),
+      ('AUREVA Live', 'Utilitas harian', Icons.graphic_eq_rounded, 3),
+      ('Game Assistant', 'Ruang gaming', Icons.sports_esports_rounded, 1),
+      ('Focus Center', 'Pomodoro & stopwatch', Icons.timer_rounded, 9),
+      ('Memory', 'Preferensi tersimpan', Icons.psychology_alt_rounded, 7),
+    ];
+    return GridView.builder(
+      itemCount: items.length,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 10,
+        childAspectRatio: compact ? 1.75 : 2.05,
+      ),
+      itemBuilder: (context, index) {
+        final item = items[index];
+        return InkWell(
+          onTap: () => widget.onNavigate(item.$4),
+          borderRadius: BorderRadius.circular(17),
+          child: _card(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            child: Row(children: [
+              Container(width: 36, height: 36,
+                  decoration: BoxDecoration(color: _mint.withOpacity(.10), borderRadius: BorderRadius.circular(11)),
+                  child: Icon(item.$3, color: _mint, size: 19)),
+              const SizedBox(width: 9),
+              Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(item.$1, maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 4),
+                Text(item.$2, maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 9, color: Colors.white54)),
+              ])),
+              const Icon(Icons.chevron_right_rounded, color: Colors.white30, size: 17),
+            ]),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _connectionCard() => _card(
+        child: Row(children: [
+          Container(width: 42, height: 42,
+              decoration: BoxDecoration(color: _ice.withOpacity(.10), borderRadius: BorderRadius.circular(13)),
+              child: const Icon(Icons.devices_other_rounded, color: _ice)),
+          const SizedBox(width: 12),
+          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Hubungkan perangkat', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+            SizedBox(height: 4),
+            Text('Pasangkan ponsel dan laptop Windows.', style: TextStyle(fontSize: 10, color: Colors.white54)),
+          ])),
+          IconButton(
+            tooltip: 'Buka Device Center',
+            onPressed: () => widget.onNavigate(4),
+            icon: const Icon(Icons.arrow_forward_rounded, color: _mint),
+          ),
+        ]),
+      );
+
+  Widget _footerNote() => const Row(children: [
+        Icon(Icons.info_outline_rounded, color: Colors.white30, size: 13),
+        SizedBox(width: 6),
+        Expanded(child: Text('Status perangkat ditampilkan sesuai koneksi yang benar-benar tersedia.',
+            style: TextStyle(color: Colors.white38, fontSize: 9))),
+      ]);
+
+  Widget _card({required Widget child, EdgeInsets padding = const EdgeInsets.all(14)}) =>
+      Container(
+        width: double.infinity,
+        padding: padding,
+        decoration: BoxDecoration(
+          color: _surface.withOpacity(.92),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: _mint.withOpacity(.15)),
+        ),
+        child: child,
+      );
+}
