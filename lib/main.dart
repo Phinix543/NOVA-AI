@@ -55,11 +55,26 @@ class AurevaHome extends StatefulWidget {
   State<AurevaHome> createState() => _AurevaHomeState();
 }
 
-class _AurevaHomeState extends State<AurevaHome> {
+class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateMixin {
   int selected = 0;
+  late final AnimationController _breathController;
+  late final Animation<double> _breath;
   bool interactive = true;
   bool sound = true;
   List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory'), 'Care', 'Focus'];
+  @override
+  void initState() {
+    super.initState();
+    _breathController = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))..repeat(reverse: true);
+    _breath = Tween<double>(begin: -3.0, end: 3.0).animate(CurvedAnimation(parent: _breathController, curve: Curves.easeInOut));
+  }
+
+  @override
+  void dispose() {
+    _breathController.dispose();
+    super.dispose();
+  }
+
   final List<IconData> icons = [
     Icons.home_rounded, Icons.auto_awesome, Icons.forum_rounded,
     Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded, Icons.favorite_rounded, Icons.timer_rounded,
@@ -146,17 +161,22 @@ class _AurevaHomeState extends State<AurevaHome> {
   Widget _home(bool wide) => LayoutBuilder(
     builder: (context, constraints) {
       final compact = constraints.maxWidth < 620;
-      return SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(compact ? 14 : 22, 4, compact ? 14 : 22, 22),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _welcomeStrip(compact),
-          const SizedBox(height: 12),
-          _systemOverview(compact),
-          const SizedBox(height: 14),
-          SizedBox(height: compact ? 430 : 500, child: _characterPanel(wide: !compact)),
-          const SizedBox(height: 14),
-          _homeControls(wide: !compact),
-        ]),
+      return Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: wide ? 1480 : 900),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(wide ? 38 : compact ? 14 : 22, wide ? 16 : 4, wide ? 38 : compact ? 14 : 22, 28),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              _welcomeStrip(compact),
+              const SizedBox(height: 14),
+              _systemOverview(compact),
+              const SizedBox(height: 18),
+              SizedBox(height: compact ? 430 : wide ? 570 : 500, child: _characterPanel(wide: !compact)),
+              const SizedBox(height: 18),
+              _homeControls(wide: !compact),
+            ]),
+          ),
+        ),
       );
     },
   );
@@ -178,7 +198,7 @@ class _AurevaHomeState extends State<AurevaHome> {
       border: Border.all(color: cyan.withOpacity(.14)),
     ),
     child: Row(children: [
-      Expanded(child: _overviewItem(Icons.layers_rounded, 'APP STATE', 'Foundation UI')),
+      Expanded(child: _overviewItem(Icons.layers_rounded, 'APP STATE', defaultTargetPlatform == TargetPlatform.windows ? 'Windows Desktop' : 'Android App')),
       Container(width: 1, height: 34, color: Colors.white12),
       Expanded(child: _overviewItem(Icons.link_off_rounded, 'DEVICE LINK', 'Not paired')),
       Container(width: 1, height: 34, color: Colors.white12),
@@ -224,8 +244,15 @@ class _AurevaHomeState extends State<AurevaHome> {
       // so they remain visible and tappable on narrow phone layouts.
       Positioned.fill(
         top: 70, bottom: 78,
-        child: Center(child: FittedBox(fit: BoxFit.contain,
-          child: const AurevaCharacter(width: 285, height: 340))),
+        child: Center(child: AnimatedBuilder(
+          animation: _breath,
+          builder: (context, child) => Transform.translate(
+            offset: Offset(0, _breath.value),
+            child: child,
+          ),
+          child: FittedBox(fit: BoxFit.contain,
+            child: const AurevaCharacter(width: 285, height: 340)),
+        )),
       ),
       Positioned(left: 12, top: 90, child: Column(children: [
         _floatingAction(1, Icons.auto_awesome_rounded, 'Agent'),
