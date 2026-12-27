@@ -7,6 +7,7 @@ import 'features/studio/nova_studio_page.dart';
 import 'features/memory/nova_memory_page.dart';
 import 'features/focus/aureva_focus_page.dart';
 import 'widgets/nova_character.dart';
+import 'widgets/aureva_home_dashboard.dart';
 import 'widgets/nova_loading_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -158,27 +159,10 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
     ),
   );
 
-  Widget _home(bool wide) => LayoutBuilder(
-    builder: (context, constraints) {
-      final compact = constraints.maxWidth < 620;
-      return Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: wide ? 1480 : 900),
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(wide ? 38 : compact ? 14 : 22, wide ? 16 : 4, wide ? 38 : compact ? 14 : 22, 28),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              _welcomeStrip(compact),
-              const SizedBox(height: 14),
-              _systemOverview(compact),
-              const SizedBox(height: 18),
-              SizedBox(height: compact ? 430 : wide ? 570 : 500, child: _characterPanel(wide: !compact)),
-              const SizedBox(height: 18),
-              _homeControls(wide: !compact),
-            ]),
-          ),
-        ),
-      );
-    },
+  Widget _home(bool wide) => AurevaHomeDashboard(
+    onNavigate: (index) => setState(() => selected = index),
+    interactive: interactive,
+    onInteractiveChanged: (value) => setState(() => interactive = value),
   );
 
   Widget _welcomeStrip(bool compact) => Row(children: [
