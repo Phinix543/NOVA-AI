@@ -82,7 +82,7 @@ class _AurevaHomeState extends State<AurevaHome> {
             Expanded(
               child: Column(children: [
                 _topBar(),
-                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const AurevaAgentPage() : selected == 2 ? const AurevaChatPage() : selected == 4 ? const AurevaDevicesPage() : selected == 5 ? const AurevaSettingsPage() : selected == 6 ? const AurevaStudioPage() : selected == 7 ? const AurevaMemoryPage() : selected == 8 ? const AurevaCarePage() : _sectionPage()),
+                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const AurevaAgentPage() : selected == 2 ? const AurevaChatPage() : selected == 4 ? const AurevaDevicesPage() : selected == 5 ? const AurevaSettingsPage() : selected == 6 ? const AurevaStudioPage() : selected == 7 ? const AurevaMemoryPage() : selected == 8 ? const AurevaCarePage() : selected == 9 ? const AurevaFocusPage() : _sectionPage()),
                 if (!wide) _navigation(rail: false),
               ]),
             ),
@@ -150,6 +150,8 @@ class _AurevaHomeState extends State<AurevaHome> {
         padding: EdgeInsets.fromLTRB(compact ? 14 : 22, 4, compact ? 14 : 22, 22),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _welcomeStrip(compact),
+          const SizedBox(height: 12),
+          _systemOverview(compact),
           const SizedBox(height: 14),
           SizedBox(height: compact ? 430 : 500, child: _characterPanel(wide: !compact)),
           const SizedBox(height: 14),
@@ -165,8 +167,39 @@ class _AurevaHomeState extends State<AurevaHome> {
       const SizedBox(height: 4),
       Text(novaText(context, 'Duniamu bersama AUREVA.', 'Your world, with AUREVA.'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: -.4)),
     ])),
-    _statusPill('ONLINE'),
+    _statusPill('APP READY'),
   ]);
+
+  Widget _systemOverview(bool compact) => Container(
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: panel.withOpacity(.72),
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: cyan.withOpacity(.14)),
+    ),
+    child: Row(children: [
+      Expanded(child: _overviewItem(Icons.layers_rounded, 'APP STATE', 'Foundation UI')),
+      Container(width: 1, height: 34, color: Colors.white12),
+      Expanded(child: _overviewItem(Icons.link_off_rounded, 'DEVICE LINK', 'Not paired')),
+      Container(width: 1, height: 34, color: Colors.white12),
+      Expanded(child: _overviewItem(Icons.timer_outlined, 'FOCUS', 'Ready to open')),
+    ]),
+  );
+
+  Widget _overviewItem(IconData icon, String title, String value) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 7),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        Icon(icon, color: cyan, size: 14),
+        const SizedBox(width: 5),
+        Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis,
+          style: TextStyle(color: Colors.white.withOpacity(.48), fontSize: 8, letterSpacing: .7, fontWeight: FontWeight.w800))),
+      ]),
+      const SizedBox(height: 5),
+      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
+    ]),
+  );
 
   // A full companion stage: AUREVA is the visual focus, with floating actions
   // and a lower identity/control strip rather than a boxed side-menu layout.
@@ -217,6 +250,8 @@ class _AurevaHomeState extends State<AurevaHome> {
         )),
         const SizedBox(height: 12),
         _floatingAction(4, Icons.devices_rounded, 'Devices'),
+        const SizedBox(height: 12),
+        _floatingAction(9, Icons.timer_rounded, 'Focus'),
       ])),
       Positioned(left: 16, right: 16, bottom: 14, child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
@@ -290,7 +325,7 @@ class _AurevaHomeState extends State<AurevaHome> {
     const SizedBox(height: 12),
     Row(children: [
       Expanded(child: Text(novaText(context, 'AKSES CEPAT', 'QUICK ACCESS'), style: TextStyle(fontSize: 10, color: cyan, letterSpacing: 2, fontWeight: FontWeight.w800))),
-      Text('4 MODULES', style: TextStyle(fontSize: 9, color: Colors.white.withOpacity(.38), letterSpacing: 1)),
+      Text('5 MODULES', style: TextStyle(fontSize: 9, color: Colors.white.withOpacity(.38), letterSpacing: 1)),
     ]),
     const SizedBox(height: 9),
     GridView.count(
