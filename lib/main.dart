@@ -5,6 +5,7 @@ import 'features/chat/nova_chat_page.dart';
 import 'features/devices/nova_devices_page.dart';
 import 'features/studio/nova_studio_page.dart';
 import 'features/memory/nova_memory_page.dart';
+import 'features/focus/aureva_focus_page.dart';
 import 'widgets/nova_character.dart';
 import 'widgets/nova_loading_page.dart';
 import 'package:flutter/material.dart';
@@ -58,10 +59,10 @@ class _AurevaHomeState extends State<AurevaHome> {
   int selected = 0;
   bool interactive = true;
   bool sound = true;
-  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory'), 'Care'];
+  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory'), 'Care', 'Focus'];
   final List<IconData> icons = [
     Icons.home_rounded, Icons.auto_awesome, Icons.forum_rounded,
-    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded, Icons.favorite_rounded,
+    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded, Icons.favorite_rounded, Icons.timer_rounded,
   ];
 
   @override
@@ -364,6 +365,7 @@ class _AurevaHomeState extends State<AurevaHome> {
     5 => 'Manage appearance, sound, orientation, privacy and platform permissions.',
     6 => 'Customize AUREVA hair style, outfit and expressions.',
     7 => 'Lihat, tambah, dan hapus memori yang disimpan secara lokal. Memori belum otomatis dipakai oleh AI.',
+    9 => 'Pomodoro dan stopwatch lokal untuk membantu sesi fokus.',
     _ => 'Welcome to AUREVA AI.',
   };
 }
