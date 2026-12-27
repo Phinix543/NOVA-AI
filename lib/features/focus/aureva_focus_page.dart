@@ -29,6 +29,7 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
   @override
   void dispose() {
     _focusTicker?.cancel();
+    _stopwatchTicker?.cancel();
     super.dispose();
   }
 
@@ -155,7 +156,7 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: () {
-                    _ticker?.cancel();
+                    _focusTicker?.cancel();
                     setState(() {
                       _running = false;
                       _breakMode = !_breakMode;
