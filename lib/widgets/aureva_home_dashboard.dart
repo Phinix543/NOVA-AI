@@ -266,7 +266,7 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
                 tooltip: 'Perkecil karakter',
                 visualDensity: VisualDensity.compact,
                 onPressed: () => setState(() =>
-                    _characterScale = (_characterScale - .1).clamp(.7, 1.5)),
+                    _characterScale = (_characterScale - .1).clamp(.7, 1.5).toDouble()),
                 icon: const Icon(Icons.zoom_out_rounded, color: _ice, size: 19),
               ),
               Text('${(_characterScale * 100).round()}%',
@@ -275,7 +275,7 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
                 tooltip: 'Perbesar karakter',
                 visualDensity: VisualDensity.compact,
                 onPressed: () => setState(() =>
-                    _characterScale = (_characterScale + .1).clamp(.7, 1.5)),
+                    _characterScale = (_characterScale + .1).clamp(.7, 1.5).toDouble()),
                 icon: const Icon(Icons.zoom_in_rounded, color: _ice, size: 19),
               ),
             ]),
