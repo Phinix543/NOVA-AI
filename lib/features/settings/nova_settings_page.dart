@@ -67,6 +67,23 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
   static const _islandChannel = MethodChannel('nova/dynamic_island');
   static const _launcherChannel = MethodChannel('nova/launcher');
 
+  Future<void> _toggleLauncher(bool enabled) async {
+    if (!Platform.isAndroid) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('AUREVA Launcher Android hanya tersedia pada perangkat Android.')),
+      );
+      return;
+    }
+    try {
+      await _launcherChannel.invokeMethod('setLauncherEnabled', enabled);
+      _update(() => launcherEnabled = enabled);
+    } on PlatformException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Tidak dapat mengubah status launcher: ${e.message ?? e.code}')),
+      );
+    }
+  }
+
   Future<void> _openLauncherSettings() async {
     if (!Platform.isAndroid) return;
     try {
@@ -171,7 +188,7 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
             'Aktifkan AUREVA Launcher',
             'Izinkan AUREVA muncul sebagai pilihan aplikasi Home Android.',
             launcherEnabled,
-            (value) => _update(() => launcherEnabled = value),
+            _toggleLauncher,
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
