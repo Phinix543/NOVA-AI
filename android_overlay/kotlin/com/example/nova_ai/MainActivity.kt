@@ -13,6 +13,10 @@ class MainActivity : FlutterActivity() {
   super.configureFlutterEngine(engine)
   MethodChannel(engine.dartExecutor.binaryMessenger, "nova/launcher").setMethodCallHandler { call, result ->
    when (call.method) {
+    "openHomeSettings" -> {
+     startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+     result.success(true)
+    }
     "setLauncherEnabled" -> {
      val enabled = call.argument<Boolean>("enabled") ?: false
      val component = ComponentName(this, "$packageName.AurevaHomeActivity")
