@@ -75,7 +75,7 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
       return;
     }
     try {
-      await _launcherChannel.invokeMethod('setLauncherEnabled', enabled);
+      await _launcherChannel.invokeMethod('setLauncherEnabled', {'enabled': enabled});
       _update(() => launcherEnabled = enabled);
     } on PlatformException catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(
