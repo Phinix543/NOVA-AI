@@ -8,7 +8,9 @@ import 'features/memory/nova_memory_page.dart';
 import 'features/focus/aureva_focus_page.dart';
 import 'widgets/nova_character.dart';
 import 'widgets/aureva_home_dashboard.dart';
+import 'widgets/aureva_windows_hud.dart';
 import 'widgets/nova_loading_page.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'services/nova_language.dart';
@@ -159,11 +161,18 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
     ),
   );
 
-  Widget _home(bool wide) => AurevaHomeDashboard(
-    onNavigate: (index) => setState(() => selected = index),
-    interactive: interactive,
-    onInteractiveChanged: (value) => setState(() => interactive = value),
-  );
+  Widget _home(bool wide) {
+    if (defaultTargetPlatform == TargetPlatform.windows) {
+      return AurevaWindowsHud(
+        onNavigate: (index) => setState(() => selected = index),
+      );
+    }
+    return AurevaHomeDashboard(
+      onNavigate: (index) => setState(() => selected = index),
+      interactive: interactive,
+      onInteractiveChanged: (value) => setState(() => interactive = value),
+    );
+  }
 
   Widget _welcomeStrip(bool compact) => Row(children: [
     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
