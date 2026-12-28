@@ -1,5 +1,7 @@
 package com.example.nova_ai
 import android.content.Intent
+import android.content.ComponentName
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -9,6 +11,18 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
  override fun configureFlutterEngine(engine: FlutterEngine) {
   super.configureFlutterEngine(engine)
+  MethodChannel(engine.dartExecutor.binaryMessenger, "nova/launcher").setMethodCallHandler { call, result ->
+   when (call.method) {
+    "setLauncherEnabled" -> {
+     val enabled = call.argument<Boolean>("enabled") ?: false
+     val component = ComponentName(this, "$packageName.AurevaHomeActivity")
+     val state = if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+     packageManager.setComponentEnabledSetting(component, state, PackageManager.DONT_KILL_APP)
+     result.success(enabled)
+    }
+    else -> result.notImplemented()
+   }
+  }
   MethodChannel(engine.dartExecutor.binaryMessenger, "nova/dynamic_island").setMethodCallHandler { call, result ->
    when (call.method) {
     "openHomeSettings" -> {
