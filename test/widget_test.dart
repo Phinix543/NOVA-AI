@@ -62,7 +62,7 @@ void main() {
     await pumpAurevaHome(tester);
     expect(find.text('INTERACTIVE MODE'), findsOneWidget);
     await tester.ensureVisible(find.text('Sistem'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
     await tester.tap(find.text('Sistem'));
     await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('SYSTEM MODE'), findsOneWidget);
