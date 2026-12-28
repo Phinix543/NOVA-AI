@@ -24,6 +24,8 @@ class AurevaHomeDashboard extends StatefulWidget {
 
 class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
     with SingleTickerProviderStateMixin {
+  String _orientationMode = 'auto';
+
   late final AnimationController _float =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))
         ..repeat(reverse: true);
@@ -39,42 +41,47 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
     final width = MediaQuery.sizeOf(context).width;
     final compact = width < 620;
     final medium = width >= 620 && width < 1050;
-    final wide = width >= 1050;
+    final automaticLandscape = width >= 1050;
+    final landscape = _orientationMode == 'landscape' ||
+        (_orientationMode == 'auto' && automaticLandscape);
+    final wide = landscape && width >= 760;
 
     return LayoutBuilder(builder: (context, constraints) {
-      final maxWidth = wide ? 1320.0 : 920.0;
+      final maxWidth = wide ? 1440.0 : 920.0;
       return Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: maxWidth),
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(compact ? 15 : 26, 10, compact ? 15 : 26, 28),
+            padding: EdgeInsets.fromLTRB(compact ? 12 : 24, 10, compact ? 12 : 24, 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _heading(compact),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
+                _orientationSelector(),
+                const SizedBox(height: 14),
                 _systemStrip(compact),
-                const SizedBox(height: 16),
+                const SizedBox(height: 14),
                 if (wide)
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Expanded(flex: 7, child: _hero(compact: false, tall: true)),
-                    const SizedBox(width: 16),
+                    Expanded(flex: 8, child: _hero(compact: false, tall: true)),
+                    const SizedBox(width: 14),
                     Expanded(flex: 4, child: _sideColumn()),
                   ])
                 else ...[
-                  _hero(compact: compact, tall: false),
-                  const SizedBox(height: 16),
-                  _modeCard(),
+                  _hero(compact: compact, tall: landscape),
                   const SizedBox(height: 14),
+                  _modeCard(),
+                  const SizedBox(height: 12),
                   _rightInfoPanels(compact: compact),
                 ],
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 _sectionHeader('QUICK ACCESS', 'Akses fitur utama'),
                 const SizedBox(height: 10),
                 _quickGrid(compact: compact, columns: wide ? 4 : medium ? 3 : 2),
-                const SizedBox(height: 16),
+                const SizedBox(height: 14),
                 _connectionCard(),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 _footerNote(),
               ],
             ),
@@ -83,6 +90,27 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
       );
     });
   }
+
+  Widget _orientationSelector() => _card(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Row(children: [
+          const Icon(Icons.screen_rotation_rounded, color: _ice, size: 18),
+          const SizedBox(width: 9),
+          const Expanded(child: Text('ORIENTASI HOME PAGE',
+              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: .8))),
+          SegmentedButton<String>(
+            segments: const [
+              ButtonSegment(value: 'auto', icon: Icon(Icons.autorenew_rounded), label: Text('Auto')),
+              ButtonSegment(value: 'landscape', icon: Icon(Icons.stay_current_landscape_rounded), label: Text('Landscape')),
+              ButtonSegment(value: 'portrait', icon: Icon(Icons.stay_current_portrait_rounded), label: Text('Portrait')),
+            ],
+            selected: {_orientationMode},
+            onSelectionChanged: (values) => setState(() => _orientationMode = values.first),
+            showSelectedIcon: false,
+            style: const ButtonStyle(visualDensity: VisualDensity.compact),
+          ),
+        ]),
+      );
 
   Widget _heading(bool compact) => Row(
         crossAxisAlignment: CrossAxisAlignment.center,
