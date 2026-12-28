@@ -9,7 +9,7 @@
         </activity>
         <activity-alias android:name=".AurevaHomeActivity" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:label="AUREVA Launcher">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.HOME" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
-        </activity>
+        </activity-alias>
         <service android:name=".AurevaIslandService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-enabled floating AUREVA assistant overlay" />
         </service>
