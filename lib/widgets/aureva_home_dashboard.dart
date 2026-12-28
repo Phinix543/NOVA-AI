@@ -65,6 +65,8 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
                   _hero(compact: compact, tall: false),
                   const SizedBox(height: 16),
                   _modeCard(),
+                  const SizedBox(height: 14),
+                  _rightInfoPanels(compact: compact),
                 ],
                 const SizedBox(height: 18),
                 _sectionHeader('QUICK ACCESS', 'Akses fitur utama'),
@@ -254,14 +256,147 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
           boxShadow: [BoxShadow(color: color, blurRadius: 65, spreadRadius: 22)]));
 
   Widget _sideColumn() => Column(children: [
+        _resourcePanel(),
+        const SizedBox(height: 12),
+        _systemInfoPanel(),
+        const SizedBox(height: 12),
+        _quickToolsPanel(),
+        const SizedBox(height: 12),
+        _weatherPanel(),
+        const SizedBox(height: 12),
+        _musicPanel(),
+        const SizedBox(height: 12),
         _modeCard(),
-        const SizedBox(height: 14),
-        _sideInfoCard(Icons.auto_awesome_rounded, 'AUREVA Companion',
-            'Akses percakapan, fitur harian, dan personalisasi dalam satu tempat.'),
-        const SizedBox(height: 14),
-        _sideInfoCard(Icons.shield_outlined, 'Kontrol tetap di tanganmu',
-            'Izin perangkat dan koneksi ditampilkan sebelum integrasi diaktifkan.'),
       ]);
+
+  Widget _rightInfoPanels({required bool compact}) => Column(children: [
+        _resourcePanel(),
+        const SizedBox(height: 12),
+        _systemInfoPanel(),
+        const SizedBox(height: 12),
+        _quickToolsPanel(),
+        const SizedBox(height: 12),
+        _weatherPanel(),
+        const SizedBox(height: 12),
+        _musicPanel(),
+      ]);
+
+  Widget _panelCard({required String title, required IconData icon, required Widget child}) =>
+      _card(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Icon(icon, color: _mint, size: 16),
+          const SizedBox(width: 7),
+          Text(title, style: const TextStyle(color: _mint, fontSize: 10,
+              fontWeight: FontWeight.w900, letterSpacing: 1)),
+        ]),
+        const SizedBox(height: 12),
+        child,
+      ]));
+
+  Widget _resourcePanel() => _panelCard(
+        title: 'SYSTEM MONITOR', icon: Icons.memory_rounded,
+        child: Row(children: [
+          Expanded(child: _resourceGauge('CPU', '—')),
+          const SizedBox(width: 10),
+          Expanded(child: _resourceGauge('RAM', '—')),
+        ]),
+      );
+
+  Widget _resourceGauge(String label, String value) => Container(
+        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 8),
+        decoration: BoxDecoration(
+          color: Colors.black.withOpacity(.22),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: _mint.withOpacity(.22)),
+        ),
+        child: Column(children: [
+          Text(label, style: const TextStyle(color: Colors.white60, fontSize: 9, letterSpacing: 1)),
+          const SizedBox(height: 5),
+          Text(value, style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 3),
+          const Text('Belum tersedia', style: TextStyle(color: Colors.white38, fontSize: 8)),
+        ]),
+      );
+
+  Widget _systemInfoPanel() => _panelCard(
+        title: 'SYSTEM INFO', icon: Icons.devices_rounded,
+        child: Column(children: [
+          _infoLine('Device', defaultTargetPlatform == TargetPlatform.android ? 'Android' : 'Windows'),
+          _infoLine('Platform', defaultTargetPlatform.name),
+          _infoLine('App', 'AUREVA'),
+          _infoLine('Status', 'Ready'),
+        ]),
+      );
+
+  Widget _infoLine(String label, String value) => Padding(
+        padding: const EdgeInsets.only(bottom: 7),
+        child: Row(children: [
+          Expanded(child: Text(label, style: const TextStyle(color: Colors.white60, fontSize: 10))),
+          Text(value, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
+        ]),
+      );
+
+  Widget _quickToolsPanel() => _panelCard(
+        title: 'QUICK TOOLS', icon: Icons.dashboard_customize_rounded,
+        child: Wrap(spacing: 8, runSpacing: 10, children: [
+          _quickTool(Icons.camera_alt_outlined, 'Screenshot', () => widget.onNavigate(4)),
+          _quickTool(Icons.videocam_outlined, 'Record', () => widget.onNavigate(1)),
+          _quickTool(Icons.calculate_outlined, 'Calculator', () => _showToolNotice('Calculator')),
+          _quickTool(Icons.note_alt_outlined, 'Notepad', () => widget.onNavigate(2)),
+          _quickTool(Icons.timer_outlined, 'Timer', () => widget.onNavigate(9)),
+          _quickTool(Icons.more_horiz, 'More', () => widget.onNavigate(5)),
+        ]),
+      );
+
+  Widget _quickTool(IconData icon, String label, VoidCallback onTap) => SizedBox(
+        width: 76,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(10),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 2),
+            child: Column(children: [
+              Icon(icon, color: _ice, size: 21),
+              const SizedBox(height: 5),
+              Text(label, textAlign: TextAlign.center, maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white70, fontSize: 9)),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _weatherPanel() => _panelCard(
+        title: 'WEATHER', icon: Icons.cloud_outlined,
+        child: const Row(children: [
+          Icon(Icons.cloud_queue_rounded, color: _ice, size: 32),
+          SizedBox(width: 12),
+          Expanded(child: Text('Data cuaca belum tersedia. Aktifkan lokasi/cuaca untuk melihat kondisi lokal.',
+              style: TextStyle(color: Colors.white70, fontSize: 10, height: 1.4))),
+        ]),
+      );
+
+  Widget _musicPanel() => _panelCard(
+        title: 'MUSIC', icon: Icons.music_note_rounded,
+        child: Row(children: [
+          const Icon(Icons.music_note_rounded, color: _ice, size: 30),
+          const SizedBox(width: 10),
+          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('No Music Playing', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
+            SizedBox(height: 3),
+            Text('Media session belum terhubung', style: TextStyle(color: Colors.white54, fontSize: 9)),
+          ])),
+          IconButton(onPressed: () => _showToolNotice('Media controls'),
+              icon: const Icon(Icons.play_arrow_rounded, color: _mint)),
+        ]),
+      );
+
+  void _showToolNotice(String tool) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text('$tool belum terhubung pada build ini.'),
+      behavior: SnackBarBehavior.floating,
+    ));
+  }
 
   Widget _modeCard() => _card(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
