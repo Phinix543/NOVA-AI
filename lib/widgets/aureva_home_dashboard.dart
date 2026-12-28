@@ -93,12 +93,15 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
 
   Widget _orientationSelector() => _card(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: Row(children: [
-          const Icon(Icons.screen_rotation_rounded, color: _ice, size: 18),
-          const SizedBox(width: 9),
-          const Expanded(child: Text('ORIENTASI HOME PAGE',
-              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: .8))),
-          SegmentedButton<String>(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Row(children: [
+            Icon(Icons.screen_rotation_rounded, color: _ice, size: 18),
+            SizedBox(width: 9),
+            Text('ORIENTASI HOME PAGE',
+                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: .8)),
+          ]),
+          const SizedBox(height: 9),
+          SizedBox(width: double.infinity, child: SegmentedButton<String>(
             segments: const [
               ButtonSegment(value: 'auto', icon: Icon(Icons.autorenew_rounded), label: Text('Auto')),
               ButtonSegment(value: 'landscape', icon: Icon(Icons.stay_current_landscape_rounded), label: Text('Landscape')),
@@ -108,7 +111,7 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
             onSelectionChanged: (values) => setState(() => _orientationMode = values.first),
             showSelectedIcon: false,
             style: const ButtonStyle(visualDensity: VisualDensity.compact),
-          ),
+          )),
         ]),
       );
 
