@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'nova_character.dart';
 
 const Color _mint = Color(0xFF00D68F);
@@ -108,12 +109,29 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
               ButtonSegment(value: 'portrait', icon: Icon(Icons.stay_current_portrait_rounded), label: Text('Portrait')),
             ],
             selected: {_orientationMode},
-            onSelectionChanged: (values) => setState(() => _orientationMode = values.first),
+            onSelectionChanged: (values) => _applyOrientation(values.first),
             showSelectedIcon: false,
             style: const ButtonStyle(visualDensity: VisualDensity.compact),
           )),
         ]),
       );
+
+  Future<void> _applyOrientation(String mode) async {
+    setState(() => _orientationMode = mode);
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    final orientations = switch (mode) {
+      'landscape' => const [
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ],
+      'portrait' => const [
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ],
+      _ => const <DeviceOrientation>[],
+    };
+    await SystemChrome.setPreferredOrientations(orientations);
+  }
 
   Widget _heading(bool compact) => Row(
         crossAxisAlignment: CrossAxisAlignment.center,
