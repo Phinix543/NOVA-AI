@@ -11,6 +11,10 @@ class MainActivity : FlutterActivity() {
   super.configureFlutterEngine(engine)
   MethodChannel(engine.dartExecutor.binaryMessenger, "nova/dynamic_island").setMethodCallHandler { call, result ->
    when (call.method) {
+    "openHomeSettings" -> {
+     startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+     result.success(true)
+    }
     "hasOverlayPermission" -> result.success(Settings.canDrawOverlays(this))
     "requestOverlayPermission" -> {
      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this))
