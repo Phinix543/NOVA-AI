@@ -24,6 +24,7 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
   bool dynamicIsland = false;
   bool notifications = false;
   bool syncTasks = true;
+  bool launcherEnabled = false;
   bool _settingsLoaded = false;
   String languageCode = 'id';
 
@@ -45,6 +46,7 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
       dynamicIsland = prefs.getBool('nova_dynamic_island') ?? dynamicIsland;
       notifications = prefs.getBool('nova_notification_sync') ?? notifications;
       syncTasks = prefs.getBool('nova_task_sync') ?? syncTasks;
+      launcherEnabled = prefs.getBool('aureva_launcher_enabled') ?? launcherEnabled;
       _settingsLoaded = true;
     });
   }
@@ -58,10 +60,23 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
     await prefs.setBool('nova_dynamic_island', dynamicIsland);
     await prefs.setBool('nova_notification_sync', notifications);
     await prefs.setBool('nova_task_sync', syncTasks);
+    await prefs.setBool('aureva_launcher_enabled', launcherEnabled);
   }
 
 
   static const _islandChannel = MethodChannel('nova/dynamic_island');
+  static const _launcherChannel = MethodChannel('nova/launcher');
+
+  Future<void> _openLauncherSettings() async {
+    if (!Platform.isAndroid) return;
+    try {
+      await _launcherChannel.invokeMethod('openHomeSettings');
+    } on PlatformException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Pengaturan launcher tidak dapat dibuka: ${e.message ?? e.code}')),
+      );
+    }
+  }
 
   Future<void> _toggleDynamicIsland(bool enabled) async {
     if (!Platform.isAndroid) {
@@ -150,6 +165,32 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
         _section(novaText(context, 'Suara', 'Sound'), Icons.volume_up_rounded, [
           _slider(novaText(context, 'Volume suara', 'Voice volume'), voiceVolume, (v) => _update(() => voiceVolume = v)),
           _slider(novaText(context, 'Volume musik', 'Music volume'), musicVolume, (v) => _update(() => musicVolume = v)),
+        ]),
+        _section('AUREVA Launcher', Icons.home_work_rounded, [
+          _switch(
+            'Aktifkan AUREVA Launcher',
+            'Izinkan AUREVA muncul sebagai pilihan aplikasi Home Android.',
+            launcherEnabled,
+            (value) => _update(() => launcherEnabled = value),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
+            child: SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: Platform.isAndroid ? _openLauncherSettings : null,
+                icon: const Icon(Icons.open_in_new_rounded),
+                label: const Text('Pilih sebagai Launcher Default'),
+              ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(14, 0, 14, 14),
+            child: Text(
+              'Setelah diaktifkan, pilih AUREVA pada pengaturan aplikasi Home Android. Anda dapat kembali ke launcher sebelumnya kapan saja melalui pengaturan sistem.',
+              style: TextStyle(color: Colors.white54, fontSize: 11, height: 1.45),
+            ),
+          ),
         ]),
         _section(novaText(context, 'Layar', 'Screen'), Icons.display_settings_rounded, [
           Padding(
