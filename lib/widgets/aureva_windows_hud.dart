@@ -151,7 +151,7 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
       ));
 
   Widget _centerCore() => Center(child: LayoutBuilder(builder: (context, c) {
-    final size = (c.maxWidth < c.maxHeight ? c.maxWidth : c.maxHeight).clamp(230.0, 590.0);
+    final size = (c.maxWidth < c.maxHeight ? c.maxWidth : c.maxHeight).clamp(230.0, 590.0).toDouble();
     return SizedBox(width: size, height: size, child: AnimatedBuilder(
       animation: _pulse,
       builder: (context, child) => Stack(alignment: Alignment.center, children: [
