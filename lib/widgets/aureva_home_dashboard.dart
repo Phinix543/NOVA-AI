@@ -143,7 +143,7 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
             Icon(icon, color: _ice, size: 13),
             const SizedBox(width: 5),
             Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white45, fontSize: 8, letterSpacing: .7, fontWeight: FontWeight.w800))),
+                style: const TextStyle(color: Colors.white54, fontSize: 8, letterSpacing: .7, fontWeight: FontWeight.w800))),
           ]),
           const SizedBox(height: 6),
           Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
