@@ -26,6 +26,7 @@ class AurevaHomeDashboard extends StatefulWidget {
 class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
     with SingleTickerProviderStateMixin {
   String _orientationMode = 'auto';
+  double _characterScale = 1.0;
 
   late final AnimationController _float =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))
@@ -233,7 +234,10 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
                 ),
                 child: FittedBox(
                   fit: BoxFit.contain,
-                  child: const AurevaCharacter(width: 285, height: 350),
+                  child: Transform.scale(
+                    scale: _characterScale,
+                    child: const AurevaCharacter(width: 285, height: 350),
+                  ),
                 ),
               ),
             ),
@@ -250,6 +254,32 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
                 _action(4, Icons.devices_rounded, 'Devices'),
                 _action(9, Icons.timer_rounded, 'Focus'),
               ])),
+          Positioned(left: 14, bottom: 82, child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+            decoration: BoxDecoration(
+              color: Colors.black.withOpacity(.38),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: Colors.white.withOpacity(.14)),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              IconButton(
+                tooltip: 'Perkecil karakter',
+                visualDensity: VisualDensity.compact,
+                onPressed: () => setState(() =>
+                    _characterScale = (_characterScale - .1).clamp(.7, 1.5)),
+                icon: const Icon(Icons.zoom_out_rounded, color: _ice, size: 19),
+              ),
+              Text('${(_characterScale * 100).round()}%',
+                  style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w800)),
+              IconButton(
+                tooltip: 'Perbesar karakter',
+                visualDensity: VisualDensity.compact,
+                onPressed: () => setState(() =>
+                    _characterScale = (_characterScale + .1).clamp(.7, 1.5)),
+                icon: const Icon(Icons.zoom_in_rounded, color: _ice, size: 19),
+              ),
+            ]),
+          )),
           Positioned(left: 14, right: 14, bottom: 13,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
