@@ -23,7 +23,7 @@ void main() {
     expect(find.text('AUREVA AI'), findsOneWidget);
     expect(find.text('AUREVA'), findsOneWidget);
     // The default app locale is Bahasa Indonesia.
-    expect(find.text('Mode Operasi'), findsOneWidget);
+    expect(find.text('MODE OPERASI'), findsOneWidget);
   });
 
   testWidgets('Device Center displays offline handoff information', (tester) async {
@@ -61,6 +61,8 @@ void main() {
   testWidgets('AUREVA mode can be switched', (tester) async {
     await pumpAurevaHome(tester);
     expect(find.text('INTERACTIVE MODE'), findsOneWidget);
+    await tester.ensureVisible(find.text('Sistem'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sistem'));
     await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('SYSTEM MODE'), findsOneWidget);
