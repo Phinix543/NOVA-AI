@@ -64,6 +64,7 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
   late final Animation<double> _breath;
   bool interactive = true;
   bool sound = true;
+  bool launcherMode = false;
   List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory'), 'Care', 'Focus'];
   @override
   void initState() {
@@ -117,6 +118,11 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
       const SizedBox(width: 9),
       const Text('AUREVA AI', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 2)),
       const Spacer(),
+      IconButton(
+        tooltip: launcherMode ? 'Kembali ke Home Page' : 'Buka Launcher Mode',
+        onPressed: () => setState(() { launcherMode = !launcherMode; selected = 0; }),
+        icon: Icon(launcherMode ? Icons.home_rounded : Icons.dashboard_customize_rounded,
+          color: cyan)),
       IconButton(tooltip: novaText(context, 'Suara', 'Sound'), onPressed: () => setState(() => sound = !sound),
         icon: Icon(sound ? Icons.volume_up_rounded : Icons.volume_off_rounded, color: cyan)),
       IconButton(tooltip: novaText(context, 'Pengaturan', 'Settings'), onPressed: () => setState(() => selected = 5),
@@ -162,7 +168,7 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
   );
 
   Widget _home(bool wide) {
-    if (defaultTargetPlatform == TargetPlatform.windows) {
+    if (defaultTargetPlatform == TargetPlatform.windows || launcherMode) {
       return AurevaWindowsHud(
         onNavigate: (index) => setState(() => selected = index),
       );
