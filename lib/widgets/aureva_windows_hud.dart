@@ -21,6 +21,7 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
     vsync: this, duration: const Duration(milliseconds: 4200),
   )..repeat();
   bool _gameMode = true;
+  bool _voiceActive = false;
 
   @override
   void dispose() {
@@ -83,17 +84,24 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
       const SizedBox(width: 7),
       Text(TimeOfDay.now().format(context), style: const TextStyle(color: _white, fontWeight: FontWeight.w700)),
       const Spacer(),
-      Container(width: compact ? 180 : 340, height: 42,
-        decoration: BoxDecoration(color: const Color(0xFF07130F),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: _green.withOpacity(.65)),
-          boxShadow: [BoxShadow(color: _green.withOpacity(.12), blurRadius: 16)]),
-        child: const Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(Icons.graphic_eq_rounded, color: _mint, size: 20),
-          SizedBox(width: 10),
-          Text('AUREVA VOICE ASSISTANT',
-            style: TextStyle(color: _white, fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800)),
-        ])),
+      InkWell(
+        onTap: () => setState(() => _voiceActive = !_voiceActive),
+        borderRadius: BorderRadius.circular(24),
+        child: AnimatedContainer(duration: const Duration(milliseconds: 220),
+          width: compact ? 180 : 340, height: 42,
+          decoration: BoxDecoration(color: _voiceActive ? const Color(0xFF0C3829) : const Color(0xFF07130F),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: _voiceActive ? _mint : _green.withOpacity(.65)),
+            boxShadow: [BoxShadow(color: _green.withOpacity(_voiceActive ? .28 : .12), blurRadius: 16)]),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Icon(_voiceActive ? Icons.mic_rounded : Icons.graphic_eq_rounded,
+              color: _mint, size: 20),
+            const SizedBox(width: 10),
+            Text(_voiceActive ? 'VOICE ASSISTANT ACTIVE' : 'TAP AUREVA • VOICE',
+              style: const TextStyle(color: _white, fontSize: 10, letterSpacing: 1.0, fontWeight: FontWeight.w800)),
+          ]),
+        ),
+      ),
       const Spacer(),
       for (final icon in [Icons.search, Icons.notifications_none, Icons.mail_outline, Icons.power_settings_new])
         IconButton(onPressed: () => _notConnected('Shortcut'), icon: Icon(icon, color: _mint, size: 19)),
@@ -162,22 +170,32 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
         Transform.rotate(angle: _pulse.value * 6.283, child: _ring(size * .84, _mint.withOpacity(.8), 3)),
         Transform.rotate(angle: -_pulse.value * 6.283, child: _ring(size * .70, _green.withOpacity(.95), 2)),
         Transform.rotate(angle: _pulse.value * 3.141, child: _ring(size * .57, Colors.white.withOpacity(.8), 1.4)),
-        Container(width: size * .46, height: size * .46,
-          decoration: BoxDecoration(shape: BoxShape.circle,
-            gradient: RadialGradient(colors: [const Color(0xFF0C3324), const Color(0xFF020806)]),
-            border: Border.all(color: _mint, width: 2.2),
-            boxShadow: [BoxShadow(color: _green.withOpacity(.34), blurRadius: 34, spreadRadius: 4)]),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            const Text('AUREVA', style: TextStyle(color: _white, fontSize: 23, letterSpacing: 4, fontWeight: FontWeight.w300)),
-            const SizedBox(height: 9),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: List.generate(13, (i) =>
-              Container(width: 3, height: 7 + ((i * 7) % 18) * (.55 + .45 * (1 - (_pulse.value - .5).abs() * 2)),
-                margin: const EdgeInsets.symmetric(horizontal: 2),
-                decoration: BoxDecoration(color: i.isEven ? _mint : _green,
-                  borderRadius: BorderRadius.circular(3))))),
-            const SizedBox(height: 8),
-            const Text('VOICE CORE', style: TextStyle(color: _mint, fontSize: 8, letterSpacing: 2)),
-          ]),
+        Transform.scale(
+          scale: _voiceActive ? 1.0 + ((_pulse.value - .5).abs() * .22) : 1.0,
+          child: InkWell(
+            onTap: () => setState(() => _voiceActive = !_voiceActive),
+            customBorder: const CircleBorder(),
+            child: Container(width: size * .46, height: size * .46,
+              decoration: BoxDecoration(shape: BoxShape.circle,
+                gradient: RadialGradient(colors: [const Color(0xFF0C3324), const Color(0xFF020806)]),
+                border: Border.all(color: _voiceActive ? _mint : _green, width: 2.2),
+                boxShadow: [BoxShadow(color: _green.withOpacity(_voiceActive ? .55 : .34),
+                  blurRadius: _voiceActive ? 48 : 34, spreadRadius: _voiceActive ? 9 : 4)]),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                const Text('AUREVA', style: TextStyle(color: _white, fontSize: 23, letterSpacing: 4, fontWeight: FontWeight.w300)),
+                const SizedBox(height: 9),
+                Row(mainAxisAlignment: MainAxisAlignment.center, children: List.generate(13, (i) =>
+                  Container(width: 3, height: (_voiceActive ? 10 : 7) + ((i * 7) % 18) *
+                    (.55 + .45 * (1 - (_pulse.value - .5).abs() * 2)),
+                    margin: const EdgeInsets.symmetric(horizontal: 2),
+                    decoration: BoxDecoration(color: i.isEven ? _mint : _green,
+                      borderRadius: BorderRadius.circular(3))))),
+                const SizedBox(height: 8),
+                Text(_voiceActive ? 'VOICE ACTIVE' : 'TAP TO ACTIVATE',
+                  style: const TextStyle(color: _mint, fontSize: 8, letterSpacing: 1.5)),
+              ]),
+            ),
+          ),
         ),
         Positioned(top: size * .02, child: _marker()),
         Positioned(bottom: size * .02, child: _marker()),
