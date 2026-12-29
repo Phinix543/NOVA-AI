@@ -612,16 +612,59 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
             SizedBox(width: 8),
             Text('MODE OPERASI', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1)),
           ]),
-          const SizedBox(height: 12),
-          SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: false, icon: Icon(Icons.settings_suggest_rounded), label: Text('Sistem')),
-              ButtonSegment(value: true, icon: Icon(Icons.face_retouching_natural), label: Text('Interaktif')),
-            ],
-            selected: {widget.interactive},
-            onSelectionChanged: (values) => widget.onInteractiveChanged(values.first),
-            showSelectedIcon: false,
-            expandedInsets: EdgeInsets.zero,
+          const SizedBox(height: 10),
+          // Two full-width choices remain usable inside the narrow side panel
+          // on desktop layouts and on small mobile screens.
+          SizedBox(
+            width: double.infinity,
+            child: widget.interactive
+                ? FilledButton.icon(
+                    onPressed: () => widget.onInteractiveChanged(false),
+                    icon: const Icon(Icons.settings_suggest_rounded, size: 16),
+                    label: const Text('Sistem'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: _mint.withOpacity(.18),
+                      foregroundColor: _mint,
+                      alignment: Alignment.centerLeft,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    ),
+                  )
+                : OutlinedButton.icon(
+                    onPressed: () => widget.onInteractiveChanged(false),
+                    icon: const Icon(Icons.settings_suggest_rounded, size: 16),
+                    label: const Text('Sistem'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white70,
+                      alignment: Alignment.centerLeft,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    ),
+                  ),
+          ),
+          const SizedBox(height: 7),
+          SizedBox(
+            width: double.infinity,
+            child: widget.interactive
+                ? FilledButton.icon(
+                    onPressed: () => widget.onInteractiveChanged(true),
+                    icon: const Icon(Icons.face_retouching_natural, size: 16),
+                    label: const Text('Interaktif'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: _mint.withOpacity(.18),
+                      foregroundColor: _mint,
+                      alignment: Alignment.centerLeft,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    ),
+                  )
+                : OutlinedButton.icon(
+                    onPressed: () => widget.onInteractiveChanged(true),
+                    icon: const Icon(Icons.face_retouching_natural, size: 16),
+                    label: const Text('Interaktif'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white70,
+                      alignment: Alignment.centerLeft,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    ),
+                  ),
           ),
         ]),
       );
