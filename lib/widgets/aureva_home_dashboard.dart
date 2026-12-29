@@ -81,11 +81,13 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(child: _leftControlPanel()),
+                      Expanded(child: _leftControlPanel(includeMode: false)),
                       const SizedBox(width: 10),
                       Expanded(child: _rightDressUpPanel()),
                     ],
                   ),
+                  const SizedBox(height: 10),
+                  _modeCard(),
                 ],
                 const SizedBox(height: 16),
                 _sectionHeader('QUICK ACCESS', 'Akses fitur utama'),
@@ -304,7 +306,7 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
         ]),
       );
 
-  Widget _leftControlPanel() => Column(
+  Widget _leftControlPanel({bool includeMode = true}) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _panelCard(
@@ -332,8 +334,10 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
               ],
             ),
           ),
-          const SizedBox(height: 10),
-          _modeCard(),
+          if (includeMode) ...[
+            const SizedBox(height: 10),
+            _modeCard(),
+          ],
         ],
       );
 
