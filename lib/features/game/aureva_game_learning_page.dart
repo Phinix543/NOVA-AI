@@ -75,7 +75,7 @@ class _AurevaGameLearningPageState extends State<AurevaGameLearningPage> {
         _panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('1. Tambahkan materi belajar', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
           const SizedBox(height: 12),
-          TextField(controller: _game, decoration: _decoration('Nama game')),
+          TextField(controller: _game, onChanged: (_) => setState(() {}), decoration: _decoration('Nama game')),
           const SizedBox(height: 10),
           DropdownButtonFormField<GameLearningSource>(
             value: _source,
@@ -114,7 +114,7 @@ class _AurevaGameLearningPageState extends State<AurevaGameLearningPage> {
           const Text('Siapkan konteks untuk meminta saran dari AI yang terhubung.',
               style: TextStyle(color: Colors.white54, fontSize: 12)),
           const SizedBox(height: 10),
-          TextField(controller: _situation, minLines: 2, maxLines: 4,
+          TextField(controller: _situation, onChanged: (_) => setState(() {}), minLines: 2, maxLines: 4,
               decoration: _decoration('Jelaskan situasi game yang sedang kamu hadapi...')),
           const SizedBox(height: 10),
           OutlinedButton.icon(
