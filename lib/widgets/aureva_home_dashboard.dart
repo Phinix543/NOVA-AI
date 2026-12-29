@@ -65,17 +65,27 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
                 _systemStrip(compact),
                 const SizedBox(height: 14),
                 if (wide)
-                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Expanded(flex: 8, child: _hero(compact: false, tall: true)),
-                    const SizedBox(width: 14),
-                    Expanded(flex: 4, child: _sideColumn()),
-                  ])
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(width: 190, child: _leftControlPanel()),
+                      const SizedBox(width: 12),
+                      Expanded(child: _hero(compact: false, tall: true)),
+                      const SizedBox(width: 12),
+                      SizedBox(width: 190, child: _rightDressUpPanel()),
+                    ],
+                  )
                 else ...[
                   _hero(compact: compact, tall: landscape),
-                  const SizedBox(height: 14),
-                  _modeCard(),
                   const SizedBox(height: 12),
-                  _rightInfoPanels(compact: compact),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: _leftControlPanel()),
+                      const SizedBox(width: 10),
+                      Expanded(child: _rightDressUpPanel()),
+                    ],
+                  ),
                 ],
                 const SizedBox(height: 16),
                 _sectionHeader('QUICK ACCESS', 'Akses fitur utama'),
@@ -242,18 +252,7 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
               ),
             ),
           ),
-          Positioned(left: 12, top: 94,
-              child: _actionColumn([
-                _action(1, Icons.auto_awesome_rounded, 'Agent'),
-                _action(2, Icons.forum_rounded, 'Chat'),
-                _action(3, Icons.graphic_eq_rounded, 'Live'),
-              ])),
-          Positioned(right: 12, top: 94,
-              child: _actionColumn([
-                _action(6, Icons.checkroom_rounded, 'Dress Up'),
-                _action(4, Icons.devices_rounded, 'Devices'),
-                _action(9, Icons.timer_rounded, 'Focus'),
-              ])),
+
           Positioned(left: 14, bottom: 82, child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
             decoration: BoxDecoration(
@@ -303,6 +302,131 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
                 ]),
               )),
         ]),
+      );
+
+  Widget _leftControlPanel() => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _panelCard(
+            title: 'SKIN & CONTROL',
+            icon: Icons.palette_outlined,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _controlTile(Icons.checkroom_rounded, 'Pilih Skin', 'Buka koleksi outfit',
+                    () => widget.onNavigate(6)),
+                const SizedBox(height: 8),
+                _controlTile(Icons.zoom_out_rounded, 'Perkecil', 'Atur skala karakter',
+                    () => setState(() => _characterScale =
+                        (_characterScale - .1).clamp(.7, 1.5).toDouble())),
+                const SizedBox(height: 8),
+                _controlTile(Icons.zoom_in_rounded, 'Perbesar', 'Atur skala karakter',
+                    () => setState(() => _characterScale =
+                        (_characterScale + .1).clamp(.7, 1.5).toDouble())),
+                const SizedBox(height: 8),
+                _controlTile(Icons.forum_outlined, 'Chat', 'Mulai percakapan',
+                    () => widget.onNavigate(2)),
+                const SizedBox(height: 8),
+                _controlTile(Icons.auto_awesome_outlined, 'Agent', 'Asisten AUREVA',
+                    () => widget.onNavigate(1)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          _modeCard(),
+        ],
+      );
+
+  Widget _rightDressUpPanel() => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _panelCard(
+            title: 'DRESS UP',
+            icon: Icons.checkroom_rounded,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  height: 76,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(13),
+                    gradient: LinearGradient(
+                      colors: [_mint.withOpacity(.20), _ice.withOpacity(.08)],
+                    ),
+                    border: Border.all(color: _ice.withOpacity(.18)),
+                  ),
+                  child: const Center(
+                    child: Icon(Icons.person_rounded, color: _ice, size: 38),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Text('Atur penampilan AUREVA',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 5),
+                const Text('Pilih skin dan tampilan karakter.',
+                    style: TextStyle(color: Colors.white54, fontSize: 9, height: 1.4)),
+                const SizedBox(height: 10),
+                SizedBox(
+                  height: 38,
+                  child: FilledButton.icon(
+                    onPressed: () => widget.onNavigate(6),
+                    icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                    label: const Text('Buka Dress Up'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: _mint.withOpacity(.18),
+                      foregroundColor: _mint,
+                      textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          _panelCard(
+            title: 'SHORTCUT',
+            icon: Icons.bolt_rounded,
+            child: Column(children: [
+              _controlTile(Icons.devices_rounded, 'Devices', 'Pasangkan perangkat',
+                  () => widget.onNavigate(4)),
+              const SizedBox(height: 8),
+              _controlTile(Icons.timer_rounded, 'Focus', 'Timer dan fokus',
+                  () => widget.onNavigate(9)),
+              const SizedBox(height: 8),
+              _controlTile(Icons.graphic_eq_rounded, 'AUREVA Live', 'Fitur live',
+                  () => widget.onNavigate(3)),
+            ]),
+          ),
+        ],
+      );
+
+  Widget _controlTile(IconData icon, String title, String subtitle, VoidCallback onTap) =>
+      InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(11),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(.20),
+            borderRadius: BorderRadius.circular(11),
+            border: Border.all(color: Colors.white.withOpacity(.08)),
+          ),
+          child: Row(children: [
+            Icon(icon, color: _ice, size: 17),
+            const SizedBox(width: 8),
+            Expanded(child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 3),
+                Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white54, fontSize: 8)),
+              ],
+            )),
+            const Icon(Icons.chevron_right_rounded, color: Colors.white30, size: 15),
+          ]),
+        ),
       );
 
   Widget _actionColumn(List<Widget> children) => Column(children: [
