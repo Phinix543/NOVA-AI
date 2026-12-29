@@ -83,7 +83,12 @@ class AurevaCognition {
     return true;
   }
 
-  bool forgetMemory(String id) => _memories.removeWhere((item) => item.id == id) > 0;
+  bool forgetMemory(String id) {
+    final index = _memories.indexWhere((item) => item.id == id);
+    if (index < 0) return false;
+    _memories.removeAt(index);
+    return true;
+  }
 
   void addReflection(String note) {
     final normalized = note.trim();
@@ -102,8 +107,11 @@ class AurevaCognition {
     return AurevaPlan(
       goal: cleanGoal,
       steps: steps.isEmpty
-          ? ['Clarify the desired outcome', 'Prepare a proposed approach',
-              'Show the plan and wait for user approval']
+          ? [
+              'Clarify the desired outcome',
+              'Prepare a proposed approach',
+              'Show the plan and wait for user approval',
+            ]
           : [...steps, 'Show the plan and wait for user approval'],
     );
   }
