@@ -6,6 +6,7 @@ import 'features/devices/nova_devices_page.dart';
 import 'features/studio/nova_studio_page.dart';
 import 'features/memory/nova_memory_page.dart';
 import 'features/focus/aureva_focus_page.dart';
+import 'features/game/aureva_game_learning_page.dart';
 import 'widgets/nova_character.dart';
 import 'widgets/aureva_home_dashboard.dart';
 import 'widgets/aureva_windows_hud.dart';
@@ -65,7 +66,7 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
   bool interactive = true;
   bool sound = true;
   bool launcherMode = false;
-  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory'), 'Care', 'Focus'];
+  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory'), 'Care', 'Focus', 'Game Learning'];
   @override
   void initState() {
     super.initState();
@@ -81,7 +82,7 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
 
   final List<IconData> icons = [
     Icons.home_rounded, Icons.auto_awesome, Icons.forum_rounded,
-    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded, Icons.favorite_rounded, Icons.timer_rounded,
+    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded, Icons.favorite_rounded, Icons.timer_rounded, Icons.sports_esports_rounded,
   ];
 
   @override
@@ -101,7 +102,7 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
             Expanded(
               child: Column(children: [
                 _topBar(),
-                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const AurevaAgentPage() : selected == 2 ? const AurevaChatPage() : selected == 4 ? const AurevaDevicesPage() : selected == 5 ? const AurevaSettingsPage() : selected == 6 ? const AurevaStudioPage() : selected == 7 ? const AurevaMemoryPage() : selected == 8 ? const AurevaCarePage() : selected == 9 ? const AurevaFocusPage() : _sectionPage()),
+                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const AurevaAgentPage() : selected == 2 ? const AurevaChatPage() : selected == 4 ? const AurevaDevicesPage() : selected == 5 ? const AurevaSettingsPage() : selected == 6 ? const AurevaStudioPage() : selected == 7 ? const AurevaMemoryPage() : selected == 8 ? const AurevaCarePage() : selected == 9 ? const AurevaFocusPage() : selected == 10 ? const AurevaGameLearningPage() : _sectionPage()),
                 if (!wide) _navigation(rail: false),
               ]),
             ),
@@ -361,7 +362,7 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
         _feature('AUREVA Care', Icons.favorite_outline, 'Routines & reminders', 8),
         _feature('Technology', Icons.memory_rounded, 'Device insights', 4),
         _feature('AUREVA Live', Icons.graphic_eq_rounded, 'Daily utilities', 3),
-        _feature('Game Assistant', Icons.sports_esports_rounded, 'Gaming tools', 1),
+        _feature('Game Assistant', Icons.sports_esports_rounded, 'Learn & coach', 10),
         _feature('Focus Center', Icons.timer_rounded, 'Pomodoro & stopwatch', 9),
       ],
     ),
@@ -428,6 +429,7 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
     6 => 'Customize AUREVA hair style, outfit and expressions.',
     7 => 'Lihat, tambah, dan hapus memori yang disimpan secara lokal. Memori belum otomatis dipakai oleh AI.',
     9 => 'Pomodoro dan stopwatch lokal untuk membantu sesi fokus.',
+    10 => 'Belajar dari catatan gameplay dan tautan video, menyimpan strategi, serta menyiapkan konteks untuk Game Coach.',
     _ => 'Welcome to AUREVA AI.',
   };
 }
