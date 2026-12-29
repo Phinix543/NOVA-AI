@@ -22,10 +22,12 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
   )..repeat();
   bool _gameMode = true;
   bool _voiceActive = false;
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void dispose() {
     _pulse.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
@@ -73,23 +75,66 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
 
   Widget _topBar(bool compact) => Container(
     height: 68, padding: const EdgeInsets.symmetric(horizontal: 18),
-    decoration: BoxDecoration(color: Colors.black.withOpacity(.72),
+    decoration: BoxDecoration(color: Colors.black.withOpacity(.78),
       border: Border(bottom: BorderSide(color: _green.withOpacity(.48)))),
     child: Row(children: [
       _userProfile(compact),
-      const SizedBox(width: 18),
-      const VerticalDivider(color: Colors.white12, indent: 14, endIndent: 14),
       const SizedBox(width: 14),
+      if (!compact) const VerticalDivider(color: Colors.white12, indent: 14, endIndent: 14),
+      if (!compact) const SizedBox(width: 12),
       const Icon(Icons.access_time, color: _mint, size: 17),
       const SizedBox(width: 7),
       Text(TimeOfDay.now().format(context), style: const TextStyle(color: _white, fontWeight: FontWeight.w700)),
       const Spacer(),
-      const Spacer(),
-      const Spacer(),
-      for (final icon in [Icons.search, Icons.notifications_none, Icons.mail_outline, Icons.power_settings_new])
-        IconButton(onPressed: () => _notConnected('Shortcut'), icon: Icon(icon, color: _mint, size: 19)),
+      SizedBox(width: compact ? 150 : 270, height: 38,
+        child: TextField(
+          controller: _searchController,
+          textInputAction: TextInputAction.search,
+          onSubmitted: _routeSearch,
+          style: const TextStyle(color: _white, fontSize: 11),
+          decoration: InputDecoration(
+            hintText: 'Cari aplikasi atau fitur…',
+            hintStyle: const TextStyle(color: Colors.white38, fontSize: 10),
+            prefixIcon: const Icon(Icons.search_rounded, color: _mint, size: 17),
+            filled: true, fillColor: Colors.white.withOpacity(.055),
+            contentPadding: const EdgeInsets.symmetric(vertical: 8),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: _green.withOpacity(.35))),
+            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: _green.withOpacity(.35))),
+            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: _mint)),
+          ),
+        )),
+      IconButton(tooltip: 'Notifikasi', onPressed: () => _notConnected('Notifikasi Windows'),
+        icon: const Icon(Icons.notifications_none_rounded, color: _mint, size: 19)),
+      IconButton(tooltip: 'Buka Chat', onPressed: () => widget.onNavigate(2),
+        icon: const Icon(Icons.mail_outline_rounded, color: _mint, size: 19)),
+      IconButton(tooltip: 'Status sesi', onPressed: () => _notConnected('Kontrol sesi Windows'),
+        icon: const Icon(Icons.power_settings_new_rounded, color: _mint, size: 19)),
     ]),
   );
+
+  void _routeSearch(String raw) {
+    final query = raw.trim().toLowerCase();
+    if (query.isEmpty) return;
+    final routes = <String, int>{
+      'home': 0, 'beranda': 0, 'launcher': 0,
+      'chat': 2, 'voice': 2, 'suara': 2,
+      'agent': 1, 'game': 1, 'gaming': 1,
+      'dress up': 6, 'skin': 6, 'wallpaper': 6,
+      'care': 8, 'perangkat': 4, 'devices': 4, 'technology': 4,
+      'settings': 5, 'pengaturan': 5, 'memory': 7, 'memori': 7,
+      'focus': 9, 'timer': 9, 'live': 3,
+    };
+    final match = routes.entries.where((entry) => query == entry.key || entry.key.contains(query) || query.contains(entry.key)).firstOrNull;
+    if (match == null) {
+      _notConnected('Fitur "$raw" tidak ditemukan');
+    } else {
+      widget.onNavigate(match.value);
+      _searchController.clear();
+    }
+  }
 
   Widget _userProfile(bool compact) => Row(mainAxisSize: MainAxisSize.min, children: [
     Container(width: 42, height: 42,

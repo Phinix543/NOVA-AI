@@ -91,24 +91,49 @@ class _AurevaLoadingPageState extends State<AurevaLoadingPage>
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
-                            Container(
-                              width: 140 + (_pulse.value * 8),
-                              height: 140 + (_pulse.value * 8),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: const Color(0xFF00D9E8)
-                                      .withOpacity(glow),
-                                  width: 1.5,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: const Color(0xFF00D68F)
+                            Transform.rotate(
+                              angle: _pulse.value * 0.7,
+                              child: Container(
+                                width: 140 + (_pulse.value * 8),
+                                height: 140 + (_pulse.value * 8),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: const Color(0xFF00D9E8)
                                         .withOpacity(glow),
-                                    blurRadius: 34,
-                                    spreadRadius: 5,
+                                    width: 1.5,
                                   ),
-                                ],
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF00D68F)
+                                          .withOpacity(glow),
+                                      blurRadius: 34,
+                                      spreadRadius: 5,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            Transform.rotate(
+                              angle: -_pulse.value * 1.1,
+                              child: Container(
+                                width: 119,
+                                height: 119,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border(
+                                    top: BorderSide(
+                                      color: const Color(0xFF9BFFE0)
+                                          .withOpacity(.75),
+                                      width: 2.2,
+                                    ),
+                                    bottom: BorderSide(
+                                      color: const Color(0xFF00D9E8)
+                                          .withOpacity(.65),
+                                      width: 1.2,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                             Container(

@@ -43,7 +43,7 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
     final width = MediaQuery.sizeOf(context).width;
     final compact = width < 620;
     final medium = width >= 620 && width < 1050;
-    final automaticLandscape = width >= 1050;
+    final automaticLandscape = MediaQuery.orientationOf(context) == Orientation.landscape;
     final landscape = _orientationMode == 'landscape' ||
         (_orientationMode == 'auto' && automaticLandscape);
     final wide = landscape && width >= 760;
