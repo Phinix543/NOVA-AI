@@ -121,8 +121,8 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
     final routes = <String, int>{
       'home': 0, 'beranda': 0, 'launcher': 0,
       'chat': 2, 'voice': 2, 'suara': 2,
-      'agent': 1, 'game': 1, 'gaming': 1,
-      'dress up': 6, 'skin': 6, 'wallpaper': 6,
+      'agent': 1, 'game': 10, 'gaming': 10, 'game assistant': 10, 'game learning': 10,
+      'dress up': 6, 'skin': 6,
       'care': 8, 'perangkat': 4, 'devices': 4, 'technology': 4,
       'settings': 5, 'pengaturan': 5, 'memory': 7, 'memori': 7,
       'focus': 9, 'timer': 9, 'live': 3,
@@ -159,9 +159,9 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
     child: Column(children: [
       for (final item in [
         (Icons.home_rounded, 'Home', 0), (Icons.chat_bubble_outline, 'Chat', 2),
-        (Icons.mic_none_rounded, 'Voice', 2), (Icons.checkroom_rounded, 'Dress Up', 6),
+        (Icons.forum_outlined, 'Text Chat', 2), (Icons.checkroom_rounded, 'Dress Up', 6),
         (Icons.favorite_border, 'Care', 8), (Icons.sports_esports, 'Game Assistant', 10),
-        (Icons.play_circle_outline, 'Live', 3), (Icons.image_outlined, 'Wallpaper', 6),
+        (Icons.play_circle_outline, 'Live', 3), (Icons.image_outlined, 'Wallpaper', 5),
         (Icons.settings_outlined, 'Settings', 5),
       ]) ...[
         _navItem(item.$1, item.$2, item.$3, compact),
