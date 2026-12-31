@@ -312,7 +312,7 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
     height: 54, margin: const EdgeInsets.fromLTRB(8, 0, 8, 7), padding: const EdgeInsets.symmetric(horizontal: 10),
     decoration: _panelDecoration(),
     child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-      for (final item in [(Icons.grid_view, 0), (Icons.folder_open, 4), (Icons.sports_esports, 1),
+      for (final item in [(Icons.grid_view, 0), (Icons.folder_open, 4), (Icons.sports_esports, 10),
         (Icons.chat_bubble_outline, 2), (Icons.settings, 5), (Icons.power_settings_new, -1)])
         IconButton(onPressed: () => item.$2 < 0 ? _notConnected('Power action') : widget.onNavigate(item.$2),
           icon: Icon(item.$1, color: _mint, size: compact ? 17 : 20)),
