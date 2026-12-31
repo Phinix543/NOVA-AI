@@ -219,11 +219,12 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(28),
           border: Border.all(color: _ice.withOpacity(.22)),
-          gradient: const RadialGradient(center: Alignment(0, -.35), radius: 1.12,
-              colors: [Color(0xFF17483F), Color(0xFF0B2427), Color(0xFF061015)]),
+          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+              colors: [Color(0xFF071923), Color(0xFF0A2528), Color(0xFF03090E)]),
           boxShadow: [BoxShadow(color: _mint.withOpacity(.10), blurRadius: 30, spreadRadius: 1)],
         ),
         child: Stack(children: [
+          const Positioned.fill(child: CustomPaint(painter: _SpacecraftBackdropPainter())),
           Positioned(left: -75, top: 110, child: _orb(190, _mint.withOpacity(.10))),
           Positioned(right: -65, top: -70, child: _orb(210, _ice.withOpacity(.09))),
           Positioned(top: 20, left: 0, right: 0,
@@ -779,4 +780,122 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
         ),
         child: child,
       );
+}
+
+
+/// Immersive spacecraft viewport and observation-deck floor for the Companion
+/// Home. Kept vector-based so the room scales cleanly across phone and desktop.
+class _SpacecraftBackdropPainter extends CustomPainter {
+  const _SpacecraftBackdropPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final glow = Paint()
+      ..shader = const RadialGradient(
+        center: Alignment(0, -.28),
+        radius: .95,
+        colors: [Color(0x5532E8D0), Color(0x1823A9C2), Color(0x00030A10)],
+      ).createShader(Offset.zero & size);
+    canvas.drawRect(Offset.zero & size, glow);
+
+    // Panoramic spacecraft window with a distant planetary horizon.
+    final window = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * .075, h * .115, w * .85, h * .58),
+      Radius.circular(w * .075),
+    );
+    final glass = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFF102E43), Color(0xFF164B56), Color(0xFF071A2A)],
+      ).createShader(window.outerRect);
+    canvas.drawRRect(window, glass);
+
+    final stars = Paint()..color = const Color(0x99C7F8F3);
+    final starPoints = <Offset>[
+      Offset(w * .14, h * .19), Offset(w * .22, h * .28),
+      Offset(w * .31, h * .17), Offset(w * .43, h * .31),
+      Offset(w * .55, h * .20), Offset(w * .66, h * .29),
+      Offset(w * .78, h * .18), Offset(w * .86, h * .34),
+      Offset(w * .18, h * .49), Offset(w * .72, h * .47),
+      Offset(w * .83, h * .56),
+    ];
+    for (var i = 0; i < starPoints.length; i++) {
+      canvas.drawCircle(starPoints[i], i.isEven ? 1.5 : 1, stars);
+    }
+
+    final planet = Rect.fromCenter(
+      center: Offset(w * .72, h * .43),
+      width: w * .22,
+      height: w * .22,
+    );
+    canvas.drawCircle(
+      planet.center,
+      planet.width / 2,
+      Paint()..color = const Color(0x5537D9C8),
+    );
+    canvas.drawArc(
+      Rect.fromCenter(center: planet.center, width: planet.width * 1.5, height: planet.height * .42),
+      -.25,
+      3.2,
+      false,
+      Paint()
+        ..color = const Color(0xAA63E9D9)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4,
+    );
+
+    final horizon = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0x0024DCCB), Color(0xAA24DCCB), Color(0x0024DCCB)],
+      ).createShader(Rect.fromLTWH(0, h * .58, w, 2));
+    canvas.drawRect(Rect.fromLTWH(0, h * .58, w, 2), horizon);
+
+    // Thick structural ribs and lower observation-deck floor.
+    final frame = Paint()
+      ..color = const Color(0xAA4AD8D0)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    canvas.drawRRect(window, frame);
+    final rib = Paint()
+      ..color = const Color(0x5536C7C0)
+      ..strokeWidth = 1;
+    canvas.drawLine(Offset(w * .5, h * .115), Offset(w * .5, h * .695), rib);
+    canvas.drawLine(Offset(w * .075, h * .40), Offset(w * .925, h * .40), rib);
+
+    final floor = Path()
+      ..moveTo(0, h * .72)
+      ..lineTo(w, h * .72)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas.drawPath(
+      floor,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x2200D9C8), Color(0x00030A10)],
+        ).createShader(Rect.fromLTWH(0, h * .72, w, h * .28)),
+    );
+    final grid = Paint()
+      ..color = const Color(0x2238D6C9)
+      ..strokeWidth = 1;
+    for (var i = 0; i < 7; i++) {
+      final y = h * (.76 + i * .035);
+      canvas.drawLine(Offset(0, y), Offset(w, y), grid);
+    }
+    for (var i = -4; i <= 4; i++) {
+      canvas.drawLine(
+        Offset(w * .5, h * .72),
+        Offset(w * (.5 + i * .19), h),
+        grid,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _SpacecraftBackdropPainter oldDelegate) => false;
 }
