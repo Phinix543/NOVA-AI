@@ -546,10 +546,10 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
   Widget _quickToolsPanel() => _panelCard(
         title: 'QUICK TOOLS', icon: Icons.dashboard_customize_rounded,
         child: Wrap(spacing: 8, runSpacing: 10, children: [
-          _quickTool(Icons.camera_alt_outlined, 'Screenshot', () => widget.onNavigate(4)),
-          _quickTool(Icons.videocam_outlined, 'Record', () => widget.onNavigate(1)),
+          _quickTool(Icons.camera_alt_outlined, 'Screenshot', () => _showToolNotice('Screenshot')),
+          _quickTool(Icons.videocam_outlined, 'Record', () => _showToolNotice('Screen recording')),
           _quickTool(Icons.calculate_outlined, 'Calculator', () => _showToolNotice('Calculator')),
-          _quickTool(Icons.note_alt_outlined, 'Notepad', () => widget.onNavigate(2)),
+          _quickTool(Icons.note_alt_outlined, 'Notepad', () => _showToolNotice('Notepad')),
           _quickTool(Icons.timer_outlined, 'Timer', () => widget.onNavigate(9)),
           _quickTool(Icons.more_horiz, 'More', () => widget.onNavigate(5)),
         ]),
