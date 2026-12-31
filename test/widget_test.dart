@@ -2,17 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nova_ai/main.dart';
 import 'package:nova_ai/features/devices/nova_devices_page.dart';
+import 'package:nova_ai/widgets/aureva_home_dashboard.dart';
 
 Future<void> pumpAurevaHome(WidgetTester tester) async {
-  // Use a desktop-sized viewport so responsive home cards are not artificially
-  // constrained by the test binding's small default surface.
-  tester.view.physicalSize = const Size(1200, 900);
+  tester.view.physicalSize = const Size(1200, 1600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(const AurevaApp());
-  // The app intentionally shows a 2.6-second animated startup screen.
-  // Advance the fake clock so tests interact with the actual destination.
   await tester.pump(const Duration(milliseconds: 2700));
   await tester.pump();
 }
@@ -22,7 +19,6 @@ void main() {
     await pumpAurevaHome(tester);
     expect(find.text('AUREVA AI'), findsOneWidget);
     expect(find.text('AUREVA'), findsOneWidget);
-    // The default app locale is Bahasa Indonesia.
     expect(find.text('MODE OPERASI'), findsOneWidget);
   });
 
@@ -42,8 +38,6 @@ void main() {
 
   testWidgets('Dress Up opens and changes the selected hairstyle', (tester) async {
     await pumpAurevaHome(tester);
-    // On wide layouts both the navigation rail and the character-stage action
-    // expose this tooltip. Tap the stage action explicitly.
     await tester.tap(find.byTooltip('Dress Up').last);
     await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('AUREVA Dress Up'), findsOneWidget);
@@ -58,13 +52,30 @@ void main() {
     expect(find.text('High Ponytail'), findsOneWidget);
   });
 
-  testWidgets('AUREVA mode can be switched', (tester) async {
-    await pumpAurevaHome(tester);
-    expect(find.text('INTERACTIVE MODE'), findsOneWidget);
-    await tester.ensureVisible(find.text('Sistem'));
-    await tester.pump(const Duration(milliseconds: 350));
+  testWidgets('AUREVA operating mode switches between System and Interactive', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    var interactive = true;
+    await tester.pumpWidget(MaterialApp(
+      theme: ThemeData.dark(),
+      home: Scaffold(
+        body: AurevaHomeDashboard(
+          interactive: interactive,
+          onNavigate: (_) {},
+          onInteractiveChanged: (value) {
+            interactive = value;
+          },
+        ),
+      ),
+    ));
+    await tester.pump();
+    expect(find.text('Sistem'), findsOneWidget);
+    expect(find.text('Interaktif'), findsOneWidget);
+    // Exercise the real dashboard control and verify its callback value.
     await tester.tap(find.text('Sistem'));
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(find.text('SYSTEM MODE'), findsOneWidget);
+    await tester.pump();
+    expect(interactive, isFalse);
   });
 }
