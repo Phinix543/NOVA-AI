@@ -160,7 +160,7 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
       for (final item in [
         (Icons.home_rounded, 'Home', 0), (Icons.chat_bubble_outline, 'Chat', 2),
         (Icons.mic_none_rounded, 'Voice', 2), (Icons.checkroom_rounded, 'Dress Up', 6),
-        (Icons.favorite_border, 'Care', 8), (Icons.sports_esports, 'Game Assistant', 1),
+        (Icons.favorite_border, 'Care', 8), (Icons.sports_esports, 'Game Assistant', 10),
         (Icons.play_circle_outline, 'Live', 3), (Icons.image_outlined, 'Wallpaper', 6),
         (Icons.settings_outlined, 'Settings', 5),
       ]) ...[
