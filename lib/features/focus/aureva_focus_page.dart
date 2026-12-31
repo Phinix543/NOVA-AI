@@ -17,10 +17,14 @@ class AurevaFocusPage extends StatefulWidget {
 }
 
 class _AurevaFocusPageState extends State<AurevaFocusPage> {
-  static const _focusLength = Duration(minutes: 25);
+  static const _focusPresets = [15, 25, 45, 60];
+  int _focusMinutes = 25;
+  static const _breakMinutes = 5;
+
+  Duration get _focusLength => Duration(minutes: _focusMinutes);
   Timer? _focusTicker;
   Timer? _stopwatchTicker;
-  Duration _remaining = _focusLength;
+  Duration _remaining = const Duration(minutes: 25);
   Duration _elapsed = Duration.zero;
   bool _running = false;
   bool _stopwatchRunning = false;
@@ -55,6 +59,14 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
   void _pauseFocus() {
     _focusTicker?.cancel();
     setState(() => _running = false);
+  }
+
+  void _selectFocusLength(int minutes) {
+    if (_running || _breakMode) return;
+    setState(() {
+      _focusMinutes = minutes;
+      _remaining = Duration(minutes: minutes);
+    });
   }
 
   void _resetFocus() {
@@ -93,7 +105,8 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
 
   @override
   Widget build(BuildContext context) {
-    final progress = 1 - (_remaining.inSeconds / _focusLength.inSeconds);
+    final totalSeconds = (_breakMode ? _breakMinutes : _focusMinutes) * 60;
+    final progress = 1 - (_remaining.inSeconds / totalSeconds);
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
@@ -136,11 +149,20 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
                           style: const TextStyle(fontSize: 38,
                               fontWeight: FontWeight.w800,
                               fontFeatures: [FontFeature.tabularFigures()])),
-                      const Text('25 menit', style: TextStyle(color: Colors.white54)),
+                      Text('${_breakMode ? _breakMinutes : _focusMinutes} menit', style: const TextStyle(color: Colors.white54)),
                     ]),
                   ]),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
+                if (!_breakMode)
+                  Wrap(spacing: 7, runSpacing: 7, alignment: WrapAlignment.center,
+                    children: _focusPresets.map((minutes) => ChoiceChip(
+                      label: Text('$minutes m'),
+                      selected: _focusMinutes == minutes,
+                      onSelected: _running ? null : (_) => _selectFocusLength(minutes),
+                      selectedColor: _mint.withOpacity(.2),
+                    )).toList()),
+                const SizedBox(height: 14),
                 Wrap(spacing: 10, children: [
                   FilledButton.icon(
                     onPressed: _running ? _pauseFocus : _startFocus,
@@ -160,10 +182,10 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
                     setState(() {
                       _running = false;
                       _breakMode = !_breakMode;
-                      _remaining = Duration(minutes: _breakMode ? 5 : 25);
+                      _remaining = Duration(minutes: _breakMode ? _breakMinutes : _focusMinutes);
                     });
                   },
-                  child: Text(_breakMode ? 'Kembali ke fokus 25 menit' : 'Ganti ke istirahat 5 menit'),
+                  child: Text(_breakMode ? 'Kembali ke fokus $_focusMinutes menit' : 'Ganti ke istirahat $_breakMinutes menit'),
                 ),
               ]),
             ),
@@ -198,9 +220,9 @@ class _AurevaFocusPageState extends State<AurevaFocusPage> {
                 Text('Status integrasi',
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                 SizedBox(height: 8),
-                _StatusLine(label: 'Timer Pomodoro & stopwatch', status: 'Aktif di halaman ini'),
+                _StatusLine(label: 'Timer Pomodoro & stopwatch', status: 'Aktif saat halaman terbuka'),
                 _StatusLine(label: 'Notifikasi saat aplikasi ditutup', status: 'Belum terhubung'),
-                _StatusLine(label: 'Sinkronisasi Dynamic Island / Windows', status: 'Tahap berikutnya'),
+                _StatusLine(label: 'Notifikasi latar belakang & sinkronisasi', status: 'Belum terhubung'),
               ]),
             ),
           ],
