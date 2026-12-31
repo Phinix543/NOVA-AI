@@ -700,7 +700,7 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
       ('AUREVA Care', 'Rutinitas & pengingat', Icons.favorite_outline_rounded, 8),
       ('Technology', 'Kontrol perangkat', Icons.memory_rounded, 4),
       ('AUREVA Live', 'Utilitas harian', Icons.graphic_eq_rounded, 3),
-      ('Game Assistant', 'Ruang gaming', Icons.sports_esports_rounded, 1),
+      ('Game Assistant', 'Ruang gaming', Icons.sports_esports_rounded, 10),
       ('Focus Center', 'Pomodoro & stopwatch', Icons.timer_rounded, 9),
       ('Memory', 'Preferensi tersimpan', Icons.psychology_alt_rounded, 7),
     ];
