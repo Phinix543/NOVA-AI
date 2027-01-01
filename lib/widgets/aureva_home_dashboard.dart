@@ -41,84 +41,79 @@ class _AurevaHomeDashboardState extends State<AurevaHomeDashboard>
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final width = media.size.width;
-    final height = media.size.height;
-    final compact = width < 620;
-    final medium = width >= 620 && width < 1050;
-    final deviceLandscape = media.orientation == Orientation.landscape;
-    final landscape = _orientationMode == 'landscape' ||
-        (_orientationMode == 'auto' && deviceLandscape);
-    final wide = landscape && width >= 760;
-
+    final size = media.size;
+    final compact = size.width < 620;
+    final isLandscape = _orientationMode == 'landscape' ||
+        (_orientationMode == 'auto' && media.orientation == Orientation.landscape);
     return LayoutBuilder(builder: (context, constraints) {
-      final heroHeight = landscape
-          ? (height * (wide ? .70 : .62)).clamp(300.0, 500.0).toDouble()
-          : (height * .54).clamp(350.0, 510.0).toDouble();
-      return Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: wide ? 1500 : 980),
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(compact ? 10 : 22, 8, compact ? 10 : 22, 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _heading(compact),
-                const SizedBox(height: 10),
-                _orientationSelector(),
-                const SizedBox(height: 10),
-                if (!wide) _systemStrip(compact),
-                if (!wide) const SizedBox(height: 10),
-                if (wide)
-                  SizedBox(
-                    height: heroHeight,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SizedBox(width: 180, child: SingleChildScrollView(
-                          child: _leftControlPanel(),
-                        )),
-                        const SizedBox(width: 10),
-                        Expanded(child: _hero(compact: false, tall: true)),
-                        const SizedBox(width: 10),
-                        SizedBox(width: 180, child: SingleChildScrollView(
-                          child: _rightDressUpPanel(),
-                        )),
-                      ],
-                    ),
-                  )
-                else ...[
-                  SizedBox(height: heroHeight, child: _hero(compact: compact, tall: landscape)),
-                  const SizedBox(height: 10),
-                  if (landscape)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+      final wide = isLandscape && constraints.maxWidth >= 900;
+      final heroHeight = isLandscape
+          ? (constraints.maxHeight * .70).clamp(300.0, 470.0).toDouble()
+          : (constraints.maxHeight * .48).clamp(330.0, 470.0).toDouble();
+      return DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(0, -.3), radius: 1.2,
+            colors: [Color(0xFF102E2B), Color(0xFF07151A), Color(0xFF03080C)],
+          ),
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1560),
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(compact ? 10 : 20, 10, compact ? 10 : 20, 22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _heading(compact),
+                  const SizedBox(height: 12),
+                  _orientationSelector(),
+                  const SizedBox(height: 12),
+                  if (wide)
+                    SizedBox(
+                      height: heroHeight,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(width: 205, child: _leftControlPanel()),
+                          const SizedBox(width: 12),
+                          Expanded(child: _hero(compact: false, tall: true)),
+                          const SizedBox(width: 12),
+                          SizedBox(width: 205, child: _rightDressUpPanel()),
+                        ],
+                      ),
+                    )
+                  else ...[
+                    SizedBox(height: heroHeight, child: _hero(compact: compact, tall: isLandscape)),
+                    const SizedBox(height: 12),
+                    if (isLandscape)
+                      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Expanded(child: _leftControlPanel(includeMode: false)),
                         const SizedBox(width: 10),
                         Expanded(child: _rightDressUpPanel()),
-                      ],
-                    )
-                  else ...[
-                    _leftControlPanel(includeMode: false),
+                      ])
+                    else ...[
+                      _leftControlPanel(includeMode: false),
+                      const SizedBox(height: 10),
+                      _rightDressUpPanel(),
+                    ],
                     const SizedBox(height: 10),
-                    _rightDressUpPanel(),
+                    _modeCard(),
                   ],
-                  const SizedBox(height: 10),
-                  _modeCard(),
+                  if (wide) ...[
+                    const SizedBox(height: 12),
+                    _systemStrip(false),
+                  ],
+                  const SizedBox(height: 14),
+                  _sectionHeader('QUICK ACCESS', 'Care • Center • Live • AR Camera'),
+                  const SizedBox(height: 9),
+                  _quickGrid(compact: compact, columns: wide ? 6 : isLandscape ? 4 : 2),
+                  const SizedBox(height: 12),
+                  _connectionCard(),
+                  const SizedBox(height: 8),
+                  _footerNote(),
                 ],
-                if (wide) ...[
-                  const SizedBox(height: 10),
-                  _systemStrip(compact),
-                ],
-                const SizedBox(height: 12),
-                _sectionHeader('QUICK ACCESS', 'Akses fitur utama'),
-                const SizedBox(height: 8),
-                _quickGrid(compact: compact, columns: wide ? 6 : landscape ? 4 : medium ? 3 : 2),
-                const SizedBox(height: 12),
-                _connectionCard(),
-                const SizedBox(height: 8),
-                _footerNote(),
-              ],
+              ),
             ),
           ),
         ),
