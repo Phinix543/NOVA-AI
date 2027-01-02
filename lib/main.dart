@@ -7,6 +7,7 @@ import 'features/studio/nova_studio_page.dart';
 import 'features/memory/nova_memory_page.dart';
 import 'features/focus/aureva_focus_page.dart';
 import 'features/game/aureva_game_learning_page.dart';
+import 'features/voice/aureva_voice_assistant_page.dart';
 import 'widgets/nova_character.dart';
 import 'widgets/aureva_home_dashboard.dart';
 import 'widgets/aureva_windows_hud.dart';
@@ -66,7 +67,7 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
   bool interactive = true;
   bool sound = true;
   bool launcherMode = false;
-  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory'), 'Care', 'Focus', 'Game Learning'];
+  List<String> get sections => [novaText(context, 'Beranda', 'Home'), 'Agent', 'Chat', 'Live', novaText(context, 'Perangkat', 'Devices'), novaText(context, 'Pengaturan', 'Settings'), 'Dress Up', novaText(context, 'Memori', 'Memory'), 'Care', 'Focus', 'Game Learning', 'Voice Assistant'];
   @override
   void initState() {
     super.initState();
@@ -82,7 +83,7 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
 
   final List<IconData> icons = [
     Icons.home_rounded, Icons.auto_awesome, Icons.forum_rounded,
-    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded, Icons.favorite_rounded, Icons.timer_rounded, Icons.sports_esports_rounded,
+    Icons.bolt_rounded, Icons.devices_rounded, Icons.settings_rounded, Icons.checkroom_rounded, Icons.psychology_alt_rounded, Icons.favorite_rounded, Icons.timer_rounded, Icons.sports_esports_rounded, Icons.mic_rounded,
   ];
 
   @override
@@ -98,12 +99,12 @@ class _AurevaHomeState extends State<AurevaHome> with SingleTickerProviderStateM
         ),
         child: SafeArea(
           child: Row(children: [
-            if (wide) _navigation(rail: true),
+            if (wide && selected != 11) _navigation(rail: true),
             Expanded(
               child: Column(children: [
-                _topBar(),
-                Expanded(child: selected == 0 ? _home(wide) : selected == 1 ? const AurevaAgentPage() : selected == 2 ? const AurevaChatPage() : selected == 4 ? const AurevaDevicesPage() : selected == 5 ? const AurevaSettingsPage() : selected == 6 ? const AurevaStudioPage() : selected == 7 ? const AurevaMemoryPage() : selected == 8 ? const AurevaCarePage() : selected == 9 ? const AurevaFocusPage() : selected == 10 ? const AurevaGameLearningPage() : _sectionPage()),
-                if (!wide) _navigation(rail: false),
+                if (selected != 11) _topBar(),
+                Expanded(child: selected == 11 ? AurevaVoiceAssistantPage(onNavigate: (index) => setState(() => selected = index)) : selected == 0 ? _home(wide) : selected == 1 ? const AurevaAgentPage() : selected == 2 ? const AurevaChatPage() : selected == 4 ? const AurevaDevicesPage() : selected == 5 ? const AurevaSettingsPage() : selected == 6 ? const AurevaStudioPage() : selected == 7 ? const AurevaMemoryPage() : selected == 8 ? const AurevaCarePage() : selected == 9 ? const AurevaFocusPage() : selected == 10 ? const AurevaGameLearningPage() : _sectionPage()),
+                if (!wide && selected != 11) _navigation(rail: false),
               ]),
             ),
           ]),
