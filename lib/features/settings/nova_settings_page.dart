@@ -19,6 +19,10 @@ class AurevaSettingsPage extends StatefulWidget {
 class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
   double voiceVolume = 0.8;
   double musicVolume = 0.55;
+  double voiceSpeed = 1.0;
+  double voicePitch = 1.0;
+  String voiceStyle = 'Cozy';
+  String voiceModel = 'AUREVA Voice Profile';
   String orientation = 'Auto';
   bool liveWallpaper = false;
   bool dynamicIsland = false;
@@ -41,6 +45,10 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
       languageCode = prefs.getString('nova_language') ?? 'id';
       voiceVolume = prefs.getDouble('nova_voice_volume') ?? voiceVolume;
       musicVolume = prefs.getDouble('nova_music_volume') ?? musicVolume;
+      voiceSpeed = prefs.getDouble('aureva_voice_speed') ?? voiceSpeed;
+      voicePitch = prefs.getDouble('aureva_voice_pitch') ?? voicePitch;
+      voiceStyle = prefs.getString('aureva_voice_style') ?? voiceStyle;
+      voiceModel = prefs.getString('aureva_voice_model') ?? voiceModel;
       orientation = prefs.getString('nova_orientation') ?? orientation;
       liveWallpaper = prefs.getBool('nova_live_wallpaper') ?? liveWallpaper;
       dynamicIsland = prefs.getBool('nova_dynamic_island') ?? dynamicIsland;
@@ -55,6 +63,10 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setDouble('nova_voice_volume', voiceVolume);
     await prefs.setDouble('nova_music_volume', musicVolume);
+    await prefs.setDouble('aureva_voice_speed', voiceSpeed);
+    await prefs.setDouble('aureva_voice_pitch', voicePitch);
+    await prefs.setString('aureva_voice_style', voiceStyle);
+    await prefs.setString('aureva_voice_model', voiceModel);
     await prefs.setString('nova_orientation', orientation);
     await prefs.setBool('nova_live_wallpaper', liveWallpaper);
     await prefs.setBool('nova_dynamic_island', dynamicIsland);
@@ -179,9 +191,50 @@ class _AurevaSettingsPageState extends State<AurevaSettingsPage> {
         _section(novaText(context, 'AI Provider', 'AI Provider'), Icons.hub_rounded, const [
           AurevaAiConnectionCard(),
         ]),
-        _section(novaText(context, 'Suara', 'Sound'), Icons.volume_up_rounded, [
+        _section(novaText(context, 'Suara AUREVA', 'AUREVA Voice'), Icons.record_voice_over_rounded, [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(14, 8, 14, 8),
+            child: Text('Satu identitas suara untuk berbagai model TTS. Model yang tidak mendukung referensi suara mungkin memiliki hasil kemiripan berbeda.',
+              style: TextStyle(color: Colors.white54, fontSize: 11, height: 1.4)),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: DropdownButtonFormField<String>(
+              value: voiceModel,
+              decoration: const InputDecoration(labelText: 'Profil / model suara'),
+              items: const [
+                DropdownMenuItem(value: 'AUREVA Voice Profile', child: Text('AUREVA Voice Profile')),
+                DropdownMenuItem(value: 'Provider default (fallback)', child: Text('Provider default (fallback)')),
+              ],
+              onChanged: (v) { if (v != null) _update(() => voiceModel = v); },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: DropdownButtonFormField<String>(
+              value: voiceStyle,
+              decoration: const InputDecoration(labelText: 'Gaya ekspresi'),
+              items: const [
+                DropdownMenuItem(value: 'Cozy', child: Text('Cozy')),
+                DropdownMenuItem(value: 'Playful', child: Text('Playful')),
+                DropdownMenuItem(value: 'Stray', child: Text('Stray')),
+                DropdownMenuItem(value: 'Energetic', child: Text('Energetic')),
+                DropdownMenuItem(value: 'Motivational', child: Text('Motivational')),
+                DropdownMenuItem(value: 'Bonus', child: Text('Bonus')),
+                DropdownMenuItem(value: 'Auto', child: Text('Otomatis')),
+              ],
+              onChanged: (v) { if (v != null) _update(() => voiceStyle = v); },
+            ),
+          ),
+          _slider('Kecepatan bicara', (voiceSpeed - 0.7) / 0.9, (v) => _update(() => voiceSpeed = 0.7 + v * 0.9)),
+          _slider('Tinggi nada', (voicePitch - 0.7) / 0.9, (v) => _update(() => voicePitch = 0.7 + v * 0.9)),
           _slider(novaText(context, 'Volume suara', 'Voice volume'), voiceVolume, (v) => _update(() => voiceVolume = v)),
           _slider(novaText(context, 'Volume musik', 'Music volume'), musicVolume, (v) => _update(() => musicVolume = v)),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(14, 4, 14, 14),
+            child: Text('Preferensi tersimpan. Penyamaan suara lintas model memerlukan adapter TTS dan pengujian pada setiap provider.',
+              style: TextStyle(color: Colors.white54, fontSize: 11, height: 1.4)),
+          ),
         ]),
         _section('AUREVA Launcher', Icons.home_work_rounded, [
           _switch(
