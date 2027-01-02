@@ -120,7 +120,7 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
     if (query.isEmpty) return;
     final routes = <String, int>{
       'home': 0, 'beranda': 0, 'launcher': 0,
-      'chat': 2, 'voice': 2, 'suara': 2,
+      'chat': 2, 'voice': 11, 'suara': 11,
       'agent': 1, 'game': 10, 'gaming': 10, 'game assistant': 10, 'game learning': 10,
       'dress up': 6, 'skin': 6,
       'care': 8, 'perangkat': 4, 'devices': 4, 'technology': 4,
@@ -159,7 +159,7 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
     child: Column(children: [
       for (final item in [
         (Icons.home_rounded, 'Home', 0), (Icons.chat_bubble_outline, 'Chat', 2),
-        (Icons.forum_outlined, 'Text Chat', 2), (Icons.checkroom_rounded, 'Dress Up', 6),
+        (Icons.mic_none_rounded, 'Voice', 11), (Icons.checkroom_rounded, 'Dress Up', 6),
         (Icons.favorite_border, 'Care', 8), (Icons.sports_esports, 'Game Assistant', 10),
         (Icons.play_circle_outline, 'Live', 3), (Icons.image_outlined, 'Wallpaper', 5),
         (Icons.settings_outlined, 'Settings', 5),
@@ -313,7 +313,7 @@ class _AurevaWindowsHudState extends State<AurevaWindowsHud>
     decoration: _panelDecoration(),
     child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
       for (final item in [(Icons.grid_view, 0), (Icons.folder_open, 4), (Icons.sports_esports, 10),
-        (Icons.chat_bubble_outline, 2), (Icons.settings, 5), (Icons.power_settings_new, -1)])
+        (Icons.chat_bubble_outline, 2), (Icons.mic_none_rounded, 11), (Icons.settings, 5), (Icons.power_settings_new, -1)])
         IconButton(onPressed: () => item.$2 < 0 ? _notConnected('Power action') : widget.onNavigate(item.$2),
           icon: Icon(item.$1, color: _mint, size: compact ? 17 : 20)),
     ]),
